@@ -1,0 +1,4 @@
+interface:
+  display_name: "Second Opinion"
+  short_description: "Ask the other model for perspective"
+  default_prompt: "Use $second-opinion to ask the other model for a read-only perspective on this question."
