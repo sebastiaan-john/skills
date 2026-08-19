@@ -1,6 +1,7 @@
 ---
 name: bro
 description: Plain-language explanation mode for making vague, abstract, or overcomplicated answers simpler and more concrete. Use when the user invokes /bro or $bro, asks to explain something more simply, says an answer is vague, confusing, too abstract, too much jargon, too hand-wavy, or wants a practical explanation with examples.
+disable-model-invocation: true
 ---
 
 # Bro
