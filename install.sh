@@ -3,19 +3,25 @@
 # install.sh — publish the skills in this repo the way Vercel's agent-resources
 # work (https://vercel.com/docs/agent-resources/skills):
 #
-#   1. copy each skill folder into  ~/.agents/skills/<name>   (the real files)
-#   2. symlink it from             ~/.claude/skills/<name> -> ../../.agents/skills/<name>
-#                        and from  ~/.codex/skills/<name>  -> ../../.agents/skills/<name>
+#   1. copy each ./skills/<name> into  ~/.agents/skills/<name>   (the real files)
+#   2. symlink it from  ~/.claude/skills/<name> -> ../../.agents/skills/<name>
+#             and from  ~/.codex/skills/<name>  -> ../../.agents/skills/<name>
 #
 # Claude Code reads ~/.claude/skills and Codex reads ~/.codex/skills; keeping
 # the real files in ~/.agents makes them shareable across agents from a single
 # source. Agent definitions in ./agents/*.md are installed the same way into
 # ~/.agents/agents with symlinks from ~/.claude/agents (Claude Code only).
 #
+# Global instructions are published the same way:
+#   ./AGENTS.md  -> ~/.agents/AGENTS.md  <- ~/.codex/AGENTS.md   (Codex)
+#   ./CLAUDE.md  -> ~/.agents/CLAUDE.md  <- ~/.claude/CLAUDE.md  (Claude Code)
+# CLAUDE.md is just "@AGENTS.md", so AGENTS.md is the single source of truth.
+# An existing regular file at a link location is moved aside to <file>.bak.
+#
 # Idempotent: re-running syncs the latest content and repairs any broken links.
 #
 # Usage:
-#   ./install.sh            install / sync all skills in this repo
+#   ./install.sh            install / sync skills, agents and global instructions
 #   ./install.sh --prune    also remove home skills that this repo no longer has
 
 set -euo pipefail
@@ -32,7 +38,8 @@ for arg in "$@"; do
 done
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-AGENTS_DIR="$HOME/.agents/skills"
+AGENTS_HOME="$HOME/.agents"
+AGENTS_DIR="$AGENTS_HOME/skills"
 CLAUDE_DIR="$HOME/.claude/skills"
 CODEX_DIR="$HOME/.codex/skills"
 AGENT_DEFS_DIR="$HOME/.agents/agents"
@@ -44,7 +51,7 @@ mkdir -p "$AGENTS_DIR" "$CLAUDE_DIR" "$CODEX_DIR" "$AGENT_DEFS_DIR" "$CLAUDE_AGE
 # Collect the skill names this repo provides (any dir containing SKILL.md).
 repo_names=" "
 copied=0
-for skill_md in "$REPO_DIR"/*/SKILL.md; do
+for skill_md in "$REPO_DIR"/skills/*/SKILL.md; do
   [ -e "$skill_md" ] || continue
   src="$(dirname "$skill_md")"
   name="$(basename "$src")"
@@ -82,8 +89,26 @@ for agent_md in "$REPO_DIR"/agents/*.md; do
   echo "  ✓ agents/$fname"
 done
 
+# Global instructions: ./AGENTS.md and ./CLAUDE.md -> ~/.agents, symlinked from
+# ~/.codex/AGENTS.md and ~/.claude/CLAUDE.md. A regular file already at the
+# link location (e.g. a hand-written ~/.codex/AGENTS.md) is kept as <file>.bak.
+link_instructions() {
+  local src="$1" link="$2" rel="$3"
+  [ -e "$src" ] || return 0
+  cp "$src" "$AGENTS_HOME/$(basename "$src")"
+  if [ -e "$link" ] && [ ! -L "$link" ]; then
+    mv "$link" "$link.bak"
+    echo "  ! moved existing $link to $link.bak"
+  fi
+  rm -f "$link"
+  ln -s "$rel" "$link"
+  echo "  ✓ $(basename "$src") -> $link"
+}
+link_instructions "$REPO_DIR/AGENTS.md" "$HOME/.codex/AGENTS.md"  "../.agents/AGENTS.md"
+link_instructions "$REPO_DIR/CLAUDE.md" "$HOME/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
+
 echo ""
-echo "Installed $copied skill(s):  $REPO_DIR  ->  $AGENTS_DIR  ->  $CLAUDE_DIR"
+echo "Installed $copied skill(s):  $REPO_DIR/skills  ->  $AGENTS_DIR  ->  $CLAUDE_DIR"
 
 # --prune: drop home skills this repo no longer provides. Skills tracked in the
 # .skill-lock.json (installed by another source, e.g. mattpocock/skills) are

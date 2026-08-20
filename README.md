@@ -1,13 +1,21 @@
 # skills
 
-Personal [Agent Skills](https://vercel.com/docs/agent-resources/skills) for Claude Code and Codex, kept in one repo and installed into your home directory with a single script.
+Personal [Agent Skills](https://vercel.com/docs/agent-resources/skills), subagent definitions, and global instructions for Claude Code and Codex, kept in one repo and installed into your home directory with a single script.
+
+```
+skills/<name>/SKILL.md   one folder per skill
+agents/<name>.md         Claude Code subagent definitions
+AGENTS.md                global instructions (single source of truth)
+CLAUDE.md                "@AGENTS.md" — Claude Code's view of the same file
+install.sh               publishes all of the above into ~/.agents, ~/.claude, ~/.codex
+```
 
 ## How it works
 
 The install follows the two-tier pattern Vercel uses for agent resources:
 
 ```
-this repo/<name>/SKILL.md
+this repo/skills/<name>/SKILL.md
         │  copy
         ▼
 ~/.agents/skills/<name>          ← the real files (source of truth on disk)
@@ -21,6 +29,20 @@ Agent definitions in `./agents/*.md` install the same way to `~/.agents/agents/`
 symlinked from `~/.claude/agents/` (Claude Code subagents; Codex delegates read
 them by file path instead).
 
+Global instructions follow the same pattern:
+
+```
+./AGENTS.md  ──copy──▶  ~/.agents/AGENTS.md  ◀──symlink──  ~/.codex/AGENTS.md   (Codex)
+./CLAUDE.md  ──copy──▶  ~/.agents/CLAUDE.md  ◀──symlink──  ~/.claude/CLAUDE.md  (Claude Code)
+```
+
+`CLAUDE.md` starts with `@AGENTS.md` and then carries only Claude Code-specific
+sections (subagent model routing, tool-specific notes); everything harness-neutral
+lives in `AGENTS.md`. Claude Code resolves the import against the symlink's real
+path (`~/.agents/AGENTS.md`), which is why both files are copied next to each other. If a regular file already exists
+at a link location (e.g. a hand-written `~/.codex/AGENTS.md`) the installer moves
+it to `<file>.bak` rather than overwriting it.
+
 - **`~/.agents/skills/`** holds the real skill folders. Keeping them here (rather than
   directly in `~/.claude`) means any agent — Claude Code, Cursor, Codex — can point at
   the same single source.
@@ -30,12 +52,13 @@ them by file path instead).
 
 Each skill is just a folder with a `SKILL.md` (plus any extra files it needs, e.g.
 `agents/`). The script auto-discovers every folder containing a `SKILL.md`, so adding a
-new skill is nothing more than creating a new folder here and re-running the install.
+new skill is nothing more than creating a new folder under `skills/` and re-running the
+install.
 
 ## Usage
 
 ```bash
-./install.sh            # install / sync every skill in this repo
+./install.sh            # install / sync skills, agents and global instructions
 ./install.sh --prune    # also remove home skills this repo no longer provides
 ./install.sh --help
 ```
@@ -50,7 +73,7 @@ new skill is nothing more than creating a new folder here and re-running the ins
 
 ## Adding a skill
 
-1. Create `./<name>/SKILL.md` with front matter:
+1. Create `./skills/<name>/SKILL.md` with front matter:
    ```markdown
    ---
    name: <name>
@@ -63,6 +86,12 @@ new skill is nothing more than creating a new folder here and re-running the ins
 2. Add any supporting files alongside it.
 3. Run `./install.sh`.
 
+## Editing the global instructions
+
+Harness-neutral rules go in `AGENTS.md`; rules that only make sense in Claude Code
+(Agent tool params, Workflow opts) go below the `@AGENTS.md` line in `CLAUDE.md`. Run
+`./install.sh` afterwards; both harnesses pick up the new content on their next session.
+
 ## pstack (universal port)
 
 A harness-neutral port of [pstack](https://github.com/cursor/plugins/tree/main/pstack)
@@ -72,13 +101,13 @@ skills (`how`, `why`, `architect`, `arena`, `swarm`, `interrogate`,
 `figure-it-out`, `reflect`, `blast-radius`, `recall`, `show-me-your-work`,
 `no-comments`, `technical-writing`, `automate-me`, `create-verification-skill`,
 `maintain-verification-skill`, `typescript-best-practices`). The 21 principles
-live in `poteto-mode/references/principles/`.
+live in `skills/poteto-mode/references/principles/`.
 
 What changed from upstream:
 
 - Everything Cursor-specific (the `Task` tool, model slugs, `~/.cursor` rules,
   cursor-team-kit skills) is replaced by one adapter,
-  `poteto-mode/references/harness.md`, which maps abstract delegation onto
+  `skills/poteto-mode/references/harness.md`, which maps abstract delegation onto
   Claude Code (native subagents + `codex exec` for OpenAI models) and Codex
   (`codex exec` children + `claude -p` for Claude models).
 - Model routing reads `~/.agents/pstack-models.md` (role → engine). Run
@@ -87,4 +116,4 @@ What changed from upstream:
 - `bro`, `unslop`, `tdd`, and `teach` are not ported; this repo / the installed
   skill set already has equivalents.
 
-Upstream license is preserved at `poteto-mode/LICENSE`.
+Upstream license is preserved at `skills/poteto-mode/LICENSE`.
