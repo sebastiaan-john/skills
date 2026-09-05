@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
+description: Keep an evidence-backed decision log for requested auditability or substantial unattended work.
 ---
 
 # Show me your work
@@ -50,27 +50,13 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 - Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
 - Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it (the **encode-lessons-in-structure** principle, `~/.agents/skills/poteto-mode/references/principles/encode-lessons-in-structure.md`).
 
-## Audit the log against the transcript
+## Check the evidence
 
-At the end of the run, before handing back, check the log told the truth. Read this run's transcript: Claude Code keeps it in `~/.claude/projects/<slug>/` as a `.jsonl` file, where `<slug>` is the working directory path with slashes replaced by dashes; Codex keeps session rollouts under `~/.codex/sessions/`. Use only the current workspace's transcript. Don't glob across `~/.claude/projects/*/`; that reads unrelated private chats. Walk the log against what actually happened:
+Before delivery, check consequential rows against the actual artifacts and relevant task history. A transcript is useful when a claim depends on what happened during the run; use only this task's transcript or digest. Do not read unrelated chats or require a whole transcript scan for a short log.
 
-- Every row maps to a real action. Cut invented or aspirational entries.
-- Each row's evidence resolves and shows what the row claims.
-- A fork, pivot, or abandoned approach that shaped the work but isn't logged is a gap. Add it.
-- Drop padding. If nobody would audit a row, it doesn't earn its place.
+Keep historical decisions intact and append corrections when later evidence changes them. Mark unsupported or mistaken claims explicitly; do not silently rewrite the history into a cleaner story. Never log intentions as completed work.
 
-Fix the log, not the story. If the work diverged from what a row claims, the row is wrong.
-
-## Cross-model review of the trail
-
-Before handing back, you must spawn a delegate on a different model family from the one that did the work, per the delegation guide (`~/.agents/skills/poteto-mode/references/harness.md`). Self-review is not a substitute; the point is fresh eyes you cannot bring yourself. The delegate reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
-
-- Decisions logged with weak or absent evidence.
-- Verification steps skipped or claimed without proof in the transcript.
-- Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
-- Gaps the user would otherwise miss on a casual skim.
-
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value; the model name is not. The self-audit asks if the log told the truth; this asks what the user should still scrutinize even when it did.
+Use an independent review of the trail when the user requests it or the stakes and length justify it. A different model can add perspective, but evidence establishes correctness. Report material unresolved flags with row/artifact pointers. A log does not require another agent or an empty Attention section by default.
 
 ## Reviewing the trail
 

@@ -1,28 +1,9 @@
 #!/usr/bin/env bash
-#
-# install.sh — publish the skills in this repo the way Vercel's agent-resources
-# work (https://vercel.com/docs/agent-resources/skills):
-#
-#   1. copy each ./skills/<name> into  ~/.agents/skills/<name>   (the real files)
-#   2. symlink it from  ~/.claude/skills/<name> -> ../../.agents/skills/<name>
-#             and from  ~/.codex/skills/<name>  -> ../../.agents/skills/<name>
-#
-# Claude Code reads ~/.claude/skills and Codex reads ~/.codex/skills; keeping
-# the real files in ~/.agents makes them shareable across agents from a single
-# source. Agent definitions in ./agents/*.md are installed the same way into
-# ~/.agents/agents with symlinks from ~/.claude/agents (Claude Code only).
-#
-# Global instructions are published the same way:
-#   ./AGENTS.md  -> ~/.agents/AGENTS.md  <- ~/.codex/AGENTS.md   (Codex)
-#   ./CLAUDE.md  -> ~/.agents/CLAUDE.md  <- ~/.claude/CLAUDE.md  (Claude Code)
-# CLAUDE.md is just "@AGENTS.md", so AGENTS.md is the single source of truth.
-# An existing regular file at a link location is moved aside to <file>.bak.
-#
-# Idempotent: re-running syncs the latest content and repairs any broken links.
-#
-# Usage:
-#   ./install.sh            install / sync skills, agents and global instructions
-#   ./install.sh --prune    also remove home skills that this repo no longer has
+# Install this repository's skills, agents, and shared instructions.
+# Usage: ./install.sh [--prune]
+# --prune removes only previously recorded owned skills no longer provided.
+# SKILLS_INSTALL_ROOT selects an isolated destination; the default is $HOME.
+# Existing instruction files at symlink destinations are saved as <file>.bak.
 
 set -euo pipefail
 
@@ -38,17 +19,28 @@ for arg in "$@"; do
 done
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-AGENTS_HOME="$HOME/.agents"
+INSTALL_ROOT="${SKILLS_INSTALL_ROOT:-$HOME}"
+AGENTS_HOME="$INSTALL_ROOT/.agents"
 AGENTS_DIR="$AGENTS_HOME/skills"
-CLAUDE_DIR="$HOME/.claude/skills"
-CODEX_DIR="$HOME/.codex/skills"
-AGENT_DEFS_DIR="$HOME/.agents/agents"
-CLAUDE_AGENTS_DIR="$HOME/.claude/agents"
-LOCKFILE="$HOME/.agents/.skill-lock.json"
+CLAUDE_DIR="$INSTALL_ROOT/.claude/skills"
+CODEX_DIR="$INSTALL_ROOT/.codex/skills"
+AGENT_DEFS_DIR="$AGENTS_HOME/agents"
+CLAUDE_AGENTS_DIR="$INSTALL_ROOT/.claude/agents"
+LOCKFILE="$AGENTS_HOME/.skill-lock.json"
+OWNED_FILE="$AGENTS_HOME/.skills-repo-owned"
 
 mkdir -p "$AGENTS_DIR" "$CLAUDE_DIR" "$CODEX_DIR" "$AGENT_DEFS_DIR" "$CLAUDE_AGENTS_DIR"
 
-# Collect the skill names this repo provides (any dir containing SKILL.md).
+previous_names=" "
+if [ -f "$OWNED_FILE" ]; then
+  while IFS= read -r name || [ -n "$name" ]; do
+    case "$name" in
+      ''|.|..|*[!a-zA-Z0-9._-]*) echo "invalid owned skill name: $name" >&2; exit 1 ;;
+    esac
+    previous_names="$previous_names$name "
+  done < "$OWNED_FILE"
+fi
+
 repo_names=" "
 copied=0
 for skill_md in "$REPO_DIR"/skills/*/SKILL.md; do
@@ -59,7 +51,6 @@ for skill_md in "$REPO_DIR"/skills/*/SKILL.md; do
   link="$CLAUDE_DIR/$name"
   repo_names="$repo_names$name "
 
-  # 1. Copy the skill into ~/.agents/skills (mirror exactly, drop stale files).
   if command -v rsync >/dev/null 2>&1; then
     rsync -a --delete "$src/" "$dest/"
   else
@@ -67,8 +58,6 @@ for skill_md in "$REPO_DIR"/skills/*/SKILL.md; do
     cp -R "$src" "$dest"
   fi
 
-  # 2. Point ~/.claude/skills/<name> and ~/.codex/skills/<name> at it with
-  #    relative symlinks. From inside either skills dir, ../../ resolves to $HOME.
   rm -rf "$link" "$CODEX_DIR/$name"
   ln -s "../../.agents/skills/$name" "$link"
   ln -s "../../.agents/skills/$name" "$CODEX_DIR/$name"
@@ -77,9 +66,6 @@ for skill_md in "$REPO_DIR"/skills/*/SKILL.md; do
   copied=$((copied + 1))
 done
 
-# Agent definitions (Claude Code subagents): ./agents/*.md -> ~/.agents/agents,
-# symlinked from ~/.claude/agents. Codex has no agents dir; CLI-bridged
-# delegates read these files by path instead.
 for agent_md in "$REPO_DIR"/agents/*.md; do
   [ -e "$agent_md" ] || continue
   fname="$(basename "$agent_md")"
@@ -89,9 +75,6 @@ for agent_md in "$REPO_DIR"/agents/*.md; do
   echo "  ✓ agents/$fname"
 done
 
-# Global instructions: ./AGENTS.md and ./CLAUDE.md -> ~/.agents, symlinked from
-# ~/.codex/AGENTS.md and ~/.claude/CLAUDE.md. A regular file already at the
-# link location (e.g. a hand-written ~/.codex/AGENTS.md) is kept as <file>.bak.
 link_instructions() {
   local src="$1" link="$2" rel="$3"
   [ -e "$src" ] || return 0
@@ -104,31 +87,29 @@ link_instructions() {
   ln -s "$rel" "$link"
   echo "  ✓ $(basename "$src") -> $link"
 }
-link_instructions "$REPO_DIR/AGENTS.md" "$HOME/.codex/AGENTS.md"  "../.agents/AGENTS.md"
-link_instructions "$REPO_DIR/CLAUDE.md" "$HOME/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
+link_instructions "$REPO_DIR/AGENTS.md" "$INSTALL_ROOT/.codex/AGENTS.md"  "../.agents/AGENTS.md"
+link_instructions "$REPO_DIR/CLAUDE.md" "$INSTALL_ROOT/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
 
 echo ""
 echo "Installed $copied skill(s):  $REPO_DIR/skills  ->  $AGENTS_DIR  ->  $CLAUDE_DIR"
 
-# --prune: drop home skills this repo no longer provides. Skills tracked in the
-# .skill-lock.json (installed by another source, e.g. mattpocock/skills) are
-# never touched — we only remove orphans left behind by a previous run of this
-# script.
-[ "$PRUNE" -eq 1 ] || exit 0
-
 pruned=0
-for dest in "$AGENTS_DIR"/*/; do
-  [ -d "$dest" ] || continue
-  name="$(basename "$dest")"
+if [ "$PRUNE" -eq 1 ]; then
+  for name in $previous_names; do
+    case "$repo_names" in *" $name "*) continue ;; esac
+    if [ -f "$LOCKFILE" ] && grep -Fq "\"$name\"" "$LOCKFILE"; then continue; fi
 
-  # Keep: still provided by this repo.
-  case "$repo_names" in *" $name "*) continue ;; esac
-  # Keep: managed by another installer (name appears in the lockfile).
-  if [ -f "$LOCKFILE" ] && grep -q "\"$name\"" "$LOCKFILE"; then continue; fi
+    echo "  pruning owned skill: $name"
+    rm -rf "$AGENTS_DIR/$name" "$CLAUDE_DIR/$name" "$CODEX_DIR/$name"
+    pruned=$((pruned + 1))
+  done
+else
+  repo_names="$repo_names$previous_names"
+fi
 
-  rm -rf "$AGENTS_DIR/$name" "$CLAUDE_DIR/$name" "$CODEX_DIR/$name"
-  echo "  ✗ pruned $name"
-  pruned=$((pruned + 1))
-done
+owned_tmp="$(mktemp "$OWNED_FILE.XXXXXX")"
+trap 'rm -f "$owned_tmp"' EXIT
+for name in $repo_names; do echo "$name"; done | LC_ALL=C sort -u > "$owned_tmp"
+mv "$owned_tmp" "$OWNED_FILE"
 
 echo "Pruned $pruned orphaned skill(s)."

@@ -13,7 +13,7 @@ Rework the change from the intended end state, not from the historical path that
 1. State the intended end state in one or two sentences.
 
 2. Search for real callers before preserving compatibility.
-   If a mode, prop, wrapper, route alias, or fallback has no current caller, delete it.
+   Check external consumers and persisted data as well as in-repo callers. Delete a mode, prop, wrapper, route alias, or fallback when it is no longer needed by the intended contract.
 
 3. Reshape around the final product surface.
    Prefer one clear component or flow over mode flags. Split only when it creates an obvious boundary such as state, layout, controls, or domain commands.

@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Use when another coding agent's perspective could help you reason more carefully, notice blind spots, or choose a better next step.
+description: Ask another model for a focused read-only perspective on a specific uncertainty or decision.
 ---
 
 # Second Opinion

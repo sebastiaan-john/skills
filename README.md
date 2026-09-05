@@ -1,119 +1,105 @@
-# skills
+# Skills
 
-Personal [Agent Skills](https://vercel.com/docs/agent-resources/skills), subagent definitions, and global instructions for Claude Code and Codex, kept in one repo and installed into your home directory with a single script.
+Personal skills, agent definitions, and shared instructions for Claude Code and Codex. Pstack carries nontrivial implementation through design, coding, review, verification, and PR delivery. Ordinary edits and questions can stay in one agent.
 
-```
-skills/<name>/SKILL.md   one folder per skill
-agents/<name>.md         Claude Code subagent definitions
-AGENTS.md                global instructions (single source of truth)
-CLAUDE.md                "@AGENTS.md" — Claude Code's view of the same file
-install.sh               publishes all of the above into ~/.agents, ~/.claude, ~/.codex
-```
+## Repository layout
 
-## How it works
+| Path | Purpose |
+|---|---|
+| `AGENTS.md` | Shared preferences, scope, sparse comments, verification, and delivery boundaries. |
+| `CLAUDE.md` | Imports AGENTS.md and adds Claude-specific capability notes. |
+| `skills/<name>/SKILL.md` | One skill entry point with a short trigger description. |
+| `skills/<name>/references/` | Supporting examples and specialist procedures, read when needed. |
+| `agents/` | Pstack implementation delegate and a read-only comment reviewer. |
+| `install.sh` | Copies this repository into the selected installation root. |
+| `tests/test_install.py` | Isolated tests of installation, ownership, and pruning. |
 
-The install follows the two-tier pattern Vercel uses for agent resources:
+See [the prompting update](docs/prompting-update.md) for the design decisions and validation limits of the current revision.
 
-```
-this repo/skills/<name>/SKILL.md
-        │  copy
-        ▼
-~/.agents/skills/<name>          ← the real files (source of truth on disk)
-        ▲  symlink                       ▲  symlink
-        │  ../../.agents/skills/<name>   │  ../../.agents/skills/<name>
-~/.claude/skills/<name>                 ~/.codex/skills/<name>
-(what Claude Code reads)                (what Codex reads)
-```
-
-Agent definitions in `./agents/*.md` install the same way to `~/.agents/agents/`,
-symlinked from `~/.claude/agents/` (Claude Code subagents; Codex delegates read
-them by file path instead).
-
-Global instructions follow the same pattern:
-
-```
-./AGENTS.md  ──copy──▶  ~/.agents/AGENTS.md  ◀──symlink──  ~/.codex/AGENTS.md   (Codex)
-./CLAUDE.md  ──copy──▶  ~/.agents/CLAUDE.md  ◀──symlink──  ~/.claude/CLAUDE.md  (Claude Code)
-```
-
-`CLAUDE.md` starts with `@AGENTS.md` and then carries only Claude Code-specific
-sections (subagent model routing, tool-specific notes); everything harness-neutral
-lives in `AGENTS.md`. Claude Code resolves the import against the symlink's real
-path (`~/.agents/AGENTS.md`), which is why both files are copied next to each other. If a regular file already exists
-at a link location (e.g. a hand-written `~/.codex/AGENTS.md`) the installer moves
-it to `<file>.bak` rather than overwriting it.
-
-- **`~/.agents/skills/`** holds the real skill folders. Keeping them here (rather than
-  directly in `~/.claude`) means any agent — Claude Code, Cursor, Codex — can point at
-  the same single source.
-- **`~/.claude/skills/`** contains *relative* symlinks (`../../.agents/skills/<name>`)
-  into that source. Claude Code discovers skills from this directory. The link is
-  relative so it keeps working if your home directory moves.
-
-Each skill is just a folder with a `SKILL.md` (plus any extra files it needs, e.g.
-`agents/`). The script auto-discovers every folder containing a `SKILL.md`, so adding a
-new skill is nothing more than creating a new folder under `skills/` and re-running the
-install.
-
-## Usage
+## Installation
 
 ```bash
-./install.sh            # install / sync skills, agents and global instructions
-./install.sh --prune    # also remove home skills this repo no longer provides
+./install.sh
+./install.sh --prune
 ./install.sh --help
 ```
 
-- **Idempotent.** Re-running mirrors the latest content (`rsync --delete` drops files
-  you removed from a skill) and recreates the symlinks, repairing any broken ones.
-- **`--prune`** deletes skills from `~/.agents/skills` and `~/.claude/skills` that are no
-  longer in this repo — handy after you rename or delete one. It is safe: skills tracked
-  in `~/.agents/.skill-lock.json` (installed by another source, such as
-  [`mattpocock/skills`](https://github.com/mattpocock/skills)) are never touched, so only
-  orphans left by a previous run of *this* script are removed.
+The default destination is your home directory. Skills are mirrored into `~/.agents/skills/<name>`, which Codex discovers directly. The installer creates relative links from `~/.claude/skills/<name>` and retains links from `~/.codex/skills/<name>` for existing installations. Avoid installing another copy of the same skill through a second source.
 
-## Adding a skill
+Agent definitions are copied into `~/.agents/agents/` and linked from `~/.claude/agents/`. Codex delegates can read the same definitions by path when the current harness does not register them as agent types.
 
-1. Create `./skills/<name>/SKILL.md` with front matter:
-   ```markdown
-   ---
-   name: <name>
-   description: One line telling Claude when to use this skill.
-   ---
+Shared instructions are copied together into `~/.agents/AGENTS.md` and `~/.agents/CLAUDE.md`. The installer links the former from `~/.codex/AGENTS.md` and the latter from `~/.claude/CLAUDE.md`. Existing regular instruction files at those link locations are moved to `<file>.bak`.
 
-   # <Name>
-   …instructions…
-   ```
-2. Add any supporting files alongside it.
-3. Run `./install.sh`.
+Installation mirrors the repository's skill names, including removal of stale files within those skill folders. It does not activate edits until you run the installer. Start a new harness session to pick up the installed instructions.
 
-## Editing the global instructions
+### Pruning ownership
 
-Harness-neutral rules go in `AGENTS.md`; rules that only make sense in Claude Code
-(Agent tool params, Workflow opts) go below the `@AGENTS.md` line in `CLAUDE.md`. Run
-`./install.sh` afterwards; both harnesses pick up the new content on their next session.
+The installer records installed skill names in `~/.agents/.skills-repo-owned`. `--prune` removes only names previously recorded there and no longer provided by this repository. Skills claimed in `.skill-lock.json` are preserved and released from this installer's ownership.
 
-## pstack (universal port)
+The first run after upgrading records current names. It cannot identify removed skills from installations that predate the ownership record, so it leaves those alone. A normal install preserves ownership of removed names until a later prune. This avoids treating every untracked global skill as an orphan.
 
-A harness-neutral port of [pstack](https://github.com/cursor/plugins/tree/main/pstack)
-(MIT, by Lauren Tan / poteto), originally a Cursor plugin. The entry point is
-`poteto-mode`, a router that matches a task to a playbook and drives the other
-skills (`how`, `why`, `architect`, `arena`, `swarm`, `interrogate`,
-`figure-it-out`, `reflect`, `blast-radius`, `recall`, `show-me-your-work`,
-`no-comments`, `technical-writing`, `automate-me`, `create-verification-skill`,
-`maintain-verification-skill`, `typescript-best-practices`). The 21 principles
-live in `skills/poteto-mode/references/principles/`.
+To stage installation without changing your active setup:
 
-What changed from upstream:
+```bash
+SKILLS_INSTALL_ROOT=/tmp/skills-stage ./install.sh
+```
 
-- Everything Cursor-specific (the `Task` tool, model slugs, `~/.cursor` rules,
-  cursor-team-kit skills) is replaced by one adapter,
-  `skills/poteto-mode/references/harness.md`, which maps abstract delegation onto
-  Claude Code (native subagents + `codex exec` for OpenAI models) and Codex
-  (`codex exec` children + `claude -p` for Claude models).
-- Model routing reads `~/.agents/pstack-models.md` (role → engine). Run
-  `/setup-pstack` to regenerate it. Multi-model review panels stay genuinely
-  multi-model in both harnesses via the two CLIs.
-- `bro`, `unslop`, `tdd`, and `teach` are not ported; this repo / the installed
-  skill set already has equivalents.
+This writes the same `.agents`, `.claude`, and `.codex` layout beneath the selected directory. Use a disposable directory when testing pruning.
 
-Upstream license is preserved at `skills/poteto-mode/LICENSE`.
+## Pstack workflow
+
+The entry point is [poteto-mode](skills/poteto-mode/SKILL.md). Its default implementation path is:
+
+1. Understand the affected behavior and choose a suitable design.
+2. Implement coherent units, delegating independent work when useful.
+3. Review correctness, complexity, scope, and excessive comments.
+4. Verify the changed behavior and relevant checks.
+5. Commit, open a real PR, and drive it to merge-ready when delivery includes a PR.
+
+A local-only request, a design checkpoint, a read-only investigation, or another explicit stopping point takes precedence. Merging and deployment need separate authorization. Pstack does not automatically send messages, create unrelated tickets, repair other skills, or start extra PRs.
+
+Architecture comparisons, adversarial review, broad exploration, and long-running programs remain available. They are selected for a task that needs them rather than added to every change. The 21 principle documents remain as optional rationale under `skills/poteto-mode/references/principles/`.
+
+### Models and tools
+
+[The harness adapter](skills/poteto-mode/references/harness.md) owns delegation mechanics. Ordinary Claude delegates use Opus 5 for cost control; Fable is reserved for the hardest work. Ordinary Codex delegates inherit the current model. Cross-provider work can use the relevant CLI. Explicit role overrides live in `~/.agents/pstack-models.md`; `/setup-pstack` changes them when requested and validates access without assuming an installed CLI can run every model.
+
+`claude:default` and `codex:default` explicitly select the provider CLI's configured default, with no model flag. The ordinary Claude delegate default is `claude:opus`, not `claude:default`, because the CLI default may be Fable. They are routing values, not model IDs. Explicit model assignments must be accepted by the selected tool or CLI. Do not treat repeated aliases as different models in a comparison.
+
+Claude Code keeps Browserbase through `browse` as its browser route and never uses Claude's web/Chrome integration. Codex can use its own native browser. Claude can delegate computer use to Codex where those capabilities are needed.
+
+[Optional dependencies](skills/poteto-mode/references/dependencies.md) have explicit fallbacks. Test-first fixes do not require an external `tdd` skill, explanations do not require `teach`, and visual options do not require `html-communication`. Use existing project verification before creating a new permanent verification skill.
+
+[Shipping](skills/poteto-mode/playbooks/shipping.md) distinguishes Graphite-managed stacks from independent GitHub PRs and plain Git stacks. The specialized Autopilot workflows require Graphite. Plain stacks land one verified root at a time; child PRs must not be armed for auto-merge against their parent branches.
+
+### Skill invocation
+
+`unslop` retains its complete original style and applies to every prose surface, including replies, comments, documentation, and agent instructions. Load it once and keep using it while writing; it is not limited to explicit editing requests.
+
+Keep other descriptions short and specific about when a skill applies. Place long examples in references. The harness loads metadata before choosing relevant skill bodies; disk size is not the startup context size.
+
+For a deliberately manual skill, Claude uses `disable-model-invocation: true` in frontmatter. Codex uses a separate `agents/openai.yaml` policy:
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+Use these controls according to the intended workflow and account for any scheduled use. Pstack remains available for nontrivial implementation under the shared working agreement; this update does not disable it globally. `bro` and `zero-tech-debt` retain their manual intent in both harnesses.
+
+## Editing and verification
+
+Edit the repository source, review the diff, and install only when you want the changes in your active setup. New skill folders need valid frontmatter with a name and a short description, plus any referenced files.
+
+Run the installer tests without writing to your active installation:
+
+```bash
+python3 -B -m unittest discover -s tests -v
+bash -n install.sh
+```
+
+The PR watcher and orchestration helpers keep their own package and tests in `skills/poteto-mode/scripts/`. Their implementation is separate from the prompt changes.
+
+## Upstream
+
+Pstack is adapted from [Lauren Tan / poteto's Cursor plugin](https://github.com/cursor/plugins/tree/main/pstack). This repository keeps a shared harness adapter and optional role configuration for Claude Code and Codex. Preserve the [upstream MIT license](skills/poteto-mode/LICENSE) when changing the port.

@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: Use this skill automatically when you feel your code is ready for human review, and whenever writing or reviewing code comments. Ready means the code works and achieves a stated goal, verified by your own tests and/or, if you deem it necessary, human testing.
+description: Simplify a working change before review by removing unnecessary complexity, repetition, and excessive comments within scope.
 ---
 Review changes in the current branch, or in the scope the user specifies. Apply these criteria without changing behavior. Only touch code in that scope, and run the relevant existing checks after changes.
 
@@ -16,23 +16,21 @@ Variable names, function names, and comments are all prose. Apply Orwell's rules
 > 
 > Never use a foreign phrase, a scientific word, or a jargon word if you can think of an everyday English equivalent.
 
-Latinate vocabulary (reconcile, coalesce, normalize, reconciliation) sounds technical and abstract; Anglo-Saxon words (prune, run, watch, stop, drop, walk) are short and physical. Prefer the Saxon word.
+Prefer familiar words, but retain established domain and technical terms when they describe the operation precisely.
 
 ### Names
 
 1. **One word per concept, one concept per word.** Keep a vocabulary. If `sync` names "pulling remote changes," it cannot also name "flushing edits to disk;" rename one of them.
 2. **Cut words the context already carries.** A module named `workspaceWatcher` does not need `startNativeWorkspaceWatcher`; `watchWorkspace` says the same thing.
-3. **A compound name is usually a hedge:**
-
-- ❌ `lastObservedDiskContent` is a specification to defend
-- ✅ `baseline` is a readable description
+3. **Choose names that expose the relevant meaning.** `baseline` works when the scope makes the comparison clear; a more specific name is better when several baselines coexist. Do not trade precision for word count.
 
 ### Comments
 
-State, in plain English, the constraint the code cannot show: why the **non-obvious** exists.
+Use comments to explain useful behavior, usage, or constraints that names and types do not make clear.
 
-- ✅ If code is complex and the implementation is non-obvious, add a comment.
-- ✅ If a function contains complex behaviors or side effects, add a doc comment.
+- Prefer clearer names or a simpler local expression over adding an explanation. Complexity or side effects alone do not justify a doc comment.
+- Welcome concise function/class docstrings for internal and public code when they add useful caller information. Do not document every function by habit. Shorten overlong explanations without losing their useful content.
+- Preserve legal notices, necessary tool directives, and non-obvious constraints.
 - 🗑️ If a comment narrates change history from the conversation, delete it.
 - 🗑️ If a comment restates code whose behavior is self-evident, delete it.
 

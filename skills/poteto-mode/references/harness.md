@@ -1,79 +1,55 @@
 # Delegation guide
 
-How pstack skills spawn delegates, pick models, and run work in the background on each harness. Every ported skill that says "per the delegation guide" means this file. The two supported harnesses are Claude Code and OpenAI Codex CLI. Detect which one you are: Claude Code has the `Agent` tool; Codex does not.
+Use the capabilities actually exposed by the current harness. Claude Code and Codex can both have native agents; tool names and model override schemas vary by version. Inspect the available tool contract rather than identifying the harness by the absence of one tool.
 
 ## Roles and engines
 
-Skills name a **role** (`interrogate reviewers`, `feature, refactoring`, `judgment and prose`, ...). Roles resolve to **engines** via `~/.agents/pstack-models.md` when that file has a line for the role, else via the defaults printed in the skill. An engine is one of:
+Read `~/.agents/pstack-models.md` only when selecting a delegate. Explicit user and configured role choices override defaults. Ordinary Claude Code delegates use `claude:opus` (Opus 5) for cost control, with `model: "opus"` on native calls. Ordinary Codex delegates inherit the current model. An unconfigured Claude slot in a cross-provider panel also uses Opus, not the Claude CLI default, which may be Fable. Reserve Fable for explicitly chosen roles or the hardest design, verification, and judgment tasks. Panel roles use the requested number of reviewers/candidates; without a number, start with two independent attempts and use another provider when available.
 
-- `claude:<model>` — a Claude model. `<model>` is `fable`, `opus`, `sonnet`, or `haiku`.
-- `codex:<model>` — an OpenAI model run through the Codex CLI, e.g. `codex:gpt-5.6-sol`.
-- `inherit` (alias `auto`) — the parent harness's own model, no override.
+Supported engine notation:
 
-Panel roles hold a comma-separated list; one delegate runs per entry, and the list length sets the fan-out. `inherit` entries still count toward the fan-out.
+- `inherit` (or `auto`): an explicit choice of the parent's current model, with no override. This is not the default for ordinary Claude delegates when the parent is Fable.
+- `claude:<model>` or `codex:<model>`: a model accepted by that provider's current tool or CLI.
+- `claude:default` or `codex:default`: that CLI's configured default; omit the CLI's model flag. This is an explicit routing value, not a literal model ID or the ordinary Claude delegate default.
 
-If an engine's CLI is unavailable (command not found, not logged in), fall back to `inherit` for that entry, say so in the reply, and keep going. Never block the task on a missing engine.
+Resolve aliases and report the actual model when available. Do not invent an exact version when the provider only returns an alias. For cross-model panels, avoid duplicate resolved models unless repeated attempts were requested. If an engine is unavailable, continue useful work with available delegates or the lead, and state the substitution. A same-model fallback is not cross-model validation.
 
-## Spawning a delegate
+## Native agents first
 
-### From Claude Code
+Prefer native delegates when they support the assigned provider/model and needed tools. Pass model overrides only in the format that tool accepts. For read-only work, use the narrowest supported permissions that still allow the required evidence reads. A tool allowlist is not interchangeable with a sandbox policy.
 
-- Engine `inherit` or `claude:*` — use the `Agent` tool. Pass `model` for `claude:*` (`fable`, `opus`, `sonnet`, `haiku`); omit it for `inherit`. Read-only delegates use `subagent_type: "Explore"`; anything that writes uses the default general-purpose type. Independent delegates go out in one message so they run in parallel.
-- Engine `codex:*` — use Bash. Prompt on stdin, workspace rooted at the repo:
+Assign a bounded question or implementation slice, file ownership, constraints, relevant pointers, and acceptance criteria. Run independent work concurrently and keep doing useful lead work. Reuse a relevant agent for follow-up; start fresh when independent judgment or a different scope matters. Follow the native lifecycle for waiting, steering, and cancellation rather than launching duplicate work after a slow response.
 
-  ```bash
-  cat <<'PROMPT' | codex exec --ephemeral -m <model> -s read-only -C "$PWD" -
-  <the delegate prompt>
-  PROMPT
-  ```
+## CLI bridges
 
-  `-s read-only` for reviewers and investigators; `-s workspace-write` for code-writing delegates. Add `--enable` features only if the skill asks. Run long codex delegates with `run_in_background: true` on the Bash call.
+Use a CLI when the native harness cannot run the requested provider or capability. Check installed help and supported model options before relying on a template. Send the prompt as data through stdin or a file, not interpolated shell code.
 
-### From Codex
+Codex read-only template:
 
-- Engine `inherit` or `codex:*` — use your native subagent/collab mechanism if this build has one. Otherwise run a child Codex:
+```bash
+cat <<'PROMPT' | codex exec --ephemeral -s read-only -C "$PWD" -
+<bounded question, scope, evidence pointers, return format>
+PROMPT
+```
 
-  ```bash
-  cat <<'PROMPT' | codex exec --ephemeral -m <model> -s workspace-write -C "$PWD" -
-  <the delegate prompt>
-  PROMPT
-  ```
+For an explicitly assigned implementation slice, select `-s workspace-write`. Add `-m <model>` only for an explicit resolved model, not `inherit` or `default`.
 
-  (`-s read-only` for reviewers; omit `-m` for `inherit`.) Background it with the shell (`... > /tmp/<label>.log 2>&1 &`) and poll the log.
-- Engine `claude:*` — use the Claude Code CLI in print mode. Read-only:
+Claude read-only workspace template for the ordinary Opus default:
 
-  ```bash
-  cat <<'PROMPT' | claude -p --model <model> --tools "Read,Grep,Glob,LS" --no-session-persistence "Answer the prompt from stdin. Do not modify files."
-  <the delegate prompt>
-  PROMPT
-  ```
+```bash
+cat <<'PROMPT' | claude -p --model opus --tools "Read,Grep,Glob" --no-session-persistence "Answer the task from stdin. Do not modify files."
+<bounded question, scope, evidence pointers, return format>
+PROMPT
+```
 
-  For a code-writing Claude delegate use `--permission-mode acceptEdits` and drop the `--tools` restriction.
+Replace `--model opus` for an explicit supported model choice. Omit the flag only when `claude:default` is deliberately selected. For evidence outside the workspace, choose the necessary read tools according to the installed CLI instead of dropping all restrictions. For implementation, use the existing configured permission policy and the authorized file scope. Do not bypass permission checks or broaden access to recover from an error.
 
-## Delegate hygiene (both harnesses)
+## Background
 
-- Pass file pointers, not inlined file contents, unless the delegate cannot read the workspace.
-- One consolidated prompt per delegate. Do not chain interrupts; fire a fresh delegate with consolidated scope instead.
-- You own every delegate's work: review the diff, write your own summary.
-
-## Background work
-
-- Claude Code: subagents already run without blocking; long shell commands take `run_in_background: true`. Long-running loops use `/loop` or a scheduled wakeup if available.
-- Codex: background shell jobs with output redirected to a log file; automations for scheduled or recurring runs.
+Use the harness's background command facility when available. Track the process/session and output path so completion and cancellation are observable. A detached shell process does not guarantee continuation after the host exits. Scheduled or recurring work uses the harness's actual scheduling tools and the user's requested stopping condition.
 
 ## Agents
 
-pstack ships two agent definitions in `~/.agents/agents/`: **poteto-agent** (the full mode as a delegate) and **Comment Sicko** (read-only comment reviewer).
+`poteto-agent` is useful for a substantial implementation slice that needs the shared pstack contract. A bounded helper does not need the full wrapper. `Comment Sicko` is a read-only specialist for a dedicated comment audit. Use the installed agent type only if exposed; otherwise pass the relevant definition as task context with matching permissions.
 
-- Claude Code: they are installed into `~/.claude/agents/`, so pass `subagent_type: "poteto-agent"` (or `"Comment Sicko"`) to the `Agent` tool directly.
-- Codex, or any CLI-bridged delegate: emulate by prefixing the delegate prompt with:
-
-  > Read `~/.agents/skills/poteto-mode/SKILL.md` in full, including its Principles index, before doing any work. Then:
-
-  (For Comment Sicko, prefix with the contents of `~/.agents/agents/comment-sicko.md` instead, and keep the delegate read-only.)
-
-Use a poteto-agent delegate for any code-writing delegate spawned inside a playbook step. Routed workflow skills (`how`, `why`, `interrogate`, `reflect`, `swarm`) prescribe their own delegate setup; respect what the skill prescribes.
-
-## Asking the user
-
-Where a skill says "ask the user": Claude Code uses the AskUserQuestion tool; Codex asks in its reply. Both harnesses keep pstack's rule: prefer settling empirical forks with a prototype over asking.
+The lead checks important findings and integrated behavior and owns final delivery unless assigned otherwise. Delegate output names changed files, observed checks, remaining limits, and the revision where relevant. Do not forward a self-report as proof or run competing parent/child PR loops.

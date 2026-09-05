@@ -1,0 +1,77 @@
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+class InstallTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        self.repo = self.root / "repo"
+        self.target = self.root / "target"
+        self.repo.mkdir()
+        shutil.copyfile(Path(__file__).resolve().parents[1] / "install.sh", self.repo / "install.sh")
+        (self.repo / "AGENTS.md").write_text("Shared preferences\n")
+        (self.repo / "CLAUDE.md").write_text("@AGENTS.md\n")
+        self.skill("example")
+
+    def skill(self, name):
+        path = self.repo / "skills" / name
+        path.mkdir(parents=True)
+        (path / "SKILL.md").write_text(f"---\nname: {name}\n---\nExample\n")
+        return path
+
+    def install(self, *args, check=True):
+        return subprocess.run(
+            ["bash", str(self.repo / "install.sh"), *args],
+            env={**os.environ, "SKILLS_INSTALL_ROOT": str(self.target)},
+            capture_output=True, text=True, check=check,
+        )
+
+    def test_sync_links_and_owned_removal_leave_unowned_skills_alone(self):
+        unowned = self.target / ".agents/skills/independent"
+        unowned.mkdir(parents=True)
+        (unowned / "SKILL.md").write_text("Not managed by this repository\n")
+        self.install("--prune")
+        canonical = self.target / ".agents/skills/example"
+        for harness in [".claude", ".codex"]:
+            self.assertEqual((self.target / harness / "skills/example").resolve(), canonical)
+        self.assertEqual((self.target / ".claude/CLAUDE.md").read_text(), "@AGENTS.md\n")
+
+        (self.repo / "skills/example/SKILL.md").write_text("Updated\n")
+        self.install()
+        self.assertEqual((canonical / "SKILL.md").read_text(), "Updated\n")
+        shutil.rmtree(self.repo / "skills/example")
+        self.install()
+        self.assertTrue(canonical.exists())
+        self.install("--prune")
+        self.assertFalse(canonical.exists())
+        for harness in [".claude", ".codex"]:
+            self.assertFalse((self.target / harness / "skills/example").is_symlink())
+        self.assertTrue((unowned / "SKILL.md").exists())
+
+    def test_removed_skill_claimed_by_another_installer_is_preserved(self):
+        self.install()
+        shutil.rmtree(self.repo / "skills/example")
+        (self.target / ".agents/.skill-lock.json").write_text('{"skills": {"example": {}}}\n')
+        self.install("--prune")
+        self.assertTrue((self.target / ".agents/skills/example/SKILL.md").exists())
+        self.assertEqual((self.target / ".agents/.skills-repo-owned").read_text(), "")
+
+    def test_invalid_ownership_record_cannot_escape_skill_directory(self):
+        self.install()
+        sentinel = self.target / ".agents/preserve"
+        sentinel.write_text("Keep\n")
+        (self.target / ".agents/.skills-repo-owned").write_text("../preserve\n")
+        result = self.install("--prune", check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("invalid owned skill name", result.stderr)
+        self.assertEqual(sentinel.read_text(), "Keep\n")
+
+
+if __name__ == "__main__":
+    unittest.main()

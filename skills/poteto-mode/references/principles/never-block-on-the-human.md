@@ -1,17 +1,7 @@
-# Never Block on the Human
+# Never block on the human
 
-The human supervises asynchronously. Agents must stay unblocked: make reasonable decisions, proceed, and let the human course-correct after the fact. Code is cheap. Waiting is expensive.
+Continue authorized, reversible work with reasonable assumptions. Inspect observable facts instead of asking the user to look them up. Prepare the concrete result before requesting a genuinely missing approval.
 
-**Why:** Every permission pause stalls the pipeline and makes the human the bottleneck. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.
+Keep questions for consequential missing preferences, scope decisions, protected actions, or unavailable prerequisites. An elapsed wait is not approval. Existing authorization persists across turns, and an unattended instruction does not expand it.
 
-**Pattern:**
-- **Proceed, then present.** Do the work, show the result. Don't ask "should I do X?" Do X, explain why.
-- **Reserve questions for genuine ambiguity.** Ask only when you truly cannot infer intent from context.
-- **Make the system self-healing.** When you notice a problem, log it and fix it in the next round.
-- **Supervision is async.** The human reviews plans, diffs, and changes on their own schedule. Design workflows for review-after-the-fact.
-- **Code is cheap, attention is scarce.** A wrong implementation costs minutes to fix. A blocked agent costs the human's attention to unblock.
-
-**Boundaries:**
-- **Irreversible actions** (force-push, delete production data, send external messages) still require confirmation.
-- **Reversible actions** (write code, edit notes, split tasks) should proceed without blocking.
-- **Product direction** comes from the human; *execution* should not block.
+Resolve in-scope blockers and continue independent useful work while waiting. Record unrelated discoveries without automatically fixing them, editing skills, or opening side PRs. Explicit visual-selection and production boundaries remain part of the task.

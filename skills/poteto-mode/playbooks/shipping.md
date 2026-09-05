@@ -1,20 +1,30 @@
 ### Shipping
 
-**You own what lands. Verify each PR independently, land only the verified run from the root, then keep your hands off the queue.** For "land the stack", "ship it", "enable merge when ready", or the second half of a stack that **Babysit** already drove to green.
+For an explicit request to merge, land, ship, or enable merging. A green PR or completed Babysit run alone does not authorize landing.
 
-This is the half after `playbooks/babysit.md`. Babysit makes a stack mergeable. Shipping decides what is actually safe to merge and lets Graphite drain it — with Graphite (`gt`) when the repo uses it; otherwise plain `git` branches plus `gh pr`, and GitHub merge queue / auto-merge instead of merge-when-ready. Green is not safe, and the gap between those two words is where this playbook lives.
+## Establish the verified run
 
-1. **Verify every PR independently before arming anything.** One subagent per PR, not batched, each a background delegate (delegation guide, `../references/harness.md`, Background section), each exercising the real surface through the project's verification skill (create one with `/create-verification-skill`) as the change demands, against parent versus head. Each returns `PASS`, `PASS+NOTES` or `FAIL` and posts that verdict on its own PR so the record outlives the chat. Safe means a verdict from an agent that did not write the code. CI green is not a verdict, and an approving bot review is not a verdict.
-2. **Land only the contiguous verified run rooted at the bottom.** Walk up from the lowest unmerged PR and stop at the first one without a passing verdict, where both `PASS` and `PASS+NOTES` pass. A verified PR sitting above an unverified one is not landable, because merging it would pull the gap in underneath it. Report the ceiling as a PR number and say what breaks the chain.
-3. **Re-check that the verdicts still describe the code.** A restack rewrites every SHA above it and silently invalidates every verdict without touching a single check. Compare `git patch-id` at the verdict SHA against the current head before trusting an older verdict, and re-verify anything that actually drifted. Twenty-one verdicts went stale this way in one run with no signal at all.
-4. **Arm merge-when-ready through Graphite, and pass `--always`.** A no-op submit skips the Graphite update and silently arms nothing, which reads exactly like success.
-   ```bash
-   gt submit --merge-when-ready --always --update-only --no-interactive
-   ```
-5. **Never enable GitHub auto-merge on a stack.** Only the root targets protected trunk. Every child targets its unprotected parent branch and already reads `CLEAN`, so GitHub would merge children into parents immediately and collapse the stack into itself. Graphite is what makes the merges sequential. If a previous agent armed it, disarm with `gh pr merge <n> --disable-auto` and confirm the field is back off.
-6. **Do not read `autoMergeRequest` as proof that MWR is armed.** It stays off until Graphite reaches that PR at the queue front, so an unarmed reading is meaningless and acting on it leads to re-submitting branches that were already fine. Confirm arming from Graphite's own state, and if you cannot, say so rather than inferring it.
-7. **Once the queue is draining, stop touching the stack.** No `gt sync`, no restack, no speculative pushes, and no `gt submit --stack`, which reaches downstack into PRs that are mid-merge. Even a plain `gt submit` can retarget a base if local Graphite tracking has diverged, so never run `gt` from a worktree whose parentage you have not just checked. Independent work gets re-parented onto trunk and shipped on its own.
-8. **Watch the drain, do not drive it.** Arm the watcher in queued mode over the verified run and hold it under the harness loop feature (Claude Code `/loop`; Codex automations), re-armed after any verdict you act on, until COMPLETE at the ceiling. ADVANCE is progress, not termination. Bases retarget and `graphite-base/*` refs get cut as each PR merges; that is Graphite working, not damage. Report each merge and the new ceiling. If the queue stalls, diagnose before mutating, because a stalled queue and a broken stack look identical from the outside.
-9. **Stop at the ceiling.** When the verified run is merged, report what landed, what the next unverified PR is, and what verifying it would take. Extending the run is a new pass through step 1, not a judgment call you make at 3am.
+Record the authorized PRs, their order, actual head/base revisions, and repository merge policy. Distinguish a Graphite-managed stack, independent trunk-targeting PRs, and a plain Git stack with child PRs targeting parent branches.
 
-**Reply:** the verified run and its ceiling, each PR's verdict and who produced it, what you armed and how you confirmed it, what landed, and what the next gap needs.
+Have the relevant behavior independently verified for each PR against its base. Reuse a valid independent verdict for the same head and base; do not require a fresh agent merely because this stage began. A reviewer may handle sequential PRs if it verifies each separately. Return `PASS`, `PASS+NOTES`, or `FAIL` with evidence and revisions. CI status alone is not the behavioral verdict.
+
+Land only the contiguous verified run from the root, within the authorized set. Record the ceiling. Changed code or base context requires reassessment and affected verification. Equal patch IDs help identify unchanged edits but do not prove behavior is unchanged on a different base.
+
+## Graphite-managed stack
+
+1. Confirm local tracking matches the remote stack and the selected submission includes only the authorized, verified run. Use an isolated checkout with correct tracking; do not mutate other work to prepare it.
+2. Use Graphite merge-when-ready for that run. Where supported by the installed CLI, `gt submit --merge-when-ready --always --update-only --no-interactive` forces the metadata update even on a no-op submit. Check the current CLI's scope and flags before running it; do not arm unverified ancestors or descendants accidentally.
+3. Confirm arming in Graphite's own state. GitHub's `autoMergeRequest` does not establish Graphite queue state. Do not enable GitHub auto-merge on child PRs targeting parent branches.
+4. Once the queue drains, observe it without restacking, syncing, or resubmitting those branches. Keep a frozen bottom-to-top list of the verified run for `../scripts/watch-pr/watch-pr` in queued mode. Stop at the authorized ceiling. Investigate a stalled queue before mutating it.
+
+## GitHub without Graphite
+
+- **Independent PR targeting trunk:** use the repository's permitted merge method or merge queue for the verified head. GitHub CLI supports `--match-head-commit <sha>` to reject a changed head. Use auto-merge only when authorized and appropriate to the repository's queue policy; never bypass branch protection with admin overrides.
+- **Plain Git stack:** land one verified root at a time. Never arm auto-merge on a child while it targets its parent. Confirm the root merged, inspect the next PR's actual base, and retarget/rebase the owned next slice onto the intended trunk as needed without retaining already landed commits. Reverify affected behavior and required checks on that head/base before landing it. Do not assume GitHub will reproduce Graphite's restacking or queue semantics.
+- If safe continuation requires rewriting shared history without authorization, prepare the exact change and pause at that boundary. Do not fall back to a broad force-push or enable every PR at once.
+
+Use the watcher or the hosting tool's status to observe completion. An armed queue is not a completed merge. Stop when the verified authorized run is merged, or report the specific remaining blocker while continuing independent authorized work.
+
+**Reply:** what was independently verified, the method used, what actually merged, and the next gap or ceiling.
+
+References: [Graphite command reference](https://graphite.com/docs/command-reference), [GitHub CLI merge reference](https://cli.github.com/manual/gh_pr_merge). Verify installed CLI behavior before execution.

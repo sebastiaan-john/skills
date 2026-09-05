@@ -1,21 +1,12 @@
 ### Feature
 
-**You own the design. Plan, review, verify.** Delegate implementation; stay in the lead.
+Carry the behavior change through implementation, review, verification, and the agreed delivery point.
 
-1. `how` over the affected subsystem.
-2. `architect` for parallel design exploration. Skipping stays as `architect skipped: <reason>`; do not fold the design decision silently into implementation.
-3. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:
-   - **Blocking first steps.** Gates run before fan-out.
-   - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.
-   - **Shared mutable state.** Default to splitting the target (the **separate-before-serializing-shared-state** principle, `../references/principles/separate-before-serializing-shared-state.md`). Serialize only for real invariants.
-   - **Smallest safe decomposition.** If one worker is best, name why.
-4. Delegate code-writing to a subagent on the `feature, refactoring` role's engine, resolved from `~/.agents/pstack-models.md` (default `inherit`, the parent model) and spawned per the delegation guide (`../references/harness.md`), with a specific scope (file paths, named data shape and its organizing structure per the **model-the-domain** principle (`../references/principles/model-the-domain.md`) — a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before the delegate writes logic — and success criteria); review its diff yourself. When the implementation admits multiple valid shapes (error handling, abstraction layer, test structure), delegate via the **arena** skill (`~/.agents/skills/arena/SKILL.md`) instead so the runners surface the alternatives and the cross-judge guards the pick. Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved). You can spawn a subagent even though you are one; "the app is small" and "a subagent cannot spawn one" are both wrong. A subagent forbidden to spawn satisfies this by owning the diff directly with the same review separation; no "standing by" reply that waits on a nested agent. Comments per **Comments**. Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
-5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass; flag it.
-6. Rebase into small, ordered commits; stack follow-ups.
-   Use the **sequence-verifiable-units** principle (`../references/principles/sequence-verifiable-units.md`), building, verifying, and committing each small unit before the next.
-7. If the design is contested, `interrogate` before shipping.
-8. Run **Opening a PR**.
+1. Understand the affected path and acceptance criteria. Reuse existing exploration; use `how` only for an unresolved behavior question.
+2. Name the data shape, ownership, and important integration boundaries. Use `architect` for a consequential unresolved design choice. Explore competing candidates only when their tradeoff matters.
+3. Implement in coherent units. Delegate independent slices when useful, with explicit file ownership and success criteria. Keep a coupled change with one owner. A small feature can stay with the lead; a substantial delegated change gets independent review. The lead continues integration or verification work while delegates run.
+4. Exercise the changed behavior on its matching surface and run relevant checks. Add focused durable tests where they protect the behavior. Do not generate a permanent verification skill or commit scratch probes merely to satisfy a stage.
+5. Review the diff for correctness, scope, simplicity, and sparse comments. Verify findings and fix the real ones. Use an existing independent review rather than stacking equivalent passes. Recheck affected behavior after fixes.
+6. Deliver through **Opening a PR** when PR delivery is in scope. Otherwise present the verified local result. Keep commits coherent and passing; do not split one small feature into a stack solely to increase PR count.
 
-Code-coupled work (one feature, one migration) goes to a single owner with the checkpoint inline; that owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts (audits, cross-subsystem investigations, competing experiments). Rewrite the checkpoint at phase boundaries; spawn a fresh owner rather than chaining interrupts.
-
-**Reply:** what you built, what you chose and why, open decisions. Tables for design alternatives.
+**Reply:** the resulting behavior, consequential design choice, verification, delivery status, and unresolved limits.

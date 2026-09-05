@@ -1,104 +1,11 @@
 # Plan
 
-Produce a phased implementation plan grounded in the **Principles** section of the `poteto-mode` skill. The plan is the deliverable. Do not implement.
+Produce the requested implementation plan without implementing it. Match detail to the uncertainty and dependencies, not an arbitrary file count. A narrow request may need only a few steps in the response.
 
-Open a todolist with one item per step below.
+1. Establish scope, constraints, delivery boundary, and observable completion. Infer routine choices from the request and project; ask only for a consequential missing decision.
+2. Read the affected paths and reuse existing evidence. Delegate independent exploration when it improves coverage. A native planning agent can help if given the same scope and constraints; the wrapper name does not establish quality.
+3. Identify the important data shape, ownership, dependencies, and verification path. Use an architectural sketch when it resolves a real structural choice. Read individual principle references only when useful; do not load the full catalog.
+4. Order coherent units with their acceptance checks and owners. Call out shared writes, protected actions, and any requested human checkpoint. Do not add a phase for every optional skill or an alternative the constraints already rule out.
+5. Return the plan in the requested location and format. Use a single file unless a large program benefits from a directory of phase documents. Preserve the plan's read-only boundary until implementation is authorized.
 
-## 0. Triage
-
-Skip the plan when the change is one or two files with an obvious approach. Say so and stop.
-
-Plan when the change spans three or more files, introduces architecture, has competing approaches or unclear scope, or the user asked for one.
-
-## 1. Re-read principles
-
-Read the **Principles** section of the `poteto-mode` skill end to end, and the principle files it indexes (`principles/`). The principles govern every plan decision; cross-link them.
-
-## 2. Scope and constraints
-
-State your read of scope and constraints in one paragraph. Ask the user only for genuinely ambiguous intent (the **never-block-on-the-human** principle, `principles/never-block-on-the-human.md`); give concrete options with each open question.
-
-Resolve what is in scope vs explicitly out, technical or platform constraints, patterns to preserve, and the definition of done.
-
-## 3. Explore in subagents
-
-Delegate codebase exploration (the **guard-the-context-window** principle, `principles/guard-the-context-window.md`).
-
-- Prefer a poteto-agent delegate (delegation guide, `harness.md`, Agents section). A plain delegate is the fallback. Never use the harness's built-in planning agent; it ignores this skill.
-- Resolve each role's engine from `~/.agents/pstack-models.md` and spawn per the delegation guide (defaults `inherit`, the parent model, for code; `claude:fable` for judgment).
-
-Each explorer returns file pointers, conventions, dependencies, test infrastructure, and entry points. No inlined dumps.
-
-## 4. Write the plan
-
-The user specifies where the plan lives.
-
-Single file `NN-slug.md` for small plans. For three or more phases, a directory with `overview.md` plus phase files:
-
-```
-NN-slug/
-├── overview.md
-├── phase-1-scaffold.md
-├── phase-2-...md
-└── testing.md
-```
-
-### Phase sizing
-
-- One function or type plus tests, or one bug fix. Not "one file".
-- Two to three files touched, max.
-- Prefer eight to ten small phases over three to four large ones to preserve option value (the **foundational-thinking** principle, `principles/foundational-thinking.md`).
-- Split if a phase has more than five test cases or three functions.
-
-### Overview file
-
-- **Context.** Problem and why now.
-- **Scope.** Included; explicitly excluded.
-- **Constraints.** Technical, platform, dependency, pattern.
-- **Alternatives.** Two or three approaches sketched, choice and rationale (the **exhaust-the-design-space** principle, `principles/exhaust-the-design-space.md`). Skip when constraints dictate one.
-- **Applicable skills.** Domain skills the implementer should invoke, by name.
-- **Phases.** Ordered standard-markdown links to phase files.
-- **Verification.** Project-level commands.
-- **Implementation guidance.** Per section 6.
-
-### Phase files
-
-- Back-link to overview.
-- **Goal.** What the phase accomplishes.
-- **Changes.** Files affected and the change at a high level. What and why, not how. No code snippets.
-- **Data structures.** Name the key types or schemas. One-line sketch only (the **foundational-thinking** principle).
-- **Verification.** Per section 6.
-
-Order phases so infrastructure and shared types land first (the **foundational-thinking** principle). Each phase should be independently shippable.
-
-For changes touching existing code, apply the **redesign-from-first-principles** principle (`principles/redesign-from-first-principles.md`): if we'd built this with the new requirement on day one, what would it look like? Redesign holistically; deliver incrementally.
-
-If a phase creates or edits a skill, the phase instructs the implementer to follow the authoring-a-skill playbook (`../playbooks/authoring-a-skill.md`).
-
-## 5. Verification per phase
-
-Each phase needs both:
-
-**Static.** Type check, lint, project tests pass.
-
-**Runtime.** Exercise the feature on the matching surface:
-
-- Browser / Electron / Web UIs, CLIs, and TUIs: the project's verification skill (create one with `/create-verification-skill`).
-- Native mobile: whatever simulator-driving skill your team has.
-- No verification skill for the touched surface: flag it in the plan.
-
-For bug fixes, the loop is reproduce on the surface, fix, verify on the same surface. Unit tests show a branch behaves a certain way; they do not prove the bug is gone (the **prove-it-works** principle, `principles/prove-it-works.md`).
-
-## 6. Implementation guidance
-
-In the overview, name which poteto-mode non-negotiables the implementer must apply, by name:
-
-- the **how** skill (`~/.agents/skills/how/SKILL.md`) over each unfamiliar subsystem before changing it.
-- the **interrogate** skill for adversarial review on contested designs before shipping.
-- `/deslop` (the `deslop` skill, `~/.agents/skills/deslop/SKILL.md`) over each diff before commit. the **unslop** skill over any prose surface.
-- the **show-me-your-work** skill to keep a decision trail when the plan is large enough to need an auditable record.
-- the **Babysit** playbook (`../playbooks/babysit.md`) after opening the PR.
-
-## 7. Hand back
-
-Summarize phases, scope boundaries, applicable skills, and verification. Stop. The user decides when implementation starts.
+The plan should let another agent understand what to build, what matters, how to verify it, and where to stop. It need not reproduce the whole pstack playbook or invent a new orchestration system.

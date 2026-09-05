@@ -2,8 +2,9 @@
 
 ## Subagent models
 
-- Default subagents to Opus 5.0: pass `model: 'opus'` on Agent tool calls and in Workflow `agent()` opts. Omit the param (inheriting Fable) only for the hardest design/verify/judge work.
-- Computer use (driving a browser or GUI, visual verification): use GPT 5.6; it is very good at this. It's only reachable through the Codex CLI: run `codex exec` via Bash with a self-contained prompt (`~/.codex/config.toml` defaults to gpt-5.6 with the computer-use client wired in). The Agent/Workflow model param only takes Claude models, so inside a workflow spawn a thin wrapper agent whose prompt writes the codex prompt, runs `codex exec` via Bash, and returns the output verbatim.
+- Default Claude subagents to Opus 5.0 for cost control. Pass `model: 'opus'` on native Agent calls and in Workflow `agent()` options. Do not inherit Fable for ordinary work. Honor explicit user or per-role model choices; reserve Fable for the hardest design, verification, or judgment tasks. When the parent is Fable and that extra capability is warranted, omit the model override; otherwise select a supported Fable model explicitly.
+- Prefer native Agent calls when they provide the required tools. Resolve model values against the current tool schema rather than assuming every CLI model ID works in Agent calls. Reuse a relevant delegate for follow-up; start fresh when independence or a different scope matters.
+- For computer use that needs Codex's browser or GUI capabilities, delegate through `codex exec` with a self-contained task and the configured Codex model. Use a wrapper agent only when the calling workflow needs one to run the CLI. Check the available capabilities and return verified results; do not hard-code an old Codex model or assume the delegate's self-report proves success.
 
 ## Browser
 

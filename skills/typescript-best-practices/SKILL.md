@@ -1,28 +1,19 @@
 ---
 name: typescript-best-practices
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+description: Design or review TypeScript types, boundary parsing, and APIs when type modeling is central to the change.
 ---
 
 # TypeScript best practices
 
-Apply the **type-system-discipline** principle (`~/.agents/skills/poteto-mode/references/principles/type-system-discipline.md`) first; this skill grounds it in TypeScript syntax.
+Prefer inferred types and the project's established sound patterns. Use types to express meaningful domain constraints, not to maximize annotation or cleverness.
 
-| Rule | Summary |
-|------|---------|
-| Discriminated unions | Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. |
-| Branded types | Brand primitives with `& { readonly __brand: "X" }` so they can't be mixed up. Validate once at creation. |
-| Constructive modeling | Build the shape so the illegal value can't be constructed. `[T, ...T[]]` for non-empty, `[T, T][]` for even length, `start` plus `duration` for a range. Not a runtime guard, not a wish for refinement types. |
-| Simplest total type | Keep `T[]` while every operation on it stays total. Strengthen to `NonEmpty<T>` only where the loose type forces `!`, a cast, or a "should never happen" throw. |
-| `unknown` over `any` | External data is `unknown`. `any` disables type checking everywhere it touches. |
-| No `as` casts | Every `as` is a runtime crash waiting. Cast only after validation. |
-| Narrowing hierarchy | Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`. |
-| Type guards | Must verify the claim. A lying guard is worse than `as` because the bug hides behind a name that says it's safe. Name them `isX` or `hasX`. |
-| Exhaustiveness | Inline `const _exhaustive: never = x;` in default arms so the compiler errors when a new variant is added. |
-| `satisfies` over `as` | Validates the value without widening literal types. |
-| Boundary validation | Validate where data crosses in; trust types inside. See the **boundary-discipline** principle (`~/.agents/skills/poteto-mode/references/principles/boundary-discipline.md`). |
-| Schema-derived types | Reach for `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof` before declaring a new interface. |
-| Object args | Pass objects, not positional, so argument order is self-documenting. Skip on hot paths (per-frame render, tokenizers, parsers). |
-| Real tests | Don't mock what you can run. Prefer the framework's real test primitives with leak/disposable checks, and verify UI in a running build. Mock only what you can't run locally. |
-| Structured telemetry | Prefer structured logger diagnostics with enough context to debug from an id. No `console.log` in shipped code. |
+- Model mutually exclusive states with discriminated unions or derive redundant state from one source. Keep ordinary optional fields when they accurately represent the domain.
+- Treat external data as `unknown` until validated at its boundary. Reuse authoritative schemas and framework validation instead of creating a second shape or repeating checks internally.
+- Avoid `any` and assertions that hide an unproved assumption. Prefer narrowing and `satisfies` when appropriate. `as const` and justified library-boundary assertions are not inherently defects; keep unavoidable assertions narrow and explain the actual evidence when needed.
+- Distinguish semantic primitives when mixing them is a demonstrated API risk. Reuse existing branded IDs; do not brand every string or introduce a competing brand convention.
+- Strengthen a type where an operation needs the invariant. A non-empty collection is useful for an operation requiring an element; ordinary collections should stay ordinary when empty is valid.
+- Use exhaustive handling when every variant requires action. Derive types from authoritative definitions when it improves correctness without obscuring the interface.
+- Prefer named object arguments for easily confused or numerous parameters. Simple positional arguments are fine when their meaning is clear.
+- Keep side effects and state ownership visible. For React, prefer derived state and event-driven updates over unnecessary effects.
 
-Examples: `references/patterns.md`.
+`references/patterns.md` provides examples. Use the relevant example rather than loading a second principles workflow. Verify the changed behavior and the relevant type checks; do not add permanent tests just to mirror type declarations.

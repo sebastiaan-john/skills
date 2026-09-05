@@ -47,9 +47,9 @@ Work like a careful, cautious, precise investigator. Don't produce a narrative; 
 Gather **evidence**; don't answer the question directly. The synthesizer weighs the evidence and forms conclusions. Follow this loop:
 
 1. **Cast a wide net first.** Start broad so you don't miss related context, then narrow in on specific items.
-2. **Read the whole thing.** Read any PR, ticket, doc, or thread fully, not just the title or summary. The key evidence is often buried in a comment, a subtask, or a follow-up.
+2. **Read enough context to assess the evidence.** Follow the relevant discussion and linked decisions rather than relying on a title or snippet. Expand to the full record when context or contradictions require it.
 3. **Follow links within your assigned source.** If a PR references another PR or commit, pull it. If a ticket links a parent or sibling, pull it. If a doc links another doc, pull it. Stay inside your assigned source. When you spot a cross-source reference, do NOT chase it yourself. Record it under "Additional Leads" so the investigator assigned to that source can pick it up. The one-investigator-per-category design depends on this; chasing cross-source links duplicates work and confuses scope.
-4. **Capture quotes verbatim** with their location (PR number, ticket ID, URL, commit hash, file:line). The synthesizer needs to cite this precisely.
+4. **Capture attributed evidence** with its location (PR, ticket, URL, commit, file:line). Mark any short quotation accurately and respect source limits; use precise paraphrases when exact wording is unnecessary.
 5. **Note absences.** If you searched for something and came up empty, that's also a finding. Record what you searched for and what you didn't find.
 6. **Watch for contradictions.** If two items in your source disagree, record both. Don't suppress the inconvenient one.
 

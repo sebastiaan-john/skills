@@ -1,6 +1,6 @@
 # Source playbooks
 
-The why skill spawns one investigator per available evidence category, each reading a single source-specific playbook below. The playbooks are concrete examples for common MCPs; adapt them for a different MCP in the same category.
+Use the source recipe relevant to a concrete evidence gap. The lead can query it directly or assign a bounded read-only investigator. These are examples for common connectors; use the tools and schemas actually available in the current harness.
 
 | Category | Playbook | Example MCP it documents |
 |---|---|---|
@@ -14,4 +14,4 @@ The why skill spawns one investigator per available evidence category, each read
 
 Cross-cutting:
 
-- [`incident-postmortem.md`](./sources/incident-postmortem.md). Add this if the target code looks defensive (null checks, retry, timeout, rate limit, feature flag, egress guard, OOM handler).
+- [`incident-postmortem.md`](./sources/incident-postmortem.md). Use when incident history could explain the target behavior, especially when a change or record points to an incident.

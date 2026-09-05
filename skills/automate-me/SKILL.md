@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via the authoring-a-skill playbook + unslop, optionally pulling fresh evidence from recent transcripts."
+description: Capture explicitly requested working preferences in a new or existing personal mode skill.
 ---
 
 # Automate me
@@ -74,21 +74,21 @@ Use the authoring-a-skill playbook to author the skill. Placement:
 - Handle: the user's first name or chosen identifier.
 - Frontmatter `description`: trigger on their name + `/<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
 - Frontmatter formatting: follow the playbook's YAML rules. Keep `description` as one YAML scalar; quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it.
-- Frontmatter `disable-model-invocation: true` by default where the harness honors it (Claude Code does). Mode skills are heavy and opinionated; they should only apply when the user explicitly invokes them (by name or slash command), not auto-trigger on description matching. Opt out only if the user explicitly wants their mode to apply on every turn.
+- Frontmatter `disable-model-invocation: true` by default where the harness honors it (Claude Code does). Mode skills are heavy and opinionated; they should only apply when the user explicitly invokes them (by name or slash command), not auto-trigger on description matching. For Codex, use `agents/openai.yaml` with `policy.allow_implicit_invocation: false` for the same manual intent. Use automatic routing only when the user wants the mode for that task category, and preserve any intended scheduled invocation.
 
 ### 5. Iterate on prose
 
 Apply the **unslop** skill and the playbook's writing guidelines to every line. Both apply to any agent-read prose, not just skills.
 
-Show the draft to the user and take feedback. Expect multiple iterations. Cut ruthlessly; a mode skill is not a manual.
+If the user requested a draft, present it for feedback. If edits are already authorized, apply the scoped changes and present the diff. Iterate on actual feedback or failed behavior; do not require multiple rounds by default.
 
 ### 6. Land it
 
-Work in a worktree off main. Commit and open a PR so the user can review it. Don't push to main directly.
+Follow the requested delivery boundary. Use an isolated worktree when needed and open a PR when delivery includes it. Return an uncommitted local diff when requested. Do not install the result globally unless authorized.
 
 ## Guardrails
 
-- **Don't overfit to one conversation.** A preference stated once and contradicted another time is noise. Require multiple instances before codifying it.
+- **Don't overfit to one conversation.** Prefer repeated evidence for inferred habits. An explicit current correction overrides an older preference even if it has only been stated once.
 - **Don't be clever.** Restating other skills' contents, inventing metaphors, or writing "poetic" prose for an agent reader is cost without benefit. Keep it operational.
 - **Reference, don't inline.** Other skills the user relies on should appear as path references, not pasted excerpts. Same for any principle docs they maintain elsewhere.
 - **Keep sections minimal.** Only add a section if the user has a specific, non-default rule there. "Communicate clearly" is not a section. "Short paragraphs. Tables when comparing options. Bullets only when items are genuinely parallel." is.
@@ -97,7 +97,7 @@ Work in a worktree off main. Commit and open a PR so the user can review it. Don
 
 ## Evaluation
 
-A `-mode` skill is subjective output. The playbook's test/iterate benchmark loop isn't useful here. Vibe-check with the user: does it read like them? Did it miss anything? Then ship.
+Check the proposed preference against concrete user examples. Representative task trials can reveal excess questions, scope drift, unwanted comments, or poor triggering even when the desired voice is subjective. Static consistency checks do not prove improved model behavior; distinguish those results in the handoff.
 
 Run a description-optimization loop only if the skill's trigger accuracy turns out to be a problem in practice.
 

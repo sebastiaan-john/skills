@@ -1,11 +1,13 @@
 ### Opening a PR
 
-Invoked at the end of every other playbook.
+The delivery stage for pstack implementation work when the task includes a PR. Skip it for read-only, prototype-only, local-only, or explicitly uncommitted work. The user may set a different stopping point.
 
-**Worktree.** Work from a git worktree off main; subagents inherit it. Multiple delegates on the same branch each get their own worktree, or `git fetch && git reset --hard origin/<branch>` between them. Dirty branch with unrelated work: patch out, fresh worktree, apply. Snarled worktree: reset from main, redo minimally.
+1. Inspect the current branch, actual base, and working-tree ownership. Use an isolated worktree when needed. Preserve unrelated changes; do not hard-reset or discard a snarled workspace as a generic recovery step. Fetch the base and rebase owned work before opening the PR. Respect authorization for rewriting any shared history.
+2. Complete one scoped quality review and the relevant behavior checks. Include sparse-comment cleanup. Reuse completed `simplify`, `deslop`, `no-comments`, or independent review findings instead of invoking equivalent passes again. Fix real findings and verify affected behavior.
+3. Commit coherent, passing units. Use a stack only when independent reviewable slices justify it. Follow the repository's commit and PR conventions, with a concise problem, resulting behavior, relevant validation, and actual model/harness attribution. Add before/after images for UI changes. Pass multiline descriptions through a body file or structured tool argument.
+4. Push and open a real PR against the correct base. Verify its URL and current state. If GitHub access fails, report the finished local result and the failed delivery separately; do not lose local work or claim the PR exists.
+5. Continue **Babysit** in `drive` mode as part of pstack delivery unless the user requested only PR creation or another stopping point. Stop at merge-ready. A request to merge, land, ship, or arm merging routes to **Shipping** under that explicit authorization.
 
-**Commits.** Commit liberally; rebase into small, ordered commits before opening PRs. Each commit is a future PR: landable, ordered to tell the story. Amend when the fix belongs in a just-made commit; new commit when separable.
+A delegate returns its revision, verification, and PR if assigned to create one. The parent owns integration and babysitting unless explicitly delegated; both must not run competing delivery loops.
 
-**PRs.** `/deslop` the diff before commit (the `deslop` skill, `~/.agents/skills/deslop/SKILL.md`); `/no-comments` the diff before review (the **no-comments** skill); apply the **unslop** skill (`~/.agents/skills/unslop/SKILL.md`) to the PR description and commit bodies. Small PRs, 5 narrow over 1 fat; stack follow-ups, branch off main only for genuinely independent work. For stacked PRs, use whatever stacking tool your team uses; the principle is small, ordered slices with the stack visible to reviewers. `gh pr view <number>` before referencing PR status. Rebase on `main` before substantial stack work. No `## Summary` / `## Test plan` boilerplate on small PRs; commit bodies don't restate the subject. After opening, run the **Babysit** playbook (`babysit.md`); push back when feedback drifts from intent.
-
-A subagent that opens a PR runs `interrogate`, `/deslop`, and `/no-comments`, returns the URL, and does NOT babysit. Return to the parent.
+**Reply:** the PR or local result, verification, and the precise delivery state.

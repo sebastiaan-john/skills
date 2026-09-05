@@ -1,6 +1,6 @@
 ---
 name: arena
-description: "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape."
+description: Compare independent candidate designs or implementations and verify the selected result.
 ---
 
 # Arena
@@ -24,7 +24,7 @@ The N candidates will receive the same prompt, so the prompt is the contract. Ge
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. Concrete: `Adds a --dry-run flag that skips writes`. Vague: `code is correct`. The rubric is the picker's tool in Phase D; candidates only see the task.
-3. Pick the runners. Use `arena runners` from `~/.agents/pstack-models.md` when present. Otherwise default to one each on `claude:fable`, `codex:gpt-5.6-sol`, `claude:opus`. Resolve each entry's engine and spawn per the delegation guide (`~/.agents/skills/poteto-mode/references/harness.md`). Spawn more when the arena covers multiple design directions. Same engine N times when the work is generation-bound rather than judgment-sensitive.
+3. Pick the runners. Use `arena runners` from `~/.agents/pstack-models.md` when present. Otherwise use the bounded panel default from the harness guide. Honor a requested candidate count and use distinct models when available. Resolve each entry's engine and spawn per the delegation guide (`~/.agents/skills/poteto-mode/references/harness.md`). Spawn more when the arena covers multiple design directions. Same engine N times when the work is generation-bound rather than judgment-sensitive.
 4. Assign output paths. Each candidate writes to its own location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`). N candidates writing to the same path is shared mutable state and fails the **separate-before-serializing-shared-state** principle (`~/.agents/skills/poteto-mode/references/principles/separate-before-serializing-shared-state.md`) test.
 
 ## Phase B: Fan out
@@ -37,13 +37,13 @@ If a candidate fails to produce output, proceed with N-1 and note the dropout in
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, choose one engine from the `arena cross-judge pool` in `~/.agents/pstack-models.md` when present. Otherwise use `claude:fable`, `codex:gpt-5.6-sol`, `claude:opus`. Prefer an engine from a different model family than the parent harness's model. Spawn one read-only judge delegate (delegation guide) on that engine. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Spawning while candidates are still writing means the judge sees partial or empty outputs and reports them as dropouts.
+After all Phase B candidates complete, choose one engine from the `arena cross-judge pool` in `~/.agents/pstack-models.md` when present. Otherwise choose an available independent judge through the harness guide. Prefer an engine from a different model family than the parent harness's model. Spawn one read-only judge delegate (delegation guide) on that engine. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Spawning while candidates are still writing means the judge sees partial or empty outputs and reports them as dropouts.
 
 ## Phase D: Pick a base
 
 Read every candidate end to end before picking. Skimming N candidates surfaces only the candidate whose surface looks most familiar.
 
-Score each candidate against the rubric criterion by criterion, not on holistic feel. Compare against the cross-judge. Agreement on the base confirms the pick. Disagreement means one of you is biased or the rubric was ambiguous. Read both rationales before deciding.
+Score each candidate against the rubric criterion by criterion, not on holistic feel. Compare against the cross-judge. Agreement does not confirm correctness. Disagreement can reflect a legitimate tradeoff, missing evidence, or a weak rubric. Check the consequential claims before deciding.
 
 Pick the base on which candidate a future maintainer can extend most easily without breaking invariants. Prefer the cleaner boundary or smaller surface area when two feel tied, per the Laziness Protocol.
 
@@ -57,7 +57,7 @@ Fold each graft in by hand, per the **redesign-from-first-principles** principle
 
 Record what was grafted, from which candidate, and what was rejected and why. The rejection notes are the highest-signal part of the record. Future readers learn from what you considered and dropped, not just what you kept.
 
-When N candidates converge on the same shape, that is a strong agreement signal. Note the convergence in the record and ship the consensus shape. No graft is needed. When N candidates wildly diverge, Phase A was under-specified. Reframe and re-run rather than averaging the divergence.
+Convergence is worth noting, but the shared shape still needs verification. No graft is required when the alternatives add nothing useful. Divergence may expose real tradeoffs; rerun only when a missing requirement or failed comparison warrants it.
 
 ## Phase F: Verify
 

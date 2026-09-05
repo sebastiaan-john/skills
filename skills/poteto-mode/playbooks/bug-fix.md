@@ -1,17 +1,11 @@
 ### Bug fix
 
-**You own this task. Plan, review, verify.** Delegate investigation and the fix to subagents, stay in the lead.
+Find the demonstrated cause, fix it, and verify the original failure path.
 
-Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders that "might help" is a hypothesis, not a fix; it does not ship. When evidence refutes a hypothesis, revert what it motivated. The smallest change the evidence justifies ships, nothing more. Same discipline for Perf, where the evidence is the trace.
+1. Establish the reported behavior and attempt a reproduction on the matching surface. Inspect code, logs, or captures as needed to construct the reproduction. If the runtime is inaccessible, make progress with available evidence and identify precisely what remains unverified; do not claim a fix is proven from source inspection alone.
+2. Form and test plausible causes. Use instrumentation or targeted experiments where they distinguish hypotheses. Reuse a traced code path; invoke `how` or `why` only for a material gap in behavior or regression history. Parallelize independent evidence collection when useful.
+3. Implement the smallest coherent fix. Use `architect` only if resolving the cause requires a consequential structural decision. Delegate a bounded investigation or implementation when it improves the work; do not require an agent for every fix.
+4. Run the original failing path against the change. Add a focused regression test when it protects meaningful behavior and fits the existing test setup. A test-first loop can use that setup directly; an external `tdd` skill is optional. Keep the reproduction and fix together in a passing commit unless the user requests a different history.
+5. Review the diff and verify accepted findings. Remove speculative changes unsupported by the evidence. Run affected checks, then deliver through **Opening a PR** if PR delivery is in scope.
 
-1. Reproduce it yourself on the matching surface via the project's verification skill (Non-negotiables). Don't hand the repro to the user. A debug or instrumentation protocol that says to ask the user does not override this; you drive the instrumented runtime. Ask the user only with a stated, specific reason the verification surface cannot reach the target, and only after driving it as far as it goes. Won't reproduce directly, force it: synthesize the trigger, tighten conditions, or instrument until it fires. A bug you can't reproduce, you can't prove fixed.
-2. Binary-search the cause. Form the candidate hypotheses, then rule them out until one survives. Seed them with `how` over the affected subsystem and the **why** skill (`~/.agents/skills/why/SKILL.md`) for regression history. Each pass, take the split that cuts the most remaining problem space, get runtime evidence, eliminate. When program state is unclear, add instrumentation or logging and read it as the code runs. Don't guess. Drive a long or stubborn hunt with the harness loop feature (Claude Code `/loop`; Codex automations) or keep going in-session. Confirm the surviving *mechanism* with runtime evidence before the step-3 architect/interrogate fan-out; a design grounded on a plausible-but-unconfirmed cause can be unanimously wrong while the real cause sits one subsystem over.
-3. Plan the fix. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent on the bug-fix role's engine, resolved from `~/.agents/pstack-models.md` (default `codex:gpt-5.6-sol`) and spawned per the delegation guide (`../references/harness.md`), with a specific scope; review the diff.
-4. Verify on the same surface; the original repro now passes. "Inconclusive" or wrong-surface is not a pass; flag it. Unit tests show branch behavior, not bug absence.
-5. Stage the commits so the failing repro lands before the fix in git history; the diff tells the story. See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path; skip it when the test would be expensive, integration-heavy, or unclear.
-   This is the canonical **sequence-verifiable-units** principle (`../references/principles/sequence-verifiable-units.md`), the failing test first and the fix on top.
-6. Run **Opening a PR**.
-
-Investigation fans out `how` + `why` as parallel subagents.
-
-**Reply:** what was broken, root cause, fix, how you verified. Paste failing-then-passing repro output verbatim.
+**Reply:** the failure, demonstrated cause, fix, before/after verification, and any remaining limit. Summarize relevant output rather than pasting an entire log.

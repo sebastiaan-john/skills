@@ -1,6 +1,6 @@
 ---
 name: interface-quality
-description: Audit, design, and improve web interfaces across accessibility, layout, typography, visual polish, motion, performance, and page metadata. Use when building or reviewing UI, fixing "feels off" details, adding animations, checking accessibility, polishing frontend code, or shipping pages that need correct metadata.
+description: Audit or improve interface usability, accessibility, layout, and polish within the requested scope.
 ---
 
 # Interface Quality

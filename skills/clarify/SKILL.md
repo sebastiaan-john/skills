@@ -1,6 +1,6 @@
 ---
 name: clarify
-description: Audit and rewrite unclear product, interface, and UX copy so users understand what happened and what to do next. Use when improving UI text, error messages, form labels, buttons, CTAs, empty states, success messages, loading states, confirmation dialogs, navigation labels, accessibility copy, or translation-ready strings.
+description: Audit or rewrite unclear product copy, labels, errors, and instructions for their intended users.
 ---
 
 # Clarify

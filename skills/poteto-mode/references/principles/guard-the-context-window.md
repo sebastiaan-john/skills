@@ -1,11 +1,7 @@
-# Guard the Context Window
+# Guard the context window
 
-The context window is finite and non-renewable within a session. Every token that enters should earn its place.
+Keep the context relevant to the current decision. Read targeted files and output ranges, reuse established findings, and avoid repeating large tool results.
 
-**Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress. Unlike compute or time, context spent inside a session cannot be reclaimed.
+Delegate bulk inspection when it is an independent task and a concise evidence return will help. Do not use another agent solely to avoid reading a small file. Keep stable defaults concise and specialist examples in references loaded when needed.
 
-**Pattern:**
-- **Isolate large payloads.** Route verbose outputs, screenshots, and large documents to subagents. The main context gets summaries, not raw data.
-- **Don't read what you won't use.** Read selectively based on relevance. If a file isn't needed for the current task, skip it.
-- **Keep frequently used content inline.** Templates and references used on every invocation belong in the skill file, not in separate files that cost a read each time.
-- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
+Before compaction or handoff, preserve the goal, authorized scope, decisions, current evidence, file ownership, and next actions. Use the harness's context facilities; do not stop work at an invented token threshold or claim context can never be compacted.

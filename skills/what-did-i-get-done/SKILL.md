@@ -1,6 +1,6 @@
 ---
 name: what-did-i-get-done
-description: Summarize authored commits over a user-specified time period into a concise update
+description: Summarize the user's authored commits over a requested time period with source-backed outcomes.
 disable-model-invocation: true
 ---
 

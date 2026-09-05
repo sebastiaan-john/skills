@@ -19,7 +19,7 @@ function focusAgent(id: AgentId): void {
 }
 ```
 
-Match the `readonly __brand: 'X'` shape; don't invent a new convention.
+Reuse the project's existing brand convention or framework IDs. Introduce a brand only when confusing the values is a meaningful risk.
 
 ## Discriminated unions
 
@@ -153,7 +153,7 @@ When refactoring an `as` out of existing code, identify why TypeScript can't inf
 - Missing discriminant: add one, switch to a discriminated union.
 - Overly wide source type (e.g. `Record<string, unknown>`): narrow it.
 - Untyped boundary: add a parse function or schema.
-- Genuinely inexpressible: use a branded type or `satisfies`.
+- A library boundary the compiler cannot express: keep a narrow, supported assertion. A brand or `satisfies` does not prove a runtime invariant.
 
 ## Narrowing hierarchy
 
