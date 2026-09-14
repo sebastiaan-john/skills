@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a diff or PR and optionally fix findings or run adversarial multi-model review. Also answers thermo-nuclear-code-quality-review, code-review, zero-tech-debt, no-comments, deslop, blast-radius, and interrogate.
+description: Review a diff, PR, or working tree; fix findings or run adversarial multi-model review when asked.
 ---
 
 # Review
@@ -24,8 +24,8 @@ Verify each finding at the current revision. Severity follows demonstrated impac
 ## Modes
 
 - **Report** (default). Findings only, no edits.
-- **Fix.** When the user asks to fix ("fix any issue found", "fix every issue", "zero tech debt"), apply findings you verified: correctness fixes, end-state rework, slop removal, comment cleanup. No refactor is too big when the evidence supports it, and no shim survives when a real fix is possible. Rerun the relevant checks and the real feature path.
-- **Adversarial.** When the user asks for interrogation, a multi-model review, or the decision is contested: spawn one read-only reviewer per configured engine through `../poteto-mode/references/harness.md` using `references/reviewer-prompt.md`, then judge their findings with `references/lead-judgment.md`. Model diversity is the signal. Agreement identifies claims to verify, not their correctness.
+- **Fix.** When the user asks to fix, apply findings you verified: correctness fixes, end-state rework, slop removal, comment cleanup. No refactor is too big when the evidence supports it, and no shim survives when a real fix is possible. Rerun the relevant checks and the real feature path, then review the new revision again; two clean passes in a row is the stop. Check the PR's own review threads at the current revision and resolve every one.
+- **Adversarial.** When the user asks for a second opinion, a multi-model review, or the decision is contested: spawn one read-only reviewer per configured engine through `../poteto-mode/references/harness.md` using `references/reviewer-prompt.md`, then judge their findings with `references/lead-judgment.md`. A model the user names is the reviewer for this request. Model diversity is the signal. Agreement identifies claims to verify, not their correctness.
 - **Spec.** When a spec or issue is available, report spec conformance separately from code standards so one axis does not mask the other.
 
 ## Output

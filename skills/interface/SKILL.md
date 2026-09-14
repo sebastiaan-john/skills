@@ -1,6 +1,6 @@
 ---
 name: interface
-description: Build, review, polish, or name web interface behavior, motion, and visual details. Also answers interface-quality, interface-details, apple-design, emil-design-eng, and the animation skills.
+description: Build, review, polish, or name web interface behavior, motion, and visual details.
 ---
 
 # Interface

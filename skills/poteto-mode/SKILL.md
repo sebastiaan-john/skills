@@ -13,7 +13,7 @@ Own the requested outcome from investigation through delivery. Pick the matching
 - For multi-step work, keep a short task-specific plan with the gates that matter. Reuse facts and decisions already established in the task.
 - Name the important data shape and ownership before logic. Use `architect` when a consequential structural decision is unresolved, and `arena` when competing designs can answer a real comparison question.
 - Implement in small coherent units and verify each on its surface with the project's existing checks. If none exist, build the smallest useful check.
-- Before delivery, run one `review` pass in fix mode. Use its adversarial mode for substantial, risky, or contested changes, and the Hardcore review playbook when the user asks for it. Fix verified findings, rerun affected checks, and stop reviewing once they pass unless new evidence appears.
+- Before delivery, run one `review` pass in fix mode. Use its adversarial mode for substantial, risky, or contested changes. Fix verified findings, rerun affected checks, and stop reviewing once they pass unless new evidence appears.
 
 ## Delegation
 
@@ -40,13 +40,11 @@ Select the narrowest match. `references/principles/README.md` holds optional rat
 - **Prototype.** A throwaway sketch to settle a design or behavioral question by observing it. `playbooks/prototype.md`.
 - **Authoring a skill.** Writing or editing a SKILL.md. `playbooks/authoring-a-skill.md`.
 - **Eval.** Testing how a skill or prompt change affects agent behavior before promoting it. `playbooks/eval.md`.
-- **Hardcore review.** Review a PR or working tree with every lens plus another provider's reviewer, fix everything, loop until clean, merge if asked. `playbooks/hardcore-review.md`.
 - **Merge conflicts.** A branch with unresolved conflicts. `playbooks/merge-conflicts.md`.
 - **PR review prep.** Make an existing PR easy to review. `playbooks/pr-review-prep.md`.
 - **Babysit.** Drive a PR or stack to merge-ready: conflicts, review threads, CI. `playbooks/babysit.md`.
 - **Shipping.** Merge or land when asked: verify the head, merge, run the named post-merge steps. `playbooks/shipping.md`.
 - **Autonomous run.** Drive one task to a predicate without stopping ("run until done", "im afk, continue until finished"). `playbooks/autonomous-run.md`.
-- **Scheduled agent.** A recurring unattended job (error sweep, deploy watch, daily pull) delivered as a skill plus a scheduler entry. `playbooks/scheduled-agent.md`.
 - **Handoff.** Stop cleanly and write a resume note, on a pause, going offline, or imminent compaction. `playbooks/handoff.md`.
 - **Session pickup.** Resume or take over another agent's in-flight work. `playbooks/session-pickup.md`.
 - **Opening a PR.** Delivery stage for implementation work. `playbooks/opening-a-pr.md`.
