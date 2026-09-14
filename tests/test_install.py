@@ -54,6 +54,13 @@ class InstallTest(unittest.TestCase):
             self.assertFalse((self.target / harness / "skills/example").is_symlink())
         self.assertTrue((unowned / "SKILL.md").exists())
 
+    def test_local_instructions_are_appended_but_not_required(self):
+        self.install()
+        self.assertEqual((self.target / ".agents/CLAUDE.md").read_text(), "@AGENTS.md\n")
+        (self.repo / "CLAUDE.local.md").write_text("private line\n")
+        self.install()
+        self.assertEqual((self.target / ".agents/CLAUDE.md").read_text(), "@AGENTS.md\n\nprivate line\n")
+
     def test_removed_skill_claimed_by_another_installer_is_preserved(self):
         self.install()
         shutil.rmtree(self.repo / "skills/example")

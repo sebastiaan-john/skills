@@ -19,6 +19,6 @@
 5. Cite the measurement in the PR.
 6. Run **Opening a PR**.
 
-For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`hillclimb.md`).
+For sustained improvement against a metric, loop this playbook with one commit per accepted win and a `show-me-your-work` row per attempt.
 
 **Reply:** baseline number, post-fix number, delta, artifact path.

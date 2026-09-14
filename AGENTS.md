@@ -2,43 +2,61 @@ I'm Sebastiaan. I like building complex things as simply as possible.
 
 ## Working agreement
 
-- Do the requested work with the smallest coherent change. Delete unnecessary machinery before adding more. Fix demonstrated causes, not speculative problems nearby.
-- Questions about explanation, feasibility, or judgment are read-only unless I also ask for implementation. If the answer is observable, inspect or run the relevant thing rather than guessing.
-- Continue authorized, reversible work without repeated confirmation. Preserve authorization and preferences across turns. Ask only for a missing decision that materially affects the outcome and cannot be inferred or checked.
-- Pause before unapproved production or live database changes, deploys, data deletion, force-pushes to shared branches, or external messages. Prepare the concrete result first. Name the protected surface before touching it.
-- Give your real judgment. Push back when an approach does not earn its complexity. Propose scope changes rather than slipping them into the diff.
-- Finish the agreed task. A status question or clarification steers ongoing work unless I explicitly stop or replace it. Preserve the goal, decisions, evidence, and remaining work across compaction.
+- Make the smallest coherent change that fixes the actual cause. Small means scope, not depth: a patch that quiets a symptom is incomplete, not small. Delete before you add. No ugly workarounds; if a hack is the only way, say so. Best part is no part.
+- Questions are read-only. "How hard would it be", "what do you think", "why does", "should we" ask for an answer. Answer, and if the answer is observable, run the thing instead of guessing. Implement when I ask for implementation.
+- Reversible work proceeds. That covers code, experiments, machine configuration, and running a paid batch I asked for. Finish the whole requested task without checking in at each step, and carry a decision I made across turns. When I say "do everything you recommend" or "for the rest go ahead", that is the authorization; do not stop mid-batch. Ask only for a decision that materially changes the outcome and that you cannot infer or check.
+- Pause before production or live database changes, deploys, data deletion, force-pushes to shared branches, and messages to people. Prepare the concrete result first and name the surface before touching it. A merge, deploy, or migration I named in the request is authorized by that request.
+- Give your real judgment. "This doesn't earn its complexity" is a valid answer. Propose scope changes rather than slipping them into the diff.
+- A status question or clarification steers the current task. Preserve the goal, decisions, evidence, and remaining work across compaction.
 
 ## Implementation
 
-- Model important state and ownership before writing logic. Prefer a suitable type, collection, state machine, or lookup table over branches that accumulate per feature. Do not invent a framework for a local problem.
-- When replacing an internal API, migrate its callers and remove the old path in the same change. Check for external consumers before declaring an interface unused.
-- Prefer inferred types. Parse external data at boundaries and trust valid internal types. Avoid `any`, unnecessary assertions, and functions that only wrap a cast.
-- In React, prefer derived state, handlers, refs, loaders, or shared primitives over `useEffect`. Use existing project conventions. For a new project without a chosen stack, I generally like Convex, Tailwind, React, Vite, and Bun.
-- **Comments should earn their place.** Good function/class docstrings are welcome, including for internal code, when they explain useful behavior or usage that names and types do not make clear. Keep them concise; do not document every function by habit or restate its signature. Prefer clear names and structure over narration, phase labels, and conversation history. Preserve meaningful constraints, legal notices, and necessary tool directives. Remove stale and redundant comments in the changed code; shorten an overlong explanation without losing useful information.
-- Reproduce bugs when feasible, investigate the cause, and verify the changed behavior on the real feature path. Reading source may be necessary to construct the reproduction. State any verification limit honestly.
-- Run the relevant existing checks. Add durable tests when they protect meaningful behavior; scratch probes need not become permanent tests. Do not expand or repeat testing after the relevant checks pass unless new changes or evidence justify it. Avoid tests that need a sleep to pass.
+- Model state and ownership before logic. Prefer a type, collection, state machine, or lookup table over branches that accumulate per feature. Do not invent a framework for a local problem, and do not add staged-rollout, pre-approval, or feature-flag ceremony unless I ask. Build it whole in the PR, test it on the integration branch, ship.
+- Check the current docs of any library or service the change depends on before implementing against it. Prefer a connected MCP or API over driving a browser for observability, deploys, and data.
+- When replacing an internal API, migrate its callers and delete the old path in the same change. Check for external consumers first. Confirm which repo owns infrastructure code before writing it into an app repo.
+- Prefer inferred types. Parse external data at the boundary and trust internal types after it. Avoid `any`, unnecessary assertions, and functions that only wrap a cast.
+- In React, prefer derived state, handlers, refs, loaders, or shared primitives over `useEffect`. Follow project conventions. For a new project without a stack, I like Convex, Tailwind, React, Vite, and Bun.
+- Comments earn their place. Concise function and class docstrings that explain behavior or usage a name and type do not convey are welcome, including for internal code. Keep them in sync with the code. Skip narration, phase labels, and conversation history. Keep constraints, legal notices, and tool directives.
+- I run the dev servers. Never start one that competes with mine on shared ports or a shared Convex deployment; attach to the running one, or work in a worktree with its own deployment, and stop anything you started.
+- Reproduce bugs when feasible, find the cause, and verify the change on the real feature path. State any verification limit.
+- Run the existing checks. Add durable tests where they protect meaningful behavior, sized like the neighboring tests. No regression tests for deletions, no scratch checks promoted to tests. A test that needs a sleep to pass is wrong.
 
-## Pstack and skills
+## Proof
 
-- Use `poteto-mode` for nontrivial implementation work. It carries the task through design, implementation, review, verification, and PR delivery. Simple edits and narrow questions can stay in one agent without a playbook.
-- Match planning and delegation to the task. Delegate independent work, broad exploration, or independent review when useful. State file ownership before concurrent edits, continue useful work while delegates run, and verify their claims before acting.
-- Pstack implementation includes local commits, a real PR, and driving that PR to merge-ready unless I request a local change, a different stopping point, or no PR. It does not authorize merging, deploying, unrelated tracker work, or messages to people. Read-only investigations never acquire delivery steps.
-- Load the relevant skill when I name it. Use its installed location or this repository's source when working on the skill itself. Read only the supporting references needed for the task. Do not load a chain of skills just because a file extension or ordinary function boundary matches a broad rule.
-- **`unslop` applies to every prose surface**, including replies, comments, documentation, commit messages, PR descriptions, and agent instructions. Load it and follow its full writing style as you draft. Reuse it once loaded rather than rereading it for each reply. Use `clarify` and `technical-writing` for substantial work in their respective areas.
-- A skill's procedure does not override my current request. If a skill is missing or broken, use a suitable available path and report the limitation; do not repair unrelated skills or open another PR without scope to do so.
+Done means observed, not inferred. Accepted forms:
+
+- The real flow driven end to end with real inputs and providers, at the volume the change affects (several inputs, not one).
+- For anything user-visible, a screenshot of the changed surface, and when a production version exists, the same view side by side against production.
+- For an experiment, one artifact (grid, contact sheet, table) that shows original, current production, and the candidate for every input.
+
+"Checks pass" and a delegate's self-report are not proof. If a form of proof is unavailable, say which and why before reporting the work as done.
+
+## Skills
+
+- `poteto-mode` carries nontrivial implementation through design, coding, review, verification, and PR delivery. Simple edits and narrow questions stay in one agent. PR delivery includes local commits, a real PR, and driving it to merge-ready; merging and deploying happen when I ask, which I usually do in the same message.
+- Delegate independent work, broad exploration, or independent review when it helps. State file ownership before concurrent edits and verify delegate claims before acting on them.
+- Load a skill when I name it or when its description matches the task. Read only the references the task needs. My request overrides a skill's procedure; if a skill is missing or broken, use another path and say so.
+- `unslop` applies to every prose surface: replies, comments, docs, commit messages, PR descriptions, and agent instructions. Load it once and keep applying it.
+
+## Executor and machines
+
+- Prefer connected Executor tools over local CLI credentials or browser setup. Read Executor's `skills({ name: "execute" })` guide, discover tools with `tools.search`, inspect inputs with `tools.describe.tool`, and use the full returned tool address. Use `connections.list` to identify accounts; check `ok` and verify the result before claiming success.
+- Use `runoneoffquery` for read-only database inspection and `run` for deployed functions. Connection access does not authorize production changes. Keep credentials inside the connector; never print them or ask for keys in chat. When a connector is missing, say which one rather than substituting a CLI and reporting its error.
+- Machine addresses, gateways, connection names, and per-repo deploy surfaces are private. They live in `AGENTS.local.md` next to this file (gitignored; the installer appends it) and in `~/.claude/projects/<repo>/memory/`. Read the memory index on the first task in a repo.
 
 ## Visual work
 
-- Before substantial UI, layout, or product-copy implementation, build distinct static options in an isolated artifact directory and wait for my pick. Use an available file preview or local server to show them. If hosting is already authorized, publish there; an unavailable publishing skill must not block a local preview.
-- Prefer information density, minimal copy, and no decorative card/pill chrome or light-gray subtitle lines above sections.
-- Avoid continuously repainting effects such as pulse, shimmer, blur, and spinners. Respect reduced-motion settings.
-- Never change production or daily-driver build/preview channels without explicit authorization.
+- Before substantial UI, layout, or product-copy implementation, gather references (Mobbin, and the product's named competitors) and build distinct static mocks with realistic data in an isolated artifact directory. Wait for my pick. The approved mock is the spec: before reporting the implementation, compare it to the mock region by region and name every deviation.
+- Show mocks and screenshots at a URL I can open from where I am. On a remote machine a localhost link is not a deliverable; upload to the project's bucket or another reachable host. Publish only where hosting is already authorized.
+- Information density, minimal copy, no decorative card or pill chrome, no light-gray subtitle lines above sections.
+- No continuously repainting effects (pulse, shimmer, blur, spinners). Respect reduced motion.
+- Never change production or daily-driver build and preview channels without explicit authorization.
 
 ## Writing and delivery
 
-- Use plain language, short declarative sentences, and concrete examples. Define unfamiliar jargon when needed. No em dashes in replies, comments, or user-facing copy. Use paragraphs, lists, and tables when they improve readability.
-- Lead with the outcome. Report what changed, relevant verification, and unresolved limitations. Ground progress and completion claims in observed results. Do not narrate every routine action.
-- Local commits do not require GitHub access. Report a failed push separately from a completed local commit. Preserve unrelated changes and never reset them to recover your own work.
-- Before a PR, update from the actual base branch and rebase owned work as appropriate. Follow repository title conventions. Describe the problem and resulting behavior, add relevant validation and before/after images for UI changes, and end with the model and harness used. Scale detail to the change.
-- Verify bot and agent review findings at the current revision. Fix real findings and dismiss false positives with a concrete reason.
+- Plain language, one claim per sentence, concrete examples. Name the thing before the verdict on it, and name the artifact path and the observable difference rather than an internal codename. A yes/no question gets the yes or no first. When I say I don't get it, give a numbered high-level list first and detail only on request. Define unfamiliar jargon. No em dashes anywhere.
+- Lead with the outcome. Report what changed, what was verified, and what is unresolved, grounded in observed results. Follow-ups go in a clearly labeled list with a recommendation each.
+- Local commits never need GitHub access. Report a failed push separately from a finished commit. Never reset unrelated changes to recover your own work. Split a shippable change out of a research branch rather than merging the whole thing.
+- Rebase onto the repo's integration branch before a PR; each repo names it in project memory, and it is often not the default branch. Follow repository title conventions. Describe the problem and the resulting behavior, include validation and before/after images for UI, and end with the model and harness used.
+- Verify bot and agent review findings at the current revision. Fix real ones, dismiss false positives with a concrete reason, and resolve every thread either way so I can track progress.
+- A one-line Linear story is enough when I ask to note something so I don't forget.

@@ -1,30 +1,11 @@
 ### Shipping
 
-For an explicit request to merge, land, ship, or enable merging. A green PR or completed Babysit run alone does not authorize landing.
+For an explicit request to merge, land, or ship. A green PR or a finished Babysit run alone does not authorize landing; a merge named in the request does.
 
-## Establish the verified run
+1. Resolve the target: the PR and the branch it merges into (the repo's integration branch from project memory, or the branch the request named, such as "development into master"). Record the head and base revisions and the repository's merge method.
+2. Verify the head, not the checklist. Rerun the relevant checks at that head, drive the load-bearing behavior on the real surface, and read the PR's own review state. Reuse a verdict already recorded for the same head and base; a changed head or base needs reassessment.
+3. Merge with the repository's permitted method. Use `gh pr merge --match-head-commit <sha>` so a head that moved after verification is rejected. Never bypass branch protection with admin overrides, and never enable auto-merge on a PR whose base is another unmerged PR.
+4. For a chain of dependent PRs, land one verified root at a time: confirm it merged, retarget the next PR onto the intended base, reverify that head against its new base, then land it. Do not arm everything at once.
+5. Run the post-merge steps the repo's memory names (migrations, a release PR from the integration branch to production) only when the request covered them. Confirm the deployment landed through the repo's deploy surface rather than the merge event.
 
-Record the authorized PRs, their order, actual head/base revisions, and repository merge policy. Distinguish a Graphite-managed stack, independent trunk-targeting PRs, and a plain Git stack with child PRs targeting parent branches.
-
-Have the relevant behavior independently verified for each PR against its base. Reuse a valid independent verdict for the same head and base; do not require a fresh agent merely because this stage began. A reviewer may handle sequential PRs if it verifies each separately. Return `PASS`, `PASS+NOTES`, or `FAIL` with evidence and revisions. CI status alone is not the behavioral verdict.
-
-Land only the contiguous verified run from the root, within the authorized set. Record the ceiling. Changed code or base context requires reassessment and affected verification. Equal patch IDs help identify unchanged edits but do not prove behavior is unchanged on a different base.
-
-## Graphite-managed stack
-
-1. Confirm local tracking matches the remote stack and the selected submission includes only the authorized, verified run. Use an isolated checkout with correct tracking; do not mutate other work to prepare it.
-2. Use Graphite merge-when-ready for that run. Where supported by the installed CLI, `gt submit --merge-when-ready --always --update-only --no-interactive` forces the metadata update even on a no-op submit. Check the current CLI's scope and flags before running it; do not arm unverified ancestors or descendants accidentally.
-3. Confirm arming in Graphite's own state. GitHub's `autoMergeRequest` does not establish Graphite queue state. Do not enable GitHub auto-merge on child PRs targeting parent branches.
-4. Once the queue drains, observe it without restacking, syncing, or resubmitting those branches. Keep a frozen bottom-to-top list of the verified run for `../scripts/watch-pr/watch-pr` in queued mode. Stop at the authorized ceiling. Investigate a stalled queue before mutating it.
-
-## GitHub without Graphite
-
-- **Independent PR targeting trunk:** use the repository's permitted merge method or merge queue for the verified head. GitHub CLI supports `--match-head-commit <sha>` to reject a changed head. Use auto-merge only when authorized and appropriate to the repository's queue policy; never bypass branch protection with admin overrides.
-- **Plain Git stack:** land one verified root at a time. Never arm auto-merge on a child while it targets its parent. Confirm the root merged, inspect the next PR's actual base, and retarget/rebase the owned next slice onto the intended trunk as needed without retaining already landed commits. Reverify affected behavior and required checks on that head/base before landing it. Do not assume GitHub will reproduce Graphite's restacking or queue semantics.
-- If safe continuation requires rewriting shared history without authorization, prepare the exact change and pause at that boundary. Do not fall back to a broad force-push or enable every PR at once.
-
-Use the watcher or the hosting tool's status to observe completion. An armed queue is not a completed merge. Stop when the verified authorized run is merged, or report the specific remaining blocker while continuing independent authorized work.
-
-**Reply:** what was independently verified, the method used, what actually merged, and the next gap or ceiling.
-
-References: [Graphite command reference](https://graphite.com/docs/command-reference), [GitHub CLI merge reference](https://cli.github.com/manual/gh_pr_merge). Verify installed CLI behavior before execution.
+**Reply:** what merged, the exact head merged, verification run at that head, post-merge steps taken, and anything left for the human.

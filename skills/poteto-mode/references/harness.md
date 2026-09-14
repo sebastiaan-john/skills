@@ -1,30 +1,37 @@
 # Delegation guide
 
-Use the capabilities actually exposed by the current harness. Claude Code and Codex can both have native agents; tool names and model override schemas vary by version. Inspect the available tool contract rather than identifying the harness by the absence of one tool.
+Use the tools the current harness exposes. Claude Code and Codex both have native agents; tool names and model override schemas vary by version, so read the tool contract rather than assuming.
 
-## Roles and engines
+## Model routing
 
-Read `~/.agents/pstack-models.md` only when selecting a delegate. Explicit user and configured role choices override defaults. Ordinary Claude Code delegates use `claude:opus` (Opus 5) for cost control, with `model: "opus"` on native calls. Ordinary Codex delegates inherit the current model. An unconfigured Claude slot in a cross-provider panel also uses Opus, not the Claude CLI default, which may be Fable. Reserve Fable for explicitly chosen roles or the hardest design, verification, and judgment tasks. Panel roles use the requested number of reviewers/candidates; without a number, start with two independent attempts and use another provider when available.
+The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex) and does coupled work itself. Anthropic's measurements show delegation pays only for fan-out: independent slices, broad exploration, or work larger than one context window. For one chain of work, the lead at lower effort beats an orchestrator every time.
 
-Supported engine notation:
+When work does fan out, workers run a cheaper model and the lead plans, reviews each diff, and verifies:
 
-- `inherit` (or `auto`): an explicit choice of the parent's current model, with no override. This is not the default for ordinary Claude delegates when the parent is Fable.
-- `claude:<model>` or `codex:<model>`: a model accepted by that provider's current tool or CLI.
-- `claude:default` or `codex:default`: that CLI's configured default; omit the CLI's model flag. This is an explicit routing value, not a literal model ID or the ordinary Claude delegate default.
+| Harness | Lead | Fan-out worker | How to select |
+|---|---|---|---|
+| Claude Code | Fable 5.1 | Sonnet 5 for exploration and bounded slices; Opus 5 when a slice needs stronger judgment | `model: "sonnet"` or `model: "opus"` on the Agent call |
+| Codex | GPT-6 Astra | GPT-5.6 Luna | `agents.default_subagent_model` in `~/.codex/config.toml` |
 
-Resolve aliases and report the actual model when available. Do not invent an exact version when the provider only returns an alias. For cross-model panels, avoid duplicate resolved models unless repeated attempts were requested. If an engine is unavailable, continue useful work with available delegates or the lead, and state the substitution. A same-model fallback is not cross-model validation.
+Opus costs half of Fable on base tokens but twice on cache reads, so it suits short bounded slices and loses on long ones with a large cached prefix. Sonnet and Haiku are cheaper on both. Use the lead's own model for a worker only when the slice needs its judgment and the lead will not recheck the result: cross-cutting design, subtle concurrency, or the final verdict of a panel.
+
+Role overrides live in `~/.agents/pstack-models.md`, one line per role. Read it only when selecting a delegate. Engine notation:
+
+- `claude:<model>` or `codex:<model>`: a model the provider's tool or CLI accepts.
+- `inherit`: the parent's model, with no override. Under a Fable or Astra parent this is the expensive choice; use it for judgment, not for typing.
+- `claude:default` or `codex:default`: the CLI's configured default, with no model flag.
+
+Report the resolved model when the harness returns it. In a cross-model panel, avoid duplicate resolved models unless repeated attempts were requested. When an engine is unavailable, continue with what is available and say so; a same-model fallback is not cross-model validation.
 
 ## Native agents first
 
-Prefer native delegates when they support the assigned provider/model and needed tools. Pass model overrides only in the format that tool accepts. For read-only work, use the narrowest supported permissions that still allow the required evidence reads. A tool allowlist is not interchangeable with a sandbox policy.
-
-Assign a bounded question or implementation slice, file ownership, constraints, relevant pointers, and acceptance criteria. Run independent work concurrently and keep doing useful lead work. Reuse a relevant agent for follow-up; start fresh when independent judgment or a different scope matters. Follow the native lifecycle for waiting, steering, and cancellation rather than launching duplicate work after a slow response.
+Prefer native delegates when they support the provider, model, and tools the slice needs. Give read-only work the narrowest permissions that still allow the evidence reads. Assign a bounded question or implementation slice, file ownership, constraints, pointers, and acceptance criteria. Run independent work concurrently and keep doing lead work. Reuse a delegate for follow-up; start fresh for independent judgment.
 
 ## CLI bridges
 
-Use a CLI when the native harness cannot run the requested provider or capability. Check installed help and supported model options before relying on a template. Send the prompt as data through stdin or a file, not interpolated shell code.
+Use a CLI when the native harness cannot run the requested provider or capability. Check installed help and supported model options first. Send the prompt as data through stdin or a file, never interpolated into shell.
 
-Codex read-only template:
+Codex, read-only:
 
 ```bash
 cat <<'PROMPT' | codex exec --ephemeral -s read-only -C "$PWD" -
@@ -32,24 +39,24 @@ cat <<'PROMPT' | codex exec --ephemeral -s read-only -C "$PWD" -
 PROMPT
 ```
 
-For an explicitly assigned implementation slice, select `-s workspace-write`. Add `-m <model>` only for an explicit resolved model, not `inherit` or `default`.
+Use `-s workspace-write` for an assigned implementation slice and `-m <model>` for an explicit model.
 
-Claude read-only workspace template for the ordinary Opus default:
+Claude, read-only, on a fan-out worker model:
 
 ```bash
-cat <<'PROMPT' | claude -p --model opus --tools "Read,Grep,Glob" --no-session-persistence "Answer the task from stdin. Do not modify files."
+cat <<'PROMPT' | claude -p --model sonnet --tools "Read,Grep,Glob" --no-session-persistence "Answer the task from stdin. Do not modify files."
 <bounded question, scope, evidence pointers, return format>
 PROMPT
 ```
 
-Replace `--model opus` for an explicit supported model choice. Omit the flag only when `claude:default` is deliberately selected. For evidence outside the workspace, choose the necessary read tools according to the installed CLI instead of dropping all restrictions. For implementation, use the existing configured permission policy and the authorized file scope. Do not bypass permission checks or broaden access to recover from an error.
+For implementation, use the existing permission policy and the authorized file scope. Do not bypass permission checks to recover from an error.
 
-## Background
+## Background and scheduling
 
-Use the harness's background command facility when available. Track the process/session and output path so completion and cancellation are observable. A detached shell process does not guarantee continuation after the host exits. Scheduled or recurring work uses the harness's actual scheduling tools and the user's requested stopping condition.
+Use the harness's background facility and track the process or session and its output path. A detached shell process does not survive the host exiting. Scheduled work uses the harness's scheduling tools and the user's stopping condition.
 
 ## Agents
 
-`poteto-agent` is useful for a substantial implementation slice that needs the shared pstack contract. A bounded helper does not need the full wrapper. `Comment Sicko` is a read-only specialist for a dedicated comment audit. Use the installed agent type only if exposed; otherwise pass the relevant definition as task context with matching permissions.
+`poteto-agent` is the wrapper for a substantial implementation slice that needs the shared pstack contract; a bounded helper does not need it. Use the installed agent type when the harness exposes it, otherwise pass the definition as task context with matching permissions.
 
-The lead checks important findings and integrated behavior and owns final delivery unless assigned otherwise. Delegate output names changed files, observed checks, remaining limits, and the revision where relevant. Do not forward a self-report as proof or run competing parent/child PR loops.
+The lead checks important findings and integrated behavior and owns final delivery unless assigned otherwise. A delegate reports changed files, observed checks, remaining limits, and the revision. Its self-report is not proof, and parent and child must not run competing PR loops.

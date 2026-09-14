@@ -40,4 +40,4 @@ Run its own instructions end to end once: launch, doctor, drive ONE mapped featu
 
 ## 5. Offer the maintenance loop
 
-Point the user at `/maintain-verification-skill` for keeping the map honest as the app changes. Suggest a cadence only if they ask.
+When the app changes, rerun this skill against the existing verification skill: re-read each feature from source, drive every feature live once, and ship at most one PR of proven corrections to the map and harness. Never edit product code during that upkeep; a behavior the map describes that the app no longer does is either doc drift (fix the map) or a regression (report it).
