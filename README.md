@@ -45,7 +45,7 @@ Project-specific skills (Clerk, a repo's verification skill) belong in that proj
 
 ## Models
 
-The lead runs the strongest model and delegates run the cheaper one of the same family: Fable 5.1 over Opus 5 in Claude Code, GPT-6 Astra over GPT-5.6 Luna in Codex. The lead plans, reviews the delegate's diff, and verifies. `skills/poteto-mode/references/harness.md` has the routing; `~/.agents/pstack-models.md` and the Codex `agents.default_subagent_*` keys hold overrides, managed by `setup-pstack`.
+The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex) and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run a cheaper model (Sonnet 5 or Opus 5 under Fable, GPT-5.6 Luna under Astra) and the lead plans, reviews each diff, and verifies. `skills/poteto-mode/references/harness.md` has the routing; `~/.agents/pstack-models.md` and the Codex `agents.default_subagent_*` keys hold overrides, managed by `setup-pstack`.
 
 Claude Code uses Browserbase through `browse` and never the Claude web/Chrome integration. Codex uses its native browser.
 

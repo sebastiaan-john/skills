@@ -2,7 +2,7 @@
 
 ## Models
 
-Model routing for delegates lives in `~/.agents/skills/poteto-mode/references/harness.md` and the optional overrides in `~/.agents/pstack-models.md`. Pass `model: "opus"` on ordinary Agent calls; omit the override only for a role that needs the parent model.
+Do coupled work yourself. Delegate only fan-out: independent slices, broad exploration, or work larger than one context window. Routing lives in `~/.agents/skills/poteto-mode/references/harness.md` and overrides in `~/.agents/pstack-models.md`. Pass `model: "sonnet"` for exploration and bounded slices and `model: "opus"` when a slice needs stronger judgment; omit the override only for a role that needs Fable itself.
 
 Computer use that needs Codex's browser or GUI runs through `codex exec` with a self-contained task. Check the delegate's result yourself; its self-report is not proof.
 

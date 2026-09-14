@@ -23,7 +23,7 @@ During implementation, revise the sketch when evidence shows a missing requireme
 
 ## Delegation
 
-Use the current agent for a bounded decision. Independent candidate work can use the configured `architect runners` role through `../poteto-mode/references/harness.md`; absent configuration, use the harness defaults: Opus for Claude delegates, inheritance for Codex, and Fable only when the hardest work warrants it. Assign each candidate the same problem and distinct evaluation criteria. Verify the synthesis yourself.
+Use the current agent for a bounded decision. Independent candidate work can use the configured `architect runners` role through `../poteto-mode/references/harness.md`; absent configuration, use the harness routing table. Assign each candidate the same problem and distinct evaluation criteria. Verify the synthesis yourself.
 
 ## Result
 

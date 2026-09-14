@@ -5,7 +5,7 @@ description: Configure pstack's per-role model choices and the Codex subagent de
 
 # Setup pstack
 
-Maintain the two files that decide which model runs which role. Both are optional; the defaults in `../poteto-mode/references/harness.md` work without them.
+Maintain the two files that decide which model runs which role. Both are optional; the defaults in `../poteto-mode/references/harness.md` work without them, and delegation itself is for fan-out work, not a default step.
 
 - `~/.agents/pstack-models.md`: role overrides read by pstack skills in either harness.
 - `~/.codex/config.toml`: `agents.default_subagent_model` and `agents.default_subagent_reasoning_effort`, which Codex applies to every spawned agent without an explicit model. Claude Code needs no config; delegates pass `model` per call.
@@ -19,7 +19,7 @@ Maintain the two files that decide which model runs which role. Both are optiona
 
 ## Config shape
 
-`pstack-models.md` holds deliberate overrides only, not a copy of the defaults. `feature, refactoring: claude:opus` selects Opus from either harness. `feature, refactoring: inherit` selects the parent model, which is Fable or Astra when that is the lead, so it is the expensive choice for ordinary implementation.
+`pstack-models.md` holds deliberate overrides only, not a copy of the defaults. `swarm workers: claude:sonnet` selects Sonnet from either harness for fan-out workers. `inherit` selects the parent model, which is Fable or Astra when that is the lead, so it is the expensive choice for a worker.
 
 Panel roles are `how critics`, `arena runners`, `arena cross-judge pool`, `architect runners`, and `review reviewers`. A comma-separated list selects the engines for the comparison. `arena cross-judge pool` supplies options for one judge, not one judge per entry. `claude:default` and `codex:default` use the CLI's current configuration and may select a more expensive model than the delegate default.
 

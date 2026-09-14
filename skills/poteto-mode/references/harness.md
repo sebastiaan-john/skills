@@ -4,19 +4,21 @@ Use the tools the current harness exposes. Claude Code and Codex both have nativ
 
 ## Model routing
 
-The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex). Delegates run the cheaper model of the same family unless a role says otherwise:
+The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex) and does coupled work itself. Anthropic's measurements show delegation pays only for fan-out: independent slices, broad exploration, or work larger than one context window. For one chain of work, the lead at lower effort beats an orchestrator every time.
 
-| Harness | Lead | Ordinary delegate | How to select |
+When work does fan out, workers run a cheaper model and the lead plans, reviews each diff, and verifies:
+
+| Harness | Lead | Fan-out worker | How to select |
 |---|---|---|---|
-| Claude Code | Fable 5.1 | Opus 5 | `model: "opus"` on the Agent call |
+| Claude Code | Fable 5.1 | Sonnet 5 for exploration and bounded slices; Opus 5 when a slice needs stronger judgment | `model: "sonnet"` or `model: "opus"` on the Agent call |
 | Codex | GPT-6 Astra | GPT-5.6 Luna | `agents.default_subagent_model` in `~/.codex/config.toml` |
 
-The lead plans, reviews the delegate's diff, and verifies. Reserve the lead's model for a delegate only when the slice needs its judgment: cross-cutting design, subtle concurrency, or a review whose verdict the lead will not recheck.
+Opus costs half of Fable on base tokens but twice on cache reads, so it suits short bounded slices and loses on long ones with a large cached prefix. Sonnet and Haiku are cheaper on both. Use the lead's own model for a worker only when the slice needs its judgment and the lead will not recheck the result: cross-cutting design, subtle concurrency, or the final verdict of a panel.
 
 Role overrides live in `~/.agents/pstack-models.md`, one line per role. Read it only when selecting a delegate. Engine notation:
 
 - `claude:<model>` or `codex:<model>`: a model the provider's tool or CLI accepts.
-- `inherit`: the parent's model, with no override. Under a Fable or Astra parent this is the expensive choice.
+- `inherit`: the parent's model, with no override. Under a Fable or Astra parent this is the expensive choice; use it for judgment, not for typing.
 - `claude:default` or `codex:default`: the CLI's configured default, with no model flag.
 
 Report the resolved model when the harness returns it. In a cross-model panel, avoid duplicate resolved models unless repeated attempts were requested. When an engine is unavailable, continue with what is available and say so; a same-model fallback is not cross-model validation.
@@ -39,10 +41,10 @@ PROMPT
 
 Use `-s workspace-write` for an assigned implementation slice and `-m <model>` for an explicit model.
 
-Claude, read-only, on the ordinary delegate model:
+Claude, read-only, on a fan-out worker model:
 
 ```bash
-cat <<'PROMPT' | claude -p --model opus --tools "Read,Grep,Glob" --no-session-persistence "Answer the task from stdin. Do not modify files."
+cat <<'PROMPT' | claude -p --model sonnet --tools "Read,Grep,Glob" --no-session-persistence "Answer the task from stdin. Do not modify files."
 <bounded question, scope, evidence pointers, return format>
 PROMPT
 ```
