@@ -8,7 +8,7 @@ Personal skills, agent definitions, and shared instructions for Claude Code and 
 |---|---|
 | `AGENTS.md` | Working agreement shared by both harnesses. |
 | `CLAUDE.md` | Imports AGENTS.md and adds Claude-specific notes. |
-| `CLAUDE.local.md`, `AGENTS.local.md` | Gitignored. Machine addresses, connection names, anything private. The installer appends them to the installed copy. |
+| `AGENTS.local.md` | Gitignored. Machine addresses, connection names, anything private. The installer appends them to the installed copy. |
 | `skills/<name>/SKILL.md` | One skill with a one-line trigger description. |
 | `skills/<name>/references/` | Supporting material read only when the task needs it. |
 | `agents/` | The pstack implementation delegate. |
