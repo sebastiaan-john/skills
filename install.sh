@@ -4,6 +4,7 @@
 # --prune removes only previously recorded owned skills no longer provided.
 # SKILLS_INSTALL_ROOT selects an isolated destination; the default is $HOME.
 # Existing instruction files at symlink destinations are saved as <file>.bak.
+# A gitignored AGENTS.local.md or CLAUDE.local.md is appended to the installed copy.
 
 set -euo pipefail
 
@@ -76,9 +77,13 @@ for agent_md in "$REPO_DIR"/agents/*.md; do
 done
 
 link_instructions() {
-  local src="$1" link="$2" rel="$3"
+  local src="$1" link="$2" rel="$3" local_src="${1%.md}.local.md"
   [ -e "$src" ] || return 0
   cp "$src" "$AGENTS_HOME/$(basename "$src")"
+  if [ -e "$local_src" ]; then
+    { echo; cat "$local_src"; } >> "$AGENTS_HOME/$(basename "$src")"
+    echo "  + $(basename "$local_src") appended"
+  fi
   if [ -e "$link" ] && [ ! -L "$link" ]; then
     mv "$link" "$link.bak"
     echo "  ! moved existing $link to $link.bak"
