@@ -1,7 +1,0 @@
-interface:
-  display_name: "Bro"
-  short_description: "Explain things plainly and concretely"
-  default_prompt: "Use $bro to explain this in plain language with concrete examples."
-
-policy:
-  allow_implicit_invocation: false

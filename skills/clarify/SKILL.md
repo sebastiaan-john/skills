@@ -83,4 +83,4 @@ Check every rewrite for:
 
 ## Handoff
 
-When copy is clear, hand off visual fit, spacing, truncation, and interaction polish to `interface-quality` or `make-interfaces-feel-better` if the UI also needs a final product-quality pass.
+When copy is clear, hand off visual fit, spacing, truncation, and interaction polish to `interface` if the UI also needs a final product-quality pass.
