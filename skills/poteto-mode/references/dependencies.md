@@ -6,8 +6,8 @@ Pstack's core workflow uses the bundled skills and the current harness. Missing 
 |---|---|---|
 | Delegation | Native harness agents; configured cross-provider CLI when needed | Work in the lead agent and state any missing independent verification. Never label a same-model fallback as cross-model review. |
 | Model selection | Explicit user or `~/.agents/pstack-models.md` choices | Opus 5 for ordinary Claude delegates; inheritance for ordinary Codex delegates. Reserve Fable for the hardest work. Do not install/authenticate a provider merely to satisfy a default. |
-| Test-first bug fix | Existing project test command; optional installed `tdd` skill | Write a focused failing test, observe the expected failure, fix, then rerun. No external skill is required. |
-| Explanation/teaching | Bundled `how` or `why` | Explain directly from relevant evidence. An installed `teach` skill is not assumed equivalent. |
+| Test-first bug fix | `tdd` with the project's test command | Write a focused failing test, observe the expected failure, fix, then rerun. |
+| Explanation/teaching | `how`, `why`, or `teach` | Explain directly from relevant evidence. |
 | Visual options | Isolated static artifacts, available preview or local server | Return local files and preview instructions. Hosting requires authorization. No `html-communication` dependency. |
 | Browser verification | Claude Code uses Browserbase through `browse`; Codex uses its native browser when available | Claude may delegate computer use to Codex when needed. Never substitute Claude Code web/Chrome integration for Browserbase. If neither approved path is available, report the limit. |
 | Feature verification | Existing project harness or verification skill | Make the smallest relevant check. Create a reusable skill only when requested or justified by the task. |

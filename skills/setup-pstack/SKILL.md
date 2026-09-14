@@ -1,18 +1,32 @@
 ---
 name: setup-pstack
-description: Configure or update pstack's optional per-role model choices for the current harness and available providers.
+description: Configure pstack's per-role model choices and the Codex subagent defaults when the user asks to change model routing.
 ---
 
 # Setup pstack
 
-Maintain `~/.agents/pstack-models.md` when the user asks to configure model routing. The workflow works without this file. See `../poteto-mode/references/harness.md` for engine notation and execution.
+Maintain the two files that decide which model runs which role. Both are optional; the defaults in `../poteto-mode/references/harness.md` work without them.
 
-1. Read the existing role choices, if present, and the user's requested changes. Preserve unrelated choices and comments. Use Opus 5 for ordinary Claude delegates and inheritance for ordinary Codex delegates. Do not generate `inherit` overrides that accidentally make ordinary Claude work use an expensive Fable parent. Preserve intentional role choices unless the user asks to change them.
-2. Inspect available native tools and CLI help. Executable presence proves installation, not authentication, model availability, or native Agent compatibility. A configured model name is a candidate to validate, not confirmed access.
-3. For a requested new provider/model, use supported model discovery where available. If needed, run a bounded read-only request with no workspace writes to establish actual access, and report the resolved model or the alias returned. Do not launch an expensive panel just to configure it. If access cannot be established, retain the working choice and identify the unresolved entry; do not retry with broader permissions.
-4. Apply explicit requested choices without another confirmation round. If the user asks for recommendations, show the meaningful alternatives and ask only for preferences that affect the configuration. Keep the current effort initially; change it when task results justify the cost or quality tradeoff.
-5. Write the selected role lines, then read the file back and confirm it matches the choices. Report what changed and any unverified entry. Do not install providers, modify authentication, or create a verification skill as an unrelated follow-up.
+- `~/.agents/pstack-models.md`: role overrides read by pstack skills in either harness.
+- `~/.codex/config.toml`: `agents.default_subagent_model` and `agents.default_subagent_reasoning_effort`, which Codex applies to every spawned agent without an explicit model. Claude Code needs no config; delegates pass `model` per call.
 
-The shared config should contain deliberate overrides, not a full copy of defaults. With no override, the harness guide selects Opus 5 for Claude delegates and the current model for Codex delegates. A role line such as `feature, refactoring: claude:opus` explicitly selects Claude Opus from either harness; `feature, refactoring: inherit` explicitly selects the parent model, including Fable when that is the parent. Explain this distinction when configuring cost-sensitive roles.
+## Steps
 
-Panel roles are `how critics`, `arena runners`, `arena cross-judge pool`, `architect runners`, and `interrogate reviewers`. A comma-separated list selects the engines for the requested comparison. `claude:default` and `codex:default` explicitly use the CLI's current configuration and may select a more expensive model than Opus; explicit model IDs select a validated version. `arena cross-judge pool` supplies options for one judge, not one judge per entry. Without a configured panel, the harness guide supplies the bounded default.
+1. Read the current files and the user's requested change. Preserve unrelated lines and comments.
+2. Establish that each requested model is available: the native Agent tool's model list for Claude, `codex --help` and a bounded read-only `codex exec -m <model>` for Codex. Executable presence proves installation, not model access. Do not launch a full panel to validate a config.
+3. Apply explicit choices without a second confirmation round. When asked for a recommendation, offer the alternatives that matter for cost or quality and ask only for the preference that changes the config.
+4. Write the role lines, read the files back, and report what changed and anything unverified. Do not install providers or modify authentication.
+
+## Config shape
+
+`pstack-models.md` holds deliberate overrides only, not a copy of the defaults. `feature, refactoring: claude:opus` selects Opus from either harness. `feature, refactoring: inherit` selects the parent model, which is Fable or Astra when that is the lead, so it is the expensive choice for ordinary implementation.
+
+Panel roles are `how critics`, `arena runners`, `arena cross-judge pool`, `architect runners`, and `review reviewers`. A comma-separated list selects the engines for the comparison. `arena cross-judge pool` supplies options for one judge, not one judge per entry. `claude:default` and `codex:default` use the CLI's current configuration and may select a more expensive model than the delegate default.
+
+Codex subagent defaults:
+
+```toml
+[agents]
+default_subagent_model = "gpt-5.6-luna"
+default_subagent_reasoning_effort = "high"
+```
