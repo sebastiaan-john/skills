@@ -28,7 +28,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 
 | Job | Skill |
 |---|---|
-| Implementation lifecycle | `poteto-mode` (playbooks for bug fix, feature, refactor, large change, merge conflicts, PR prep, babysit, shipping, autonomous run, orchestrate, handoff, session pickup, and more) |
+| Implementation lifecycle | `poteto-mode` (playbooks for bug fix, feature, refactor, large change, hardcore review, merge conflicts, PR prep, babysit, shipping, autonomous run, scheduled agent, orchestrate, handoff, session pickup, and more) |
 | Understanding | `how`, `why`, `teach`, `research`, `recall` |
 | Design before code | `architect`, `grilling` (with `grill-me` and `grill-with-docs` entry points), `prototype`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture` |
 | Debugging | `tdd`, `diagnosing-bugs` |

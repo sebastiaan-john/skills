@@ -9,11 +9,11 @@ Own the requested outcome from investigation through delivery. Pick the matching
 
 ## Working contract
 
-- Implementation includes commits, a real PR, and driving it to merge-ready. A request for local changes, a sketch, an assessment, or another stopping point replaces that default. Merging and deploying need their own authorization.
+- Implementation includes commits, a real PR against the repo's integration branch, and driving it to merge-ready. A request for local changes, a sketch, an assessment, or another stopping point replaces that default. Merge, deploy, or migrate when the request names it.
 - For multi-step work, keep a short task-specific plan with the gates that matter. Reuse facts and decisions already established in the task.
 - Name the important data shape and ownership before logic. Use `architect` when a consequential structural decision is unresolved, and `arena` when competing designs can answer a real comparison question.
 - Implement in small coherent units and verify each on its surface with the project's existing checks. If none exist, build the smallest useful check.
-- Before delivery, run one `review` pass in fix mode. Use its adversarial mode for substantial, risky, or contested changes. Fix verified findings, rerun affected checks, and stop reviewing once they pass unless new evidence appears.
+- Before delivery, run one `review` pass in fix mode. Use its adversarial mode for substantial, risky, or contested changes, and the Hardcore review playbook when the user asks for it. Fix verified findings, rerun affected checks, and stop reviewing once they pass unless new evidence appears.
 
 ## Delegation
 
@@ -44,12 +44,14 @@ Select the narrowest match. `references/principles/README.md` holds optional rat
 - **Visual parity.** Pixel-exact UI equivalence between two implementations. `playbooks/visual-parity.md`.
 - **Authoring a skill.** Writing or editing a SKILL.md. `playbooks/authoring-a-skill.md`.
 - **Eval.** Testing how a skill or prompt change affects agent behavior before promoting it. `playbooks/eval.md`.
+- **Hardcore review.** Review a PR or working tree with every lens plus another provider's reviewer, fix everything, loop until clean, merge if asked. `playbooks/hardcore-review.md`.
 - **Merge conflicts.** A branch with unresolved conflicts. `playbooks/merge-conflicts.md`.
 - **PR review prep.** Make an existing PR easy to review. `playbooks/pr-review-prep.md`.
 - **Babysit.** Drive a PR or stack to merge-ready: conflicts, review threads, CI. `playbooks/babysit.md`.
 - **Shipping.** Independently verify a green stack, then land the contiguous verified run. `playbooks/shipping.md`.
 - **Autonomous run.** Drive one task to a predicate without stopping ("run until done"). `playbooks/autonomous-run.md`.
 - **Orchestrate.** A standing multi-day program under one coordinator with many stacked PRs and subagents. Work one agent could finish in a session routes to Autonomous run instead. `playbooks/orchestrate.md`.
+- **Scheduled agent.** A recurring unattended job (error sweep, deploy watch, daily pull) delivered as a skill plus a scheduler entry. `playbooks/scheduled-agent.md`.
 - **Autopilot-full.** A queue of independent PRs run to merged, one owner per PR. `playbooks/autopilot-full.md`.
 - **Autopilot-stack.** A queue of changes built and verified as one linear stack the user lands. `playbooks/autopilot-stack.md`.
 - **Handoff.** Stop cleanly and write a resume note, on a pause, going offline, or imminent compaction. `playbooks/handoff.md`.

@@ -1,6 +1,6 @@
 ---
 name: interface
-description: Use when building, reviewing, polishing, or naming web interface behavior, motion, and visual details.
+description: Build, review, polish, or name web interface behavior, motion, and visual details. Also answers interface-quality, interface-details, apple-design, emil-design-eng, and the animation skills.
 ---
 
 # Interface
@@ -24,6 +24,9 @@ Craft over decoration: every detail serves the user, not the designer's ego. How
 `references/details/` holds seven chapters: typography, motion, design, interactivity, accessibility, copywriting, easter-egg. Load only the ones that match the surface, and cite rules by ID (`motion-11`, `accessibility-3`). Every motion value lives in `references/motion.md`.
 
 ## Rules for every task
+
+- Before a redesign, gather references from Mobbin and the product's named competitors; take the technique, never the concrete subjects.
+- Mocks carry realistic data (real model names, real copy) so they can be judged. The approved mock is the spec: compare the implementation to it region by region and name every deviation before reporting.
 
 - Animate `transform` and `opacity` only, and never `transition: all`.
 - Honor `prefers-reduced-motion`. It means fewer and gentler, not zero.

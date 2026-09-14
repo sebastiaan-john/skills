@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a diff or PR for correctness, design, scope, comments, and slop; optionally fix findings or run adversarial multi-model review.
+description: Review a diff or PR and optionally fix findings or run adversarial multi-model review. Also answers thermo-nuclear-code-quality-review, code-review, zero-tech-debt, no-comments, deslop, blast-radius, and interrogate.
 ---
 
 # Review
@@ -9,7 +9,7 @@ One review pass over a change, judged against its intent. The default deliverabl
 
 ## Scope and intent
 
-Establish the diff: the files or PR the user named, or the change since the actual base branch, including relevant staged, unstaged, and untracked work. Read enough surrounding code (callers, types, sibling modules) to judge the change in its system, not just in the hunk.
+Establish the diff: the files or PR the user named, or the whole working tree including uncommitted work against the repo's integration branch. Read enough surrounding code (callers, types, sibling modules) to judge the change in its system, not just in the hunk.
 
 State the intent in one paragraph from the user's message, commit messages, PR description, or the code. Review whether the change achieves that intent well. Question the intent only when the evidence shows it is wrong.
 
@@ -24,7 +24,7 @@ Verify each finding at the current revision. Severity follows demonstrated impac
 ## Modes
 
 - **Report** (default). Findings only, no edits.
-- **Fix.** When the user asks to fix, apply findings you verified: comment cleanup, slop removal, end-state simplification, and correctness fixes. Keep behavior unchanged unless fixing a demonstrated bug. Rerun the relevant checks. Do not expand a comment cleanup into an architecture rewrite.
+- **Fix.** When the user asks to fix ("fix any issue found", "fix every issue", "zero tech debt"), apply findings you verified: correctness fixes, end-state rework, slop removal, comment cleanup. No refactor is too big when the evidence supports it, and no shim survives when a real fix is possible. Rerun the relevant checks and the real feature path.
 - **Adversarial.** When the user asks for interrogation, a multi-model review, or the decision is contested: spawn one read-only reviewer per configured engine through `../poteto-mode/references/harness.md` using `references/reviewer-prompt.md`, then judge their findings with `references/lead-judgment.md`. Model diversity is the signal. Agreement identifies claims to verify, not their correctness.
 - **Spec.** When a spec or issue is available, report spec conformance separately from code standards so one axis does not mask the other.
 

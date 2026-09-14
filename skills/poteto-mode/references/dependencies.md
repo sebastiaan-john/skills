@@ -12,7 +12,7 @@ Pstack's core workflow uses the bundled skills and the current harness. Missing 
 | Browser verification | Claude Code uses Browserbase through `browse`; Codex uses its native browser when available | Claude may delegate computer use to Codex when needed. Never substitute Claude Code web/Chrome integration for Browserbase. If neither approved path is available, report the limit. |
 | Feature verification | Existing project harness or verification skill | Make the smallest relevant check. Create a reusable skill only when requested or justified by the task. |
 | PR delivery | Existing Git hosting integration or `gh` | Finish and report the local result if access is unavailable. |
-| Stack landing | Graphite only for Graphite-managed stacks | Follow the separate sequential plain-Git procedure in `../playbooks/shipping.md`. |
+| Stack landing | Plain Git and GitHub; Graphite only when the repo already uses it | Land one verified PR at a time per `../playbooks/shipping.md`. |
 | Later monitoring | Native scheduling/wakeup tools | Stay in-session if appropriate, or report that continued monitoring needs a supported mechanism. Do not claim a shell job guarantees a later wakeup. |
 
 Discover optional skills from the current harness catalog before reading them. A matching name does not establish matching behavior. Do not silently install dependencies, change model settings, or repair unrelated skills. Continue the authorized task with available capabilities and report material limits.
