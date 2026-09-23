@@ -10,10 +10,10 @@ When work does fan out, workers run a cheaper model and the lead plans, reviews 
 
 | Harness | Lead | Fan-out worker | How to select |
 |---|---|---|---|
-| Claude Code | Fable 5.1 | Sonnet 5 for exploration and bounded slices; Opus 5 when a slice needs stronger judgment | `model: "sonnet"` or `model: "opus"` on the Agent call |
-| Codex | GPT-6 Astra | GPT-5.6 Luna | `agents.default_subagent_model` in `~/.codex/config.toml` |
+| Claude Code | Fable 5.1 | Sonnet 5 for exploration and bounded slices; Opus 5.5 when a slice needs stronger judgment | `model: "sonnet"` or `model: "opus"` on the Agent call |
+| Codex | GPT-6 Astra | GPT-6 Luna for exploration and bounded slices; GPT-6 Sol when a slice needs stronger judgment | `agents.default_subagent_model` in `~/.codex/config.toml` selects Luna; `-m gpt-6-sol` on `codex exec` or a role override selects Sol |
 
-Opus costs half of Fable on base tokens but twice on cache reads, so it suits short bounded slices and loses on long ones with a large cached prefix. Sonnet and Haiku are cheaper on both. Use the lead's own model for a worker only when the slice needs its judgment and the lead will not recheck the result: cross-cutting design, subtle concurrency, or the final verdict of a panel.
+Per token, Opus 5.5 costs 40% of Fable and Sonnet 5 costs 20%, and both are below Fable on cache reads too, so pick by the judgment the slice needs rather than by prefix length. Under Astra, Sol costs 20% and Luna 1%. Use the lead's own model for a worker only when the slice needs its judgment and the lead will not recheck the result: cross-cutting design, subtle concurrency, or the final verdict of a panel.
 
 Role overrides live in `~/.agents/pstack-models.md`, one line per role. Read it only when selecting a delegate. Engine notation:
 

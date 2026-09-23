@@ -27,6 +27,6 @@ Codex subagent defaults:
 
 ```toml
 [agents]
-default_subagent_model = "gpt-5.6-luna"
+default_subagent_model = "gpt-6-luna"
 default_subagent_reasoning_effort = "high"
 ```

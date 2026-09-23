@@ -41,7 +41,7 @@ Done means observed, not inferred. Accepted forms:
 ## Executor and machines
 
 - Prefer connected Executor tools over local CLI credentials or browser setup. Read Executor's `skills({ name: "execute" })` guide, discover tools with `tools.search`, inspect inputs with `tools.describe.tool`, and use the full returned tool address. Use `connections.list` to identify accounts; check `ok` and verify the result before claiming success.
-- Use `runoneoffquery` for read-only database inspection and `run` for deployed functions. Connection access does not authorize production changes. Keep credentials inside the connector; never print them or ask for keys in chat. When a connector is missing, say which one rather than substituting a CLI and reporting its error.
+- Use `runoneoffquery` for read-only database inspection and `run` for deployed functions. Connection access does not authorize production changes. Keep credentials inside the connector; never print them or ask for keys in chat. When a connector is missing, say which one rather than substituting a CLI and reporting its error. Diagnose the actual tool error before changing authentication or server settings.
 - Machine addresses, gateways, connection names, and per-repo deploy surfaces are private. They live in `AGENTS.local.md` next to this file (gitignored; the installer appends it) and in `~/.claude/projects/<repo>/memory/`. Read the memory index on the first task in a repo.
 
 ## Visual work

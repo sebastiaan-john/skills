@@ -116,7 +116,7 @@ A disabled button that simply ignores clicks feels broken. A quick horizontal sh
 
 ## 22. Indicate lifecycle state in one ambient indicator
 
-Show process state (loading, active, complete) with a small persistent indicator: a pulsing dot or ring that morphs through the stages rather than swapping between separate icons. Continuous ambient feedback removes the uncertainty that makes users re-trigger an action mid-flight, and packing every state into one shape keeps the eye in place.
+Show process state (loading, active, complete) with a small persistent indicator: one dot or ring that changes color, size, or fill at each stage rather than swapping between separate icons or looping an animation. Visible state removes the uncertainty that makes users re-trigger an action mid-flight, and packing every state into one shape keeps the eye in place.
 
 ```css
 .status-dot {
@@ -127,16 +127,13 @@ Show process state (loading, active, complete) with a small persistent indicator
 	transition: all 0.3s ease;
 }
 .status-dot.active {
-	animation: pulse 1.5s ease-in-out infinite;
+	transform: scale(1.25);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .status-dot.done {
+	transform: none;
+	box-shadow: none;
 	background: var(--success);
-}
-@keyframes pulse {
-	50% {
-		opacity: 0.4;
-		transform: scale(0.85);
-	}
 }
 ```
 
