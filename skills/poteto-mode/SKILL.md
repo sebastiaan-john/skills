@@ -9,11 +9,12 @@ Own the requested outcome from investigation through delivery. Pick the matching
 
 ## Working contract
 
-- Implementation includes commits, a real PR against the repo's integration branch, and driving it to merge-ready. A request for local changes, a sketch, an assessment, or another stopping point replaces that default. Merge, deploy, or migrate when the request names it.
+- Implementation includes commits, a real PR against the repo's integration branch, and driving it to merge-ready. A request for local changes, a sketch, an assessment, or another stopping point replaces that default. Merge, deploy, or migrate when the request names it; Shipping defines what a named merge covers.
 - For multi-step work, keep a short task-specific plan with the gates that matter. Reuse facts and decisions already established in the task.
 - Name the important data shape and ownership before logic. Use `architect` when a consequential structural decision is unresolved, and `arena` when competing designs can answer a real comparison question.
 - Implement in small coherent units and verify each on its surface with the project's existing checks. If none exist, build the smallest useful check.
-- Before delivery, run one `review` pass in fix mode. Use its adversarial mode for substantial, risky, or contested changes. Fix verified findings, rerun affected checks, and stop reviewing once they pass unless new evidence appears.
+- Drive user-facing behavior through the project's verification skill (`verify-<app>`) when one exists, and add or update the feature map's file for a feature the change adds or alters, in the same change. With no such skill, propose `create-verification-skill` the second time you drive the same surface by hand.
+- Before delivering implementation work, including a local result, run `review` in fix mode. Prototype, investigation, and sketch results skip it.
 
 ## Delegation
 
@@ -25,7 +26,7 @@ Preserve the goal, decisions, evidence, ownership, and next actions across compa
 
 ## Replies
 
-Apply `unslop` to every reply, comment, and agent instruction. Lead with the result, explain consequential choices, and report observed verification and material limits. Keep comments sparse: concise docstrings that explain behavior or usage a name does not convey are welcome; narration, banners, and conversation history are not.
+Apply `unslop` to every reply, comment, and agent instruction. Lead with the result, explain consequential choices, and report observed verification and material limits. Every claim carries its evidence or a label in the same sentence: measured (ran or reproduced it), inferred (walked the path or pointed at the line), or guess. Keep comments sparse: concise docstrings that explain behavior or usage a name does not convey are welcome; narration, banners, and conversation history are not.
 
 ## Playbooks
 

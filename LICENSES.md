@@ -4,12 +4,13 @@ Skills in this repository adapted from other authors, all under the MIT license.
 
 | Skills | Source | Copyright |
 |---|---|---|
-| `poteto-mode`, `architect`, `arena`, `swarm`, `how`, `why`, `recall`, `reflect`, `setup-pstack`, `show-me-your-work`, `create-verification-skill`, `unslop`, `technical-writing`, `typescript-best-practices`, `review` (rubric and lead judgment), `poteto-agent` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) | Lauren Tan |
+| `poteto-mode`, `architect`, `arena`, `swarm`, `how`, `why`, `recall`, `reflect`, `setup-pstack`, `show-me-your-work`, `create-verification-skill`, `unslop`, `technical-writing`, `typescript-best-practices`, `review` (lead judgment and lanes), `poteto-agent` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) | Lauren Tan |
 | `tdd`, `teach`, `research`, `grilling`, `grill-me`, `grill-with-docs`, `prototype`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `diagnosing-bugs`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `review` (spec axis and smell baseline), `poteto-mode/playbooks/handoff.md` | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock |
 | `interface` (motion, gestures, vocabulary, review references) | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski |
 | `interface/references/details/` | [detail.design](https://detail.design) | detaildotdesign |
 | `interface/references/landing-pages.md` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx |
 | `simplify` | [bholmesdev/skills](https://github.com/bholmesdev/skills) | Ben Holmes |
+| `vercel-react-best-practices`, `vercel-composition-patterns` (vendored unchanged from commit `063bee9`; local adjustments live in `AGENTS.md` and `review/references/lanes/react.md`) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Vercel |
 
 MIT license text:
 
