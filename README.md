@@ -33,20 +33,21 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Understanding | `how`, `why`, `teach`, `research`, `recall` |
 | Design before code | `architect`, `grilling` (with `grill-me` and `grill-with-docs` entry points), `prototype`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture` |
 | Debugging | `tdd`, `diagnosing-bugs` |
-| Review | `review` (correctness, blast radius, maintainability, comments, slop, end state, spec; fix and adversarial modes), `simplify`, `second-opinion` |
+| Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `second-opinion` |
 | Parallel work | `swarm`, `arena` |
 | Verification | `create-verification-skill` |
 | Tracker flow | `to-spec`, `to-tickets`, `triage`, `wayfinder` |
 | Continuity | `handoff`, `show-me-your-work` |
 | Interface | `interface` (build, polish, review, audit, motion, gestures, landing pages) |
 | Writing | `unslop`, `technical-writing`, `clarify` |
-| Tools and config | `browse`, `setup-pstack`, `reflect`, `typescript-best-practices` |
+| Language and framework | `typescript-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns` (rule sources; `review`'s `react` lane applies them to diffs) |
+| Tools and config | `browse`, `setup-pstack`, `reflect` |
 
 Project-specific skills (Clerk, a repo's verification skill) belong in that project's `.claude/skills`, not here.
 
 ## Models
 
-The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex) and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run a cheaper model (Sonnet 5 or Opus 5.5 under Fable, GPT-6 Luna or GPT-6 Sol under Astra) and the lead plans, reviews each diff, and verifies. `skills/poteto-mode/references/harness.md` has the routing; `~/.agents/pstack-models.md` and the Codex `agents.default_subagent_*` keys hold overrides, managed by `setup-pstack`.
+The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex) and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run a cheaper model (Sonnet 5.5 or Opus 5.5 under Fable, GPT-6 Luna or GPT-6 Sol under Astra) and the lead plans, reviews each diff, and verifies. `skills/poteto-mode/references/harness.md` has the routing; `~/.agents/pstack-models.md` and the Codex `agents.default_subagent_*` keys hold overrides, managed by `setup-pstack`.
 
 Claude Code uses Browserbase through `browse` and never the Claude web/Chrome integration. Codex uses its native browser.
 

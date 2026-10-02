@@ -10,10 +10,10 @@ When work does fan out, workers run a cheaper model and the lead plans, reviews 
 
 | Harness | Lead | Fan-out worker | How to select |
 |---|---|---|---|
-| Claude Code | Fable 5.1 | Sonnet 5 for exploration and bounded slices; Opus 5.5 when a slice needs stronger judgment | `model: "sonnet"` or `model: "opus"` on the Agent call |
+| Claude Code | Fable 5.1 | Sonnet 5.5 for exploration and bounded slices; Opus 5.5 when a slice needs stronger judgment | `model: "sonnet"` or `model: "opus"` on the Agent call |
 | Codex | GPT-6 Astra | GPT-6 Luna for exploration and bounded slices; GPT-6 Sol when a slice needs stronger judgment | `agents.default_subagent_model` in `~/.codex/config.toml` selects Luna; `-m gpt-6-sol` on `codex exec` or a role override selects Sol |
 
-Per token, Opus 5.5 costs 40% of Fable and Sonnet 5 costs 20%, and both are below Fable on cache reads too, so pick by the judgment the slice needs rather than by prefix length. Under Astra, Sol costs 20% and Luna 1%. Use the lead's own model for a worker only when the slice needs its judgment and the lead will not recheck the result: cross-cutting design, subtle concurrency, or the final verdict of a panel.
+Per token, Opus 5.5 costs 40% of Fable and Sonnet 5.5 costs 20%, and both are below Fable on cache reads too (per Anthropic's pricing page), so pick by the judgment the slice needs rather than by prefix length. Under Astra, Sol costs 20% and Luna 1%. Use the lead's own model for a worker only when the slice needs its judgment and the lead will not recheck the result: cross-cutting design, subtle concurrency, or the final verdict of a panel.
 
 Role overrides live in `~/.agents/pstack-models.md`, one line per role. Read it only when selecting a delegate. Engine notation:
 
@@ -44,16 +44,22 @@ Use `-s workspace-write` for an assigned implementation slice and `-m <model>` f
 Claude, read-only, on a fan-out worker model:
 
 ```bash
-cat <<'PROMPT' | claude -p --model sonnet --tools "Read,Grep,Glob" --no-session-persistence "Answer the task from stdin. Do not modify files."
+cat <<'PROMPT' | claude -p --model sonnet --tools "Read,Grep,Glob" --add-dir ~/.agents/skills --no-session-persistence "Answer the task from stdin. Do not modify files."
 <bounded question, scope, evidence pointers, return format>
 PROMPT
 ```
 
 For implementation, use the existing permission policy and the authorized file scope. Do not bypass permission checks to recover from an error.
 
+## Isolation
+
+Parallel implementation slices that write to the same repository each need their own checkout. In Claude Code, pass `isolation: "worktree"` on the Agent call for a local git worktree, or `isolation: "remote"` to run the slice on a cloud machine. Remote isolation also suits a slice that must run the app, since it cannot collide with the user's dev servers on shared ports; give it its own backend deployment too. Tell a worktree slice which branch or commit to start from, since the worktree may branch from the default branch rather than the lead's integration branch or uncommitted work. When remote isolation is unavailable, use a worktree. Delegates that neither write nor launch the app need no isolation.
+
 ## Background and scheduling
 
 Use the harness's background facility and track the process or session and its output path. A detached shell process does not survive the host exiting. Scheduled work uses the harness's scheduling tools and the user's stopping condition.
+
+In Claude Code, a command that exits when the awaited event happens is the wake mechanism: run it with `Bash` `run_in_background` and the harness wakes you once on exit. `watch-pr` works this way in single-PR and `--stack` mode, where it exits with the verdict. In `--queued-stack` mode `QUEUE`, `STATUS` (every sweep), `RETRY`, `WAITING`, and `ADVANCE` are progress lines, not exits, so run it under `Monitor`, where each output line is an event; `STATUS`, `RETRY`, and `WAITING` on pending checks need no action; set `timeout_ms` to its 30-minute maximum, rearm on expiry, and stop the monitor when the babysit ends. Under `/loop`, a `ScheduleWakeup` of 1200 seconds or more is the fallback heartbeat in case the watcher hangs, not the primary wake. A background command or monitor has a maximum lifetime (30 minutes by default for background Bash, raised with `timeout`); a watcher that dies without a verdict gets rearmed. In Codex, use its automations or keep the watcher running in the session.
 
 ## Agents
 

@@ -19,6 +19,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 - Run browser actions through `control-notes browser`.
 - Run terminal actions through `control-notes cli -- <command>`.
 - Restore seeded data after a mutation. Do not remove proof artifacts during cleanup.
+- A change that adds or alters a user-facing feature adds or updates its feature file in the same change.
 
 ## Proof and skip reporting
 

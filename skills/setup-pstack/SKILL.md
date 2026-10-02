@@ -21,7 +21,7 @@ Maintain the two files that decide which model runs which role. Both are optiona
 
 `pstack-models.md` holds deliberate overrides only, not a copy of the defaults. `swarm workers: claude:sonnet` selects Sonnet from either harness for fan-out workers. `inherit` selects the parent model, which is Fable or Astra when that is the lead, so it is the expensive choice for a worker.
 
-Panel roles are `how critics`, `arena runners`, `arena cross-judge pool`, `architect runners`, and `review reviewers`. A comma-separated list selects the engines for the comparison. `arena cross-judge pool` supplies options for one judge, not one judge per entry. `claude:default` and `codex:default` use the CLI's current configuration and may select a more expensive model than the delegate default.
+Panel roles are `how critics`, `arena runners`, `arena cross-judge pool`, `architect runners`, and `review panel`. A comma-separated list selects the engines for the comparison. `arena cross-judge pool` supplies options for one judge, not one judge per entry. `review panel` names the engines that rerun each lane when `review` adds a panel. `claude:default` and `codex:default` use the CLI's current configuration and may select a more expensive model than the delegate default.
 
 Codex subagent defaults:
 
