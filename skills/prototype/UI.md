@@ -53,6 +53,20 @@ Draft each variant. Hold each one to:
 
 Variants must be **structurally different**: different layout, different information hierarchy, different primary affordance, not just different colours. Three slightly-tweaked card grids isn't a UI prototype, it's wallpaper. If two drafts come out too similar, redo one with explicit "do not use a card grid" guidance.
 
+Pick **one primary axis** before writing code and give each variant a different position on it:
+
+| Axis | What varies |
+| --- | --- |
+| Structure | Grouping, order, column count, what collapses |
+| Density | Spacing scale, hit areas, how much fits |
+| Emphasis | Where filled color goes, what recedes |
+| Type | Scale steps, weight contrast, measure |
+| Voice | Labels, tone, how much copy |
+
+Secondary choices follow from the axis rather than varying on their own; a dense variant may need a smaller type step, and that is coherence, not a second axis. Varying every axis at once produces three unattributable results: you learn which you liked, not what made it work. Name variants for their direction (`Quiet`, `Editorial`, `Dense`), never `A`, `B`, `C`, and state each one's axis position in a phrase.
+
+Every variant clears the same floor before it enters the switcher: every control has an accessible name, keyboard reaches everything a pointer does, focus is visible, nothing clips at 320px, and no meaning rides on color alone. The floor is not an axis and never trades against one. A direction that only works by breaking it is dropped, and the report says so.
+
 ### 3. Wire them together
 
 Create a single switcher component on the route:
@@ -93,7 +107,14 @@ Put the switcher in a single shared component so both sub-shapes can reuse it. L
 
 ### 5. Hand it over
 
-Surface the URL (and the `?variant=` keys). The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"**, which is the actual design they want.
+Flip through every variant yourself first: each renders, each interaction responds, the console is clean. Then surface the URL (and the `?variant=` keys) with a tradeoff table and no favourite marked:
+
+| Variant | Axis position | Right when | Costs |
+| --- | --- | --- | --- |
+| Quiet | Lowest visual weight | The page is used daily | Least memorable |
+| Editorial | Largest type, most space | The moment deserves weight | Eats vertical space |
+
+Say which width you judged at; the answer can change between 375px and 1440px. Asked for a favourite, answer from how often the surface is seen and the product's personality, not from which was most fun to build. The interesting feedback is usually **"I want the header from Quiet with the sidebar from Dense"**, which is the actual design they want.
 
 ### 6. Capture the answer and clean up
 

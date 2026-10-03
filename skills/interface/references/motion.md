@@ -214,6 +214,8 @@ Use 30-80ms between items, staying near 30-50ms for dense lists, and 50-100ms be
 
 - **Never drive animation from `window.addEventListener("scroll")`** or from scroll position held in component state. Both run work on every scroll frame. Use `useScroll()`, `IntersectionObserver`, GSAP ScrollTrigger, or CSS scroll-driven animations (`animation-timeline: view()`).
 - **Use `will-change` only for an active `transform`, `opacity`, or small `filter` animation**, where it fixes first-frame stutter by pre-promoting a layer, especially in Safari. It costs memory. Never `will-change: all`, never on non-compositor properties, never preemptively on every animated element.
+- **Suppress transitions on a theme switch.** Flipping the theme changes color, background, border, and shadow on nearly every element at once, and every transition on those properties fires together, so the switch smears. Inject `*,*::before,*::after{transition:none !important}`, force a reflow so the new colors commit, then remove the style on the next frame.
+- **Skip enter animations on the first render.** `initial={false}` on `AnimatePresence` keeps list and presence entrances off page load; check it leaves an intentional page entrance intact.
 - **Keep per-frame positional change below the perception threshold** to avoid strobing. For very fast motion, a subtle motion blur or stretch encodes speed better than a hard sharp streak.
 
 ## 10. Reduced motion and input-aware motion

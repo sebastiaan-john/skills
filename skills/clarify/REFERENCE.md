@@ -43,6 +43,9 @@ Error messages should answer:
 - Avoid raw codes unless users need them for support.
 - Add examples for strict formats.
 - Give a support path when users cannot fix the problem themselves.
+- Phrase hints positively (`Use only letters`, not `Don't use numbers or symbols`) and show them before the mistake, not after.
+- Avoid "we" in errors; it reads as deflection. `Unable to save. Check your connection and try again.` over `We're having trouble saving.`
+- When the same error keeps firing, redesign the interaction instead of rewording the message.
 
 ## Form Labels And Instructions
 
@@ -79,6 +82,19 @@ Never use vague labels when a specific action is available.
 - For destructive actions, name the destruction.
 - Use counts when useful: `Delete 5 items`, not `Delete selected`.
 - Use `Delete` for permanent removal; `Remove` suggests something may remain recoverable or detached from a list.
+- A confirmation button repeats the consequence, so the dialog is answerable without reading the body: `Delete project` and `Cancel`.
+- One vocabulary per flow: `Get started` to enter, `Continue` or `Next` (pick one) to advance, `Done` to finish. Synonyms make users wonder whether the buttons differ.
+- Match the input device: `tap` on touch, `click` with a pointer, `select` when both are possible.
+
+## Settings And Toggles
+
+Label a toggle for what happens when it is on. `Send read receipts` lets users infer the off state; `Don't send read receipts` turns the toggle into a double negative.
+
+Link straight to a referenced setting (`Notification settings`) rather than describing the path to it (`Go to Settings > Notifications > Email`).
+
+## Capitalization
+
+Pick title case or sentence case per element type and apply it to every instance. Sentence case is the safer default: calmer, no per-word rules, localizes cleanly. `Save Changes` beside `Discard changes` reads as sloppiness. Store copy in natural case and let CSS `text-transform` handle presentation.
 
 ## Help Text And Tooltips
 
@@ -176,11 +192,12 @@ Voice is the product's consistent personality. Tone adapts to the moment.
 | Loading | Reassuring: `Saving your work...` |
 | Destructive confirm | Serious and clear: `Delete this project? This can't be undone.` |
 
-Avoid cute copy when the user is blocked, stressed, or making an irreversible choice.
+Avoid cute copy when the user is blocked, stressed, or making an irreversible choice. Data loss and security copy is serious and explicit. Routine actions and settings are neutral and minimal. A deliberate brand voice is not a defect; raise a departure from plain language only when it creates inconsistency, ambiguity, translation risk, or a tone the stakes do not support.
 
 ## Accessibility Copy
 
-- Link text must make sense on its own: `View pricing plans`, not `Click here`.
+- Link text must make sense on its own: `View pricing plans`, not `Click here`. Screen-reader users navigate by a list of the page's links.
+- A bare `Learn more` fails as soon as two appear on one page. Suffix each: `Learn more about exports`.
 - Icon buttons need accessible names such as `aria-label="Close dialog"`.
 - Form errors should be associated with their fields.
 - Alt text should describe the information conveyed by the image.
@@ -200,8 +217,7 @@ Plan for text expansion:
 
 Rules:
 
-- Keep full sentences as single strings; word order varies by language.
-- Avoid stitching strings together from fragments.
+- Keep full sentences as single strings; word order varies by language. Never assemble `"You have " + n + " new messages"`; use a templated string with real pluralization.
 - Give translators context about where each string appears.
 - Avoid unexplained abbreviations.
 - Prefer `5 minutes ago` over `5 mins ago`.

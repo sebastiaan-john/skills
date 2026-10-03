@@ -19,6 +19,30 @@ Lanes overlap on purpose. Structure and end state will often flag the same wrapp
 
 When lanes conflict (structure proposes an abstraction, end state says delete the layer), decide from the intent and the evidence, and say which way you went.
 
+One root cause is one finding. When the same systemic issue appears in several files (a token used outside its role, a helper copied into four modules, a guard dropped from every call site), list every confirmed location in the one finding rather than one finding per occurrence. Within a severity, rank by reach: a fix in a shared component, token, or contract outranks the same symptom in one leaf.
+
+## Status
+
+Give every finding one status and confirm it against the base when it matters (`git blame -L <line>,<line> <base> -- <file>`):
+
+- **Introduced.** The change created it.
+- **Regression.** The change weakened something that was correct before: a removed guard, test, cleanup, accessible name, or focus style with no equivalent replacement.
+- **Pre-existing.** Present in touched code but not caused by this change.
+
+Severity and the verdict cover introduced and regression findings only. Pre-existing findings go in their own short list, at most three, so touching a legacy file does not become an audit of it. A regression against a hard rule (an accessibility blocker, a dropped authorization check) is Act on even where the same symptom would be Consider as pre-existing.
+
+## The cheaper fix
+
+Severity says how bad a finding is. When proposing the fix, take the earliest step in this order that works:
+
+1. **Delete.** The branch, wrapper, animation, attribute, or token that nothing needs.
+2. **Use the platform or the framework.** The native element, the built-in behavior, the library feature already installed.
+3. **Reuse what the project has.** The canonical helper, the existing token, the established pattern.
+4. **Correct the value.** The wrong default, easing, type, or threshold, with the exact value.
+5. **Add.** A new helper, token, wrapper, or check, only when steps 1 to 4 do not apply.
+
+A proposed fix that adds at step 5 when step 1 was available is its own finding; report the deletion instead.
+
 ## Filtering principles
 
 ### Nitpick gravity

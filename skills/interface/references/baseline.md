@@ -44,6 +44,12 @@ The goal is not decorative perfection. The goal is an interface that is understa
 - Prevent text overlap at all supported viewport sizes.
 - Use familiar patterns unless the product personality genuinely calls for novelty.
 - When nesting rounded surfaces, derive the inner radius from the outer radius and the padding (`details/design.md` rule design-1). Once the padding passes roughly 24px, treat the layers as separate surfaces and choose each radius independently.
+- Group with space before shapes, and shapes before separator lines. The gap between groups is at least twice the gap within one (`8px` inside, `16px` or more between), or the grouping reads as noise.
+- Give every control a visual signal a static element lacks: a background, a border, an underline, or a consistent control zone. A control styled like the text beside it is invisible, and a badge shaped like the buttons beside it collects dead clicks.
+- Use logical properties (`padding-inline-start`, `margin-inline-end`, `inset-inline`) for anything direction-dependent, and think in leading and trailing rather than left and right. Reserve physical sides for physical geometry.
+- Translated strings grow, and short ones grow most, so a one-word button label is the riskiest text on the screen. No fixed width or height on a text container; let rows wrap.
+- Hidden content needs a cue: let the next item peek `16px` to `32px` past a scroll edge or show a disclosure control.
+- Breakpoints come from where the content stops fitting, not from device presets. Prefer container queries for component-level adaptation.
 
 ## Optical alignment
 
@@ -68,6 +74,11 @@ Align visually, not only mathematically. Blur or squint at the layout to confirm
 - Use tabular numbers for any number that changes, aligns in a column, or participates in comparison: counters, timers, updating prices, table numeric columns, scoreboards, dashboards, animated numbers. Do not use them for phone numbers, zip codes, decorative numerals, or version numbers.
 - Use truncation or line clamps in dense repeated UI, and keep the load-bearing segment (`details/typography.md` rules typography-2 and typography-3).
 - Apply font smoothing once at the root when it fits the project (`<html className="antialiased">`).
+- Use the CSS property when one exists: `font-weight: 650` over `font-variation-settings: "wght" 650`, `font-variant-numeric: tabular-nums` over `font-feature-settings: "tnum"`. Properties keep working when a non-variable fallback renders; reserve raw tags for custom axes.
+- Load the weights and styles the design uses. Browsers synthesize a missing bold or italic and distort the face. `font-synthesis: none` turns that off, but only set it after checking every required emphasis form still renders distinctly.
+- Cap long-form measure around 60 to 75 characters per line.
+- Below `18px`, stay at weight `400` or heavier. Weights under `300` are display-only at `28px` and up.
+- Unitless line-height, around `1.1` for headings and `1.5` to `1.6` for body. Anything that wraps to three or more lines needs at least `1.4`.
 
 Type sizing, tracking, and leading:
 
@@ -130,6 +141,15 @@ Images need a subtle inset edge so they sit cleanly on varied backgrounds (`deta
 <img className="outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10" src={src} alt={alt} />
 ```
 
+### Icons
+
+- Match stroke weight to the adjacent text: `1.5px` beside regular (400) text, `2px` beside medium or semibold (500 to 600), `2.5px` beside bold. One stroke convention per surface; never mix icon libraries with different stroke conventions on one toolbar.
+- Size inline icons relative to the text, typically `1em` to `1.25em`, so the pair scales together.
+- One SVG, drawn with `currentColor`, with hover, selected, and disabled states driven by CSS color and opacity. Strip hardcoded fills on import. Never ship separate assets per state.
+- Where a set offers outline and filled variants, outline is the default and fill marks the active state. Never use them interchangeably.
+- Under `dir="rtl"`, flip icons whose meaning is tied to reading direction (navigation arrows, chevrons, text-alignment glyphs, send) and leave the rest alone (logos, checkmarks, clocks, media playback).
+- Design at render size. A 16px icon drawn on a 24px grid renders soft; use the set's native grid sizes.
+
 ### Hit areas
 
 Interactive elements need at least a 40x40px hit area, and 44x44px in touch-heavy UI. The WCAG floor is 44px on mobile and 24px on desktop (2.5.5 and 2.5.8). Extend the target with padding or a pseudo-element rather than enlarging the glyph (`details/accessibility.md` rule accessibility-7). Never let invisible hit areas overlap.
@@ -144,16 +164,18 @@ Prefer native HTML first. Add ARIA only when native semantics cannot express the
 - Icon-only buttons use `aria-label` or `aria-labelledby`. Decorative icons use `aria-hidden`.
 - Inputs, selects, and textareas are labeled.
 - Focus is visible and restored after a modal or dialog closes.
-- Dialogs trap focus, set initial focus, and close with Escape when appropriate.
-- Do not use `tabindex` greater than `0`.
+- Dialogs set `inert` on the background, move focus inside on open, return it to the trigger on close, and close with Escape. Add `overscroll-behavior: contain` so the background does not scroll.
+- Do not use `tabindex` greater than `0`. Composite widgets (tabs, menus, toolbars, radio groups) take one Tab stop with roving tabindex: the active item is `0`, the rest `-1`, and arrow keys move both.
+- Style `:focus-visible`, not bare `:focus`. A custom ring is at least `2px` solid, verified against every adjacent color it crosses and preserved in forced-colors mode. Never `outline: none` without a verified replacement.
 - Do not use `div` or `span` as a button when a native `button` works.
 
 ### Forms
 
 - Field errors are linked with `aria-describedby`, and invalid fields set `aria-invalid`.
 - Required fields are announced, and helper text is associated with the field.
-- Disabled submit actions explain what must happen before submission.
-- Critical form errors use `aria-live` or equivalent status messaging.
+- Keep submit enabled until the request starts, then disable it with the original label. Validate on submit, mark failing fields `aria-invalid`, and focus the first invalid field. A submit disabled until the form is valid hides what is wrong.
+- Announce changes by the first matching rule: focus moves there anyway (nothing extra); tied to a control (`aria-describedby`); non-urgent and untied, such as a toast or result count (`role="status"`, rendered empty before its text changes); urgent and untied (`role="alert"`, errors only).
+- Never move focus to a toast, and never put the only path to an action inside one that auto-dismisses.
 
 ```html
 <input id="email" aria-describedby="email-error" aria-invalid="true" />
