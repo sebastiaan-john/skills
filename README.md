@@ -38,7 +38,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Verification | `create-verification-skill` |
 | Tracker flow | `to-spec`, `to-tickets`, `triage`, `wayfinder` |
 | Continuity | `handoff`, `show-me-your-work` |
-| Interface | `interface` (build, polish, review, audit, motion, gestures, landing pages) |
+| Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages) |
 | Writing | `unslop`, `technical-writing`, `clarify`, `bro` (plain explanations on request) |
 | Language and framework | `typescript-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns` (rule sources; `review`'s `react` lane applies them to diffs) |
 | Tools and config | `browse`, `setup-pstack`, `reflect` |

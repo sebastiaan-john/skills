@@ -1,6 +1,6 @@
 # UI lane
 
-Does the changed interface work for every user in every state, and does it feel right?
+Does the changed interface work for every user in every state, and does it feel right? Worst-case content (overflow strings, zero and hundreds of items, 320px containers) belongs to the `break` lane; this lane judges craft, accessibility, and motion.
 
 Read `~/.agents/skills/interface/references/review.md`, Part 1, and follow its review order and severity scale. Cite exact values and rule IDs from the files it points to.
 

@@ -10,6 +10,7 @@ Skills in this repository adapted from other authors, all under the MIT license.
 | `interface/references/details/` | [detail.design](https://detail.design) | detaildotdesign |
 | `interface/references/landing-pages.md` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx |
 | `simplify` | [bholmesdev/skills](https://github.com/bholmesdev/skills) | Ben Holmes |
+| `review` (break lane, removed signals, finding status, cheaper-fix order), `interface/references/color.md` and the icon, layout, typography, and accessibility additions to `baseline.md`, `clarify` writing rules, `prototype/UI.md` variant axes | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | Jakub Krehel |
 | `vercel-react-best-practices`, `vercel-composition-patterns` (vendored unchanged from commit `063bee9`; local adjustments live in `AGENTS.md` and `review/references/lanes/react.md`) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Vercel |
 
 MIT license text:

@@ -18,6 +18,7 @@ Craft over decoration: every detail serves the user, not the designer's ego. How
 | Propose new motion | `references/review.md` part 3, with values from `references/motion.md` |
 | Name an effect | `references/vocabulary.md` |
 | Landing page or portfolio | `references/landing-pages.md` |
+| Color system, tokens, palette, contrast | `references/color.md` |
 | Gestures and drag | `references/gestures.md`, then `references/motion.md` |
 | Accessibility and metadata | `references/baseline.md`, `references/details/accessibility.md` |
 
@@ -41,6 +42,22 @@ Craft over decoration: every detail serves the user, not the designer's ego. How
 
 Lead with findings ordered by severity, each citing `file:line`, a rule ID or reference section, and one line of user impact. Put concrete fixes in a single markdown table with Before, After, and Why columns, never a list of separate "Before:" and "After:" lines; `references/review.md` carries the full format, the severity scale, and the block-or-approve decision.
 
+## Before you finish
+
+| Mistake | Fix |
+| --- | --- |
+| Parent and child share one radius | Inner radius = outer radius minus the padding (`design-1`) |
+| `transition: all`, or `ease-in` on UI | Name the properties; `ease-out` or a strong custom curve |
+| Animation on a keyboard shortcut or 100+/day action | Delete it |
+| A raw color where the project has a token, or a primitive used in a component | Point a semantic token at it (`references/color.md`) |
+| Contrast judged by eye | Measure the rendered pair and report the number |
+| Icon-only control with no accessible name | `aria-label`, SVG `aria-hidden` |
+| Hairline icon beside semibold text | Match stroke to text weight: `1.5px` at 400, `2px` at 600 |
+| Fixed-width text container sized to one language | `max-width` and wrapping; test a long locale |
+| `margin-left` or `padding-right` in a localizable layout | Logical properties |
+| Submit disabled until the form is valid | Keep it enabled; validate on submit and focus the first error |
+| Visual claim made from source alone | Run the UI and look, or say it is unverified |
+
 ## Provenance
 
-These references condense Emil Kowalski's design engineering writing, Apple's design guidance, the detail.design catalog, and an anti-slop frontend taste skill. Copy exact values from them, curves, durations, spring configs, and rule IDs included, rather than approximating from memory.
+These references condense Emil Kowalski's design engineering writing, Apple's design guidance, the detail.design catalog, Jakub Krehel's interface skills, and an anti-slop frontend taste skill. Copy exact values from them, curves, durations, spring configs, and rule IDs included, rather than approximating from memory.
