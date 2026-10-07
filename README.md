@@ -1,6 +1,6 @@
 # Skills
 
-Personal skills, agent definitions, and shared instructions for Claude Code and Codex. One entry point for implementation (`poteto-mode`), one skill per distinct job, and no two skills competing for the same trigger.
+Personal skills, agent definitions, and shared instructions for Claude Code, Codex, and T3 Code. One entry point for implementation (`poteto-mode`), one skill per distinct job, and no two skills competing for the same trigger.
 
 ## Layout
 
@@ -23,7 +23,7 @@ Personal skills, agent definitions, and shared instructions for Claude Code and 
 SKILLS_INSTALL_ROOT=/tmp/stage ./install.sh   # stage without touching ~
 ```
 
-Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and `~/.codex/skills`. Instructions land in `~/.agents/AGENTS.md` and `~/.agents/CLAUDE.md`, linked from `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`. The installer records the names it owns in `~/.agents/.skills-repo-owned`; `--prune` removes only names it recorded earlier and no longer provides, and leaves skills claimed in `.skill-lock.json` alone. Start a new harness session after installing.
+Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and `~/.codex/skills`. T3 Code's Claude provider reads `~/.claude/skills`, not `~/.agents/skills`, so the links are what make the skills visible there. Instructions land in `~/.agents/AGENTS.md` and `~/.agents/CLAUDE.md`, linked from `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`. The installer records the names it owns in `~/.agents/.skills-repo-owned`; `--prune` removes only names it recorded earlier and no longer provides, and leaves skills claimed in `.skill-lock.json` alone. Start a new harness session after installing.
 
 ## The stack
 
@@ -33,7 +33,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Understanding | `how`, `why`, `teach`, `research`, `recall` |
 | Design before code | `architect`, `grilling` (with `grill-me` and `grill-with-docs` entry points), `prototype`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture` |
 | Debugging | `tdd`, `diagnosing-bugs` |
-| Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `second-opinion` |
+| Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `second-opinion`, `correct` (make a repeated mistake impossible) |
 | Parallel work | `swarm`, `arena` |
 | Verification | `create-verification-skill` |
 | Tracker flow | `to-spec`, `to-tickets`, `triage`, `wayfinder` |
@@ -47,7 +47,7 @@ Project-specific skills (Clerk, a repo's verification skill) belong in that proj
 
 ## Models
 
-The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex) and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run a cheaper model (Sonnet 5.5 or Opus 5.5 under Fable, GPT-6 Luna or GPT-6 Sol under Astra) and the lead plans, reviews each diff, and verifies. `skills/poteto-mode/references/harness.md` has the routing; `~/.agents/pstack-models.md` and the Codex `agents.default_subagent_*` keys hold overrides, managed by `setup-pstack`.
+The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex) and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run a cheaper model (Sonnet 5.5 or Opus 5.5 under Fable, GPT-6 Luna or GPT-6 Sol under Astra) and the lead plans, reviews each diff, and verifies. `skills/poteto-mode/references/harness.md` has the routing, including the T3 Code delegation, PR watching, and scheduling tools; `~/.agents/pstack-models.md` and the Codex `agents.default_subagent_*` keys hold overrides, managed by `setup-pstack`.
 
 Claude Code uses Browserbase through `browse` and never the Claude web/Chrome integration. Codex uses its native browser.
 
