@@ -5,7 +5,7 @@ Skills in this repository adapted from other authors, all under the MIT license.
 | Skills | Source | Copyright |
 |---|---|---|
 | `poteto-mode`, `architect`, `arena`, `swarm`, `how`, `why`, `recall`, `reflect`, `setup-pstack`, `show-me-your-work`, `create-verification-skill`, `unslop`, `technical-writing`, `typescript-best-practices`, `review` (lead judgment and lanes), `correct`, `poteto-agent` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) | Lauren Tan |
-| `tdd`, `teach`, `research`, `grilling`, `grill-me`, `grill-with-docs`, `prototype`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `diagnosing-bugs`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `review` (spec axis and smell baseline), `poteto-mode/playbooks/handoff.md` | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock |
+| `tdd`, `teach`, `research`, `grilling`, `grill-me`, `grill-with-docs`, `prototype`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `diagnosing-bugs`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `setup-matt-pocock-skills`, `wizard`, `to-questionnaire`, `writing-for-agents`, `review` (spec axis and smell baseline), `reflect` (retro categories), `poteto-mode/playbooks/handoff.md` and the merge-danger lines in `opening-a-pr.md` | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock |
 | `interface` (motion, gestures, vocabulary, review references) | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski |
 | `interface/references/details/` | [detail.design](https://detail.design) | detaildotdesign |
 | `interface/references/landing-pages.md` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx |

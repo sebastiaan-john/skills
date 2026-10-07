@@ -32,17 +32,17 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 |---|---|
 | Implementation lifecycle | `poteto-mode` (playbooks for bug fix, feature, refactor, large change, merge conflicts, PR prep, babysit, shipping, autonomous run, handoff, session pickup) |
 | Understanding | `how`, `why`, `teach`, `research`, `recall` |
-| Design before code | `architect`, `grilling` (with `grill-me` and `grill-with-docs` entry points), `prototype`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture` |
+| Design before code | `architect`, `grilling` (with `grill-me` and `grill-with-docs` entry points), `to-questionnaire` (questions for someone who holds what you lack), `prototype`, `codebase-design`, `domain-modeling` (owns `GLOSSARY.md` and ADRs), `improve-codebase-architecture` |
 | Debugging | `tdd`, `diagnosing-bugs` |
 | Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `second-opinion`, `correct` (make a repeated mistake impossible) |
 | Parallel work | `swarm`, `arena` |
 | Verification | `create-verification-skill` |
-| Tracker flow | `to-spec`, `to-tickets`, `triage`, `wayfinder` |
+| Tracker flow | `to-spec`, `to-tickets`, `triage`, `wayfinder`; `setup-matt-pocock-skills` writes the per-repo tracker, label, and glossary config under `docs/agents/` they read |
 | Continuity | `handoff`, `show-me-your-work` |
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages) |
-| Writing | `unslop`, `technical-writing`, `clarify`, `bro` (plain explanations on request) |
+| Writing | `unslop`, `technical-writing`, `clarify`, `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
 | Language and framework | `typescript-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns` (rule sources; `review`'s `react` lane applies them to diffs) |
-| Tools and config | `browse`, `setup-pstack`, `reflect` |
+| Tools and config | `browse`, `wizard` (bash walkthrough for steps only a human can do), `setup-pstack`, `reflect` |
 
 Project-specific skills (Clerk, a repo's verification skill) belong in that project's `.claude/skills`, not here.
 
@@ -54,7 +54,7 @@ Claude Code uses Browserbase through `browse` and never the Claude web/Chrome in
 
 ## Editing
 
-Edit the source here, then install. A new skill needs frontmatter with `name` and a short `description`, and any referenced files. For a manual-only skill, Claude uses `disable-model-invocation: true` and Codex uses `agents/openai.yaml` with `policy.allow_implicit_invocation: false`.
+Edit the source here, then install. `writing-for-agents` holds the writing rules. A new skill needs frontmatter with `name` and a short `description`, and any referenced files. For a manual-only skill, Claude uses `disable-model-invocation: true` and Codex uses `agents/openai.yaml` with `policy.allow_implicit_invocation: false`.
 
 ```bash
 python3 -B -m unittest discover -s tests -v
