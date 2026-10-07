@@ -4,24 +4,22 @@ Use the tools the current harness exposes. Claude Code, Codex, and T3 Code all h
 
 ## Model routing
 
-The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex, the thread's own model in T3 Code) and does coupled work itself. Anthropic's measurements show delegation pays only for fan-out: independent slices, broad exploration, or work larger than one context window. For one chain of work, the lead at lower effort beats an orchestrator every time.
+The lead is whatever model the session was started on. It does coupled work itself; Anthropic's measurements show delegation pays only for fan-out: independent slices, broad exploration, or work larger than one context window. For one chain of work, the lead at lower effort beats an orchestrator every time.
 
-When work does fan out, workers run a cheaper model and the lead plans, reviews each diff, and verifies:
+When work does fan out, workers run Opus 5.5 under a Claude lead and GPT-6.1 Sol under a Codex lead, and the lead plans, reviews each diff, and verifies. Fable 5.1 and GPT-6 Astra are reserved for the one seat that gives a final verdict and is not rechecked, such as the arena cross-judge; use them as a worker nowhere else.
 
-| Harness | Lead | Fan-out worker | How to select |
-|---|---|---|---|
-| Claude Code | Fable 5.1 | Sonnet 5.5 for exploration and bounded slices; Opus 5.5 when a slice needs stronger judgment | `model: "sonnet"` or `model: "opus"` on the Agent call, `effort` for the reasoning level |
-| Codex | GPT-6 Astra | GPT-6 Luna for exploration and bounded slices; GPT-6 Sol when a slice needs stronger judgment | `agents.default_subagent_model` in `~/.codex/config.toml` selects Luna; `-m gpt-6-sol` on `codex exec` or a role override selects Sol |
-| T3 Code | the thread's model | the same ladder, on any provider instance T3 has configured | `target: {providerInstanceId, model, options}` on `delegate_task`, from `orchestrator_capabilities` |
+| Harness | How to select a worker |
+|---|---|
+| Claude Code | `model: "opus"` on the Agent call, `effort` for the reasoning level |
+| Codex | `agents.default_subagent_model` in `~/.codex/config.toml`; `-m <model>` on `codex exec` for an explicit model |
+| T3 Code | `target: {providerInstanceId, model, options}` on `delegate_task`, from `orchestrator_capabilities` |
 
-Per token, Opus 5.5 costs 40% of Fable and Sonnet 5.5 costs 20%, and both are below Fable on cache reads too (per Anthropic's pricing page), so pick by the judgment the slice needs rather than by prefix length. Under Astra, Sol costs 20% and Luna 1%. Use the lead's own model for a worker only when the slice needs its judgment and the lead will not recheck the result: cross-cutting design, subtle concurrency, or the final verdict of a panel.
-
-Role overrides live in `~/.agents/pstack-models.md`, one line per role. Read it only when selecting a delegate. Engine notation:
+Role choices live in `~/.agents/pstack-models.md` (installed from the skills repo), one line per role. Read it only when selecting a delegate. Engine notation:
 
 - `claude:<model>` or `codex:<model>`: a model the provider's tool or CLI accepts.
-- `inherit`: the parent's model, with no override. Under a Fable or Astra parent this is the expensive choice; use it for judgment, not for typing.
+- `inherit`: the parent's model, with no override.
 - `claude:default` or `codex:default`: the CLI's configured default, with no model flag.
-- An optional effort suffix, `claude:opus(high)` or `codex:gpt-6-sol(xhigh)`, sets the reasoning level: `effort` on the Claude Code Agent call, `-c model_reasoning_effort=<level>` on `codex exec`, and `target.options: {effort: "<level>"}` in T3 when `orchestrator_capabilities` advertises that option for the model. Without a suffix the harness default applies.
+- An optional effort suffix, `claude:opus(high)` or `codex:gpt-6.1-sol(xhigh)`, sets the reasoning level: `effort` on the Claude Code Agent call, `-c model_reasoning_effort=<level>` on `codex exec`, and `target.options: {effort: "<level>"}` in T3 when `orchestrator_capabilities` advertises that option for the model. Without a suffix the harness default applies.
 
 In T3 Code an engine resolves to a provider instance that `orchestrator_capabilities` lists with `canRunChildTask`: `claude:` to the Claude Agent instance, `codex:` to the Codex instance. Call `orchestrator_capabilities` before choosing any path; T3 ships built-in instances that do not appear in its settings file, so never assume an engine is missing. Only when no listed instance serves the engine, use the CLI bridge below or continue with what is configured and say so.
 
@@ -63,7 +61,7 @@ Use `-s workspace-write` for an assigned implementation slice and `-m <model>` f
 Claude, read-only, on a fan-out worker model:
 
 ```bash
-cat <<'PROMPT' | claude -p --model sonnet --tools "Read,Grep,Glob" --add-dir ~/.agents/skills --no-session-persistence "Answer the task from stdin. Do not modify files."
+cat <<'PROMPT' | claude -p --model opus --tools "Read,Grep,Glob" --add-dir ~/.agents/skills --no-session-persistence "Answer the task from stdin. Do not modify files."
 <bounded question, scope, evidence pointers, return format>
 PROMPT
 ```

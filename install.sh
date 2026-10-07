@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install this repository's skills, agents, and shared instructions.
+# Install this repository's skills, agents, shared instructions, and model routing.
 # Usage: ./install.sh [--prune]
 # --prune removes only previously recorded owned skills no longer provided.
 # SKILLS_INSTALL_ROOT selects an isolated destination; the default is $HOME.
@@ -94,6 +94,11 @@ link_instructions() {
 }
 link_instructions "$REPO_DIR/AGENTS.md" "$INSTALL_ROOT/.codex/AGENTS.md"  "../.agents/AGENTS.md"
 link_instructions "$REPO_DIR/CLAUDE.md" "$INSTALL_ROOT/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
+
+if [ -e "$REPO_DIR/pstack-models.md" ]; then
+  cp "$REPO_DIR/pstack-models.md" "$AGENTS_HOME/pstack-models.md"
+  echo "  ✓ pstack-models.md -> $AGENTS_HOME/pstack-models.md"
+fi
 
 echo ""
 echo "Installed $copied skill(s):  $REPO_DIR/skills  ->  $AGENTS_DIR  ->  $CLAUDE_DIR"

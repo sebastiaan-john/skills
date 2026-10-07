@@ -54,6 +54,13 @@ class InstallTest(unittest.TestCase):
             self.assertFalse((self.target / harness / "skills/example").is_symlink())
         self.assertTrue((unowned / "SKILL.md").exists())
 
+    def test_model_routing_file_is_copied_when_present(self):
+        self.install()
+        self.assertFalse((self.target / ".agents/pstack-models.md").exists())
+        (self.repo / "pstack-models.md").write_text("swarm workers: claude:sonnet\n")
+        self.install()
+        self.assertEqual((self.target / ".agents/pstack-models.md").read_text(), "swarm workers: claude:sonnet\n")
+
     def test_local_instructions_are_appended_but_not_required(self):
         self.install()
         self.assertEqual((self.target / ".agents/CLAUDE.md").read_text(), "@AGENTS.md\n")

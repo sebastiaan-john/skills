@@ -5,7 +5,7 @@ Pstack's core workflow uses the bundled skills and the current harness. Missing 
 | Capability | Preferred path | Fallback |
 |---|---|---|
 | Delegation | Native harness agents; configured cross-provider CLI when needed | Work in the lead agent and state any missing independent verification. Never label a same-model fallback as cross-model review. |
-| Model selection | Explicit user or `~/.agents/pstack-models.md` choices | The routing table in `harness.md`: the lead keeps coupled work, fan-out workers run Sonnet or Opus under Fable and Luna or Sol under Astra. Do not install or authenticate a provider merely to satisfy a default. |
+| Model selection | Explicit user or `~/.agents/pstack-models.md` choices | The routing in `harness.md`: the lead keeps coupled work, delegates run Opus 5.5 under Claude and GPT-6.1 Sol under Codex. Do not install or authenticate a provider merely to satisfy a default. |
 | Test-first bug fix | `tdd` with the project's test command | Write a focused failing test, observe the expected failure, fix, then rerun. |
 | Explanation/teaching | `how`, `why`, or `teach` | Explain directly from relevant evidence. |
 | Visual options | Isolated static artifacts, available preview or local server | Return local files and preview instructions. Hosting requires authorization. No `html-communication` dependency. |

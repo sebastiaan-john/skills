@@ -8,6 +8,7 @@ Personal skills, agent definitions, and shared instructions for Claude Code, Cod
 |---|---|
 | `AGENTS.md` | Working agreement shared by both harnesses. |
 | `CLAUDE.md` | Imports AGENTS.md and adds Claude-specific notes. |
+| `pstack-models.md` | Per-role model routing, installed to `~/.agents/pstack-models.md`. |
 | `AGENTS.local.md` | Gitignored. Machine addresses, connection names, anything private. The installer appends them to the installed copy. |
 | `skills/<name>/SKILL.md` | One skill with a one-line trigger description. |
 | `skills/<name>/references/` | Supporting material read only when the task needs it. |
@@ -47,7 +48,7 @@ Project-specific skills (Clerk, a repo's verification skill) belong in that proj
 
 ## Models
 
-The lead runs the strongest model (Fable 5.1 in Claude Code, GPT-6 Astra in Codex) and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run a cheaper model (Sonnet 5.5 or Opus 5.5 under Fable, GPT-6 Luna or GPT-6 Sol under Astra) and the lead plans, reviews each diff, and verifies. `skills/poteto-mode/references/harness.md` has the routing, including the T3 Code delegation, PR watching, and scheduling tools; `~/.agents/pstack-models.md` and the Codex `agents.default_subagent_*` keys hold overrides, managed by `setup-pstack`.
+The lead is the model the session started on and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run Opus 5.5 under Claude and GPT-6.1 Sol under Codex and the lead plans, reviews each diff, and verifies. Fable 5.1 and GPT-6 Astra are reserved for a final-verdict seat such as the arena cross-judge. `skills/poteto-mode/references/harness.md` has the routing, including the T3 Code delegation, PR watching, and scheduling tools; the repo's `pstack-models.md` (installed to `~/.agents/`) and the Codex `agents.default_subagent_*` keys hold the per-role choices, managed by `setup-pstack`.
 
 Claude Code uses Browserbase through `browse` and never the Claude web/Chrome integration. Codex uses its native browser.
 

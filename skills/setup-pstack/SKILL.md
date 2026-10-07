@@ -7,7 +7,7 @@ description: Configure pstack's per-role model choices and the Codex subagent de
 
 Maintain the two files that decide which model runs which role. Both are optional; the defaults in `../poteto-mode/references/harness.md` work without them, and delegation itself is for fan-out work, not a default step.
 
-- `~/.agents/pstack-models.md`: role overrides read by pstack skills in either harness.
+- `pstack-models.md` at the skills repo root, installed to `~/.agents/pstack-models.md` by `install.sh`: role overrides read by pstack skills in every harness. Edit the repo copy and reinstall so every machine gets the same routing; a direct edit of the installed copy lasts until the next install.
 - `~/.codex/config.toml`: `agents.default_subagent_model` and `agents.default_subagent_reasoning_effort`, which Codex applies to every spawned agent without an explicit model. Claude Code and T3 Code need no config; delegates pass the model per call, and T3 resolves an engine to a configured provider instance through `orchestrator_capabilities`.
 
 ## Steps
@@ -19,14 +19,14 @@ Maintain the two files that decide which model runs which role. Both are optiona
 
 ## Config shape
 
-`pstack-models.md` holds deliberate overrides only, not a copy of the defaults. `swarm workers: claude:sonnet` selects Sonnet from any harness for fan-out workers. `inherit` selects the parent model, which is Fable or Astra when that is the lead, so it is the expensive choice for a worker. An effort suffix such as `claude:opus(high)` sets the reasoning level where the harness exposes one; the delegation guide names the mapping per harness.
+`pstack-models.md` names the engine per role. The standing choice is Opus 5.5 and GPT-6.1 Sol for every delegate, with Fable 5.1 and GPT-6 Astra only in `arena cross-judge pool`. `inherit` selects the parent model. An effort suffix such as `claude:opus(high)` sets the reasoning level where the harness exposes one; the delegation guide names the mapping per harness.
 
-Panel roles are `how critics`, `arena runners`, `arena cross-judge pool`, `architect runners`, and `review panel`. A comma-separated list selects the engines for the comparison. `arena cross-judge pool` supplies options for one judge, not one judge per entry. `review panel` names the engines that rerun each lane when `review` adds a panel. `claude:default` and `codex:default` use the CLI's current configuration and may select a more expensive model than the delegate default.
+Worker roles are `swarm workers`, `how explorer`, `why investigators`, and `review lanes`. Panel roles are `arena runners`, `arena cross-judge pool`, `architect runners`, and `review panel`. A comma-separated list selects the engines for the comparison. `arena cross-judge pool` supplies options for one judge, not one judge per entry. `review panel` names the engines that rerun each lane when `review` adds a panel. `claude:default` and `codex:default` use the CLI's current configuration and may select a more expensive model than the delegate default.
 
 Codex subagent defaults:
 
 ```toml
 [agents]
-default_subagent_model = "gpt-6-luna"
+default_subagent_model = "gpt-6.1-sol"
 default_subagent_reasoning_effort = "high"
 ```
