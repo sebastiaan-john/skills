@@ -23,7 +23,7 @@ Role overrides live in `~/.agents/pstack-models.md`, one line per role. Read it 
 - `claude:default` or `codex:default`: the CLI's configured default, with no model flag.
 - An optional effort suffix, `claude:opus(high)` or `codex:gpt-6-sol(xhigh)`, sets the reasoning level: `effort` on the Claude Code Agent call, `-c model_reasoning_effort=<level>` on `codex exec`, and `target.options: {effort: "<level>"}` in T3 when `orchestrator_capabilities` advertises that option for the model. Without a suffix the harness default applies.
 
-In T3 Code an engine resolves to a configured provider instance: `claude:` to the Claude Agent instance, `codex:` to a Codex instance when one exists. When no instance serves the engine, use the CLI bridge below or continue with what is configured and say so.
+In T3 Code an engine resolves to a provider instance that `orchestrator_capabilities` lists with `canRunChildTask`: `claude:` to the Claude Agent instance, `codex:` to the Codex instance. Call `orchestrator_capabilities` before choosing any path; T3 ships built-in instances that do not appear in its settings file, so never assume an engine is missing. Only when no listed instance serves the engine, use the CLI bridge below or continue with what is configured and say so.
 
 Report the resolved model when the harness returns it. In a cross-model panel, avoid duplicate resolved models unless repeated attempts were requested. When an engine is unavailable, continue with what is available and say so; a same-model fallback is not cross-model validation.
 
@@ -48,7 +48,7 @@ A follow-up round, fix round, or retry is a fresh delegate with consolidated sco
 
 ## CLI bridges
 
-Use a CLI when the native harness cannot run the requested provider or capability. Check installed help and supported model options first. Send the prompt as data through stdin or a file, never interpolated into shell.
+Use a CLI only after the native harness has shown it cannot run the requested provider or capability: the Agent tool's model list in Claude Code, `orchestrator_capabilities` in T3 Code. A bridged run is invisible to the harness, so it cannot be watched or cancelled there, it runs in the CLI's own sandbox, and its report lands only in a file. Check installed help and supported model options first. Send the prompt as data through stdin or a file, never interpolated into shell.
 
 Codex, read-only:
 
