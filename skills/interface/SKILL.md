@@ -18,6 +18,7 @@ Craft over decoration: every detail serves the user, not the designer's ego. How
 | Propose new motion | `references/review.md` part 3, with values from `references/motion.md` |
 | Name an effect | `references/vocabulary.md` |
 | Landing page or portfolio | `references/landing-pages.md` |
+| Build from a Figma file or a design image | `references/build-design.md`, then `references/baseline.md` |
 | Color system, tokens, palette, contrast | `references/color.md` |
 | Gestures and drag | `references/gestures.md`, then `references/motion.md` |
 | Accessibility and metadata | `references/baseline.md`, `references/details/accessibility.md` |
@@ -25,6 +26,8 @@ Craft over decoration: every detail serves the user, not the designer's ego. How
 `references/details/` holds seven chapters: typography, motion, design, interactivity, accessibility, copywriting, easter-egg. Load only the ones that match the surface, and cite rules by ID (`motion-11`, `accessibility-3`). Every motion value lives in `references/motion.md`.
 
 ## Rules for every task
+
+When the repository installs Jakub Krehel's `better-*` skills (look for `.agents/skills/better-interface` or `.claude/skills/better-interface`), take accessibility, layout, typography, color, and writing rules from them and keep this skill for motion, gestures, landing pages, vocabulary, and building from a design. Two sources for one rule is how a review contradicts itself.
 
 - Before a redesign, gather references from Mobbin and the product's named competitors; take the technique, never the concrete subjects.
 - Mocks carry realistic data (real model names, real copy) so they can be judged. The approved mock is the spec: compare the implementation to it region by region and name every deviation before reporting.
@@ -56,8 +59,11 @@ Lead with findings ordered by severity, each citing `file:line`, a rule ID or re
 | Fixed-width text container sized to one language | `max-width` and wrapping; test a long locale |
 | `margin-left` or `padding-right` in a localizable layout | Logical properties |
 | Submit disabled until the form is valid | Keep it enabled; validate on submit and focus the first error |
+| `<input>` at `14px` with no mobile override | `16px` on small screens, or the scaled-text recipe (`baseline.md` Typography) |
+| Long text in a `1fr` track or a flex child pushing past the viewport | `minmax(0, 1fr)` on the track, `min-width: 0` on the child |
+| Pause button on a muted decorative loop, or a spinner made static | Rest on the first frame under reduced motion; let the spinner spin |
 | Visual claim made from source alone | Run the UI and look, or say it is unverified |
 
 ## Provenance
 
-These references condense Emil Kowalski's design engineering writing, Apple's design guidance, the detail.design catalog, Jakub Krehel's interface skills, and an anti-slop frontend taste skill. Copy exact values from them, curves, durations, spring configs, and rule IDs included, rather than approximating from memory.
+These references condense Emil Kowalski's design engineering writing, Apple's design guidance, the detail.design catalog, Jakub Krehel's interface skills (including `build-design`), and an anti-slop frontend taste skill. Copy exact values from them, curves, durations, spring configs, and rule IDs included, rather than approximating from memory.

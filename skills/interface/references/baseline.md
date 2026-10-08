@@ -35,6 +35,8 @@ The goal is not decorative perfection. The goal is an interface that is understa
 - Buttons need clear hover, focus, active, disabled, and loading states.
 - Do not block paste in inputs or textareas.
 - Prefer `h-dvh` over `h-screen` for full-height mobile surfaces, and respect safe-area insets for fixed mobile UI.
+- A muted decorative video loop plays on its own and rests on its first frame under reduced motion. It gets no per-tile pause control; a muted loop is not timed content the user needs. Start playback from a mount-time `play()` when the decision depends on client-only state such as the reduced-motion query, because an `autoplay` attribute set after hydration misses the browser's ready-state check. A hover-to-play replacement needs a touch path, since `:hover` never fires on touch.
+- Loading indicators spin, hold still under reduced motion, and announce through a status region. A `loading` button swaps its leading icon for the spinner and sets `aria-busy`. Decorative repaint (pulse, shimmer, ping) goes.
 
 ## Layout
 
@@ -50,6 +52,11 @@ The goal is not decorative perfection. The goal is an interface that is understa
 - Translated strings grow, and short ones grow most, so a one-word button label is the riskiest text on the screen. No fixed width or height on a text container; let rows wrap.
 - Hidden content needs a cue: let the next item peek `16px` to `32px` past a scroll edge or show a disclosure control.
 - Breakpoints come from where the content stops fitting, not from device presets. Prefer container queries for component-level adaptation.
+- A grid track or flex child refuses to shrink below its content's minimum width, so a long word or a wide table pushes the layout past the viewport. Use `minmax(0, 1fr)` on the track and `min-width: 0` on the flex child.
+- `width: 100%`, never `100vw`, which includes the scrollbar and scrolls horizontally on desktop.
+- `container-type: inline-size` adds size containment. On a shrink-to-fit box (a flex item with no width, an inline-block, an absolutely positioned element) the container collapses to zero, so give it a definite width.
+- `env(safe-area-inset-*)` resolves to `0` unless the viewport meta includes `viewport-fit=cover`. The insets are physical, so a floating control pairs each physical side with its own inset and overrides it under `[dir="rtl"]`.
+- Sticky headers get `scroll-padding-block-start` equal to their height on the scroller, so anchor targets and focused elements never land under them (WCAG 2.4.11). A sticky footer or banner needs `scroll-padding-block-end` the same way.
 
 ## Optical alignment
 
@@ -79,6 +86,12 @@ Align visually, not only mathematically. Blur or squint at the layout to confirm
 - Cap long-form measure around 60 to 75 characters per line.
 - Below `18px`, stay at weight `400` or heavier. Weights under `300` are display-only at `28px` and up.
 - Unitless line-height, around `1.1` for headings and `1.5` to `1.6` for body. Anything that wraps to three or more lines needs at least `1.4`.
+- Inputs render at `16px` on mobile, or iOS Safari zooms the page on focus. Either size up on small screens (`text-base sm:text-sm`), or keep `font-size: 16px` and scale the text down with `transform` inside a wrapper that draws the field's surface and focus ring. The two look different, so ask which the design wants.
+- Set `font-size` in `rem` so the reader's browser font size still applies. Long-form body starts at `16px`; inputs and menus at `14px`, captions at `13px`, and rarely below `12px`.
+- A multi-line clamp needs `display: -webkit-box` and `-webkit-box-orient: vertical` beside `-webkit-line-clamp`. Tailwind's `line-clamp-*` emits all three.
+- Rendered text uses typographic characters: curly quotes, an en dash for ranges, the `…` character, and a non-breaking space between a value and its unit. Code keeps straight quotes.
+- Set `lang` and `dir` on the document and wherever either changes. Wrap a mixed-direction value (a name, number, or URL inside RTL text) in `<bdi>`, and never reorder digits by hand.
+- `user-select: none` belongs on drag and gesture surfaces only, never on a layout root or because a button label can be highlighted.
 
 Type sizing, tracking, and leading:
 
@@ -107,7 +120,9 @@ Type sizing, tracking, and leading:
 
 ### Shadows, borders, and depth
 
-For cards, buttons, menus, and elevated containers, prefer subtle layered shadows or shadow-rings over hard borders when the border is acting as depth. Keep real borders for dividers, table cells, form inputs, and dense separators, where the border is structural.
+For cards, buttons, menus, and elevated containers, prefer subtle layered shadows or shadow-rings over hard borders when the border is acting as depth. Keep real borders for dividers, table cells, form inputs (whose boundary needs 3:1 non-text contrast), and dense separators, where the border is structural.
+
+Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transparent` under a shadow ring so that mode still draws an edge and the box keeps the size of the border it replaced.
 
 ```css
 --shadow-border:
@@ -152,7 +167,7 @@ Images need a subtle inset edge so they sit cleanly on varied backgrounds (`deta
 
 ### Hit areas
 
-Interactive elements need at least a 40x40px hit area, and 44x44px in touch-heavy UI. The WCAG floor is 44px on mobile and 24px on desktop (2.5.5 and 2.5.8). Extend the target with padding or a pseudo-element rather than enlarging the glyph (`details/accessibility.md` rule accessibility-7). Never let invisible hit areas overlap.
+WCAG 2.5.8 (AA) requires a 24x24 CSS-pixel target or one of its exceptions (spacing, equivalent control, inline, user-agent, essential). Under the spacing exception a 20px target passes with a 4px gap. 44x44px is 2.5.5 (AAA) and the usual touch target; 40x40px is a desktop heuristic where density permits. A finding against the heuristics is never a blocker; one against 2.5.8 is. Extend the target with padding or a pseudo-element on a wrapper or the `<button>`, never on an `<input>` (form controls do not render pseudo-elements reliably), rather than enlarging the glyph (`details/accessibility.md` rule accessibility-7). Never let invisible hit areas overlap, and give decorative layers `pointer-events: none` so a glow never swallows the click meant for the control beneath it. Every drag interaction needs a single-pointer alternative, such as buttons or a menu that move the same item (2.5.7).
 
 ## Accessibility
 
@@ -164,8 +179,11 @@ Prefer native HTML first. Add ARIA only when native semantics cannot express the
 - Icon-only buttons use `aria-label` or `aria-labelledby`. Decorative icons use `aria-hidden`.
 - Inputs, selects, and textareas are labeled.
 - Focus is visible and restored after a modal or dialog closes.
-- Dialogs set `inert` on the background, move focus inside on open, return it to the trigger on close, and close with Escape. Add `overscroll-behavior: contain` so the background does not scroll.
-- Do not use `tabindex` greater than `0`. Composite widgets (tabs, menus, toolbars, radio groups) take one Tab stop with roving tabindex: the active item is `0`, the rest `-1`, and arrow keys move both.
+- Prefer native `<dialog>` opened with `showModal()`, which makes the background inert and handles Escape. A custom overlay sets `inert` on the background and `role="dialog"` with `aria-modal="true"` on itself. Either way, move focus inside on open (to the least destructive action in a destructive confirm), return it to the trigger on close, and add `overscroll-behavior: contain` so the background does not scroll.
+- Client-side route changes reset nothing. Update `document.title` and move focus to the new view's `<h1>` (given `tabindex="-1"`) or `<main>`.
+- Do not use `tabindex` greater than `0`. Composite widgets (tabs, menus, toolbars, radio groups) take one Tab stop with roving tabindex: the active item is `0`, the rest `-1`, and arrow keys move both. Where focus must stay in an input, as in a combobox, point `aria-activedescendant` at the highlighted option instead.
+- A focused element is never fully hidden behind sticky chrome (2.4.11); the `scroll-padding-block-start` rule under Layout is the fix.
+- Never set `maximum-scale=1` or `user-scalable=no` in the viewport meta. Text survives 200% resize (1.4.4) and the page reflows at 320px without horizontal scrolling (1.4.10).
 - Style `:focus-visible`, not bare `:focus`. A custom ring is at least `2px` solid, verified against every adjacent color it crosses and preserved in forced-colors mode. Never `outline: none` without a verified replacement.
 - Do not use `div` or `span` as a button when a native `button` works.
 
@@ -173,7 +191,8 @@ Prefer native HTML first. Add ARIA only when native semantics cannot express the
 
 - Field errors are linked with `aria-describedby`, and invalid fields set `aria-invalid`.
 - Required fields are announced, and helper text is associated with the field.
-- Keep submit enabled until the request starts, then disable it with the original label. Validate on submit, mark failing fields `aria-invalid`, and focus the first invalid field. A submit disabled until the form is valid hides what is wrong.
+- Keep submit enabled until the request starts. While it runs, mark the button `aria-disabled="true"` and `aria-busy`, show the spinner beside the original label, and ignore repeat clicks in the handler; native `disabled` on the focused button drops focus to `<body>`. Validate on submit, mark failing fields `aria-invalid`, and focus the first invalid field. A submit disabled until the form is valid hides what is wrong.
+- Fields about the user carry a valid `autocomplete` token (1.3.5) and a descriptive `name`, inside a real `<form>`, so password managers and one-time-code autofill work. Pick `type` and `inputmode` for the right mobile keyboard: `type="text" inputmode="numeric"` for codes and card numbers, `inputmode="decimal"` for money.
 - Announce changes by the first matching rule: focus moves there anyway (nothing extra); tied to a control (`aria-describedby`); non-urgent and untied, such as a toast or result count (`role="status"`, rendered empty before its text changes); urgent and untied (`role="alert"`, errors only).
 - Never move focus to a toast, and never put the only path to an action inside one that auto-dismisses.
 
@@ -195,6 +214,7 @@ Prefer native HTML first. Add ARIA only when native semantics cannot express the
 - Meaningful images have useful alt text. Decorative images use empty alt text or are hidden.
 - Video with speech has captions when relevant.
 - Avoid autoplaying media with sound.
+- Anything moving, blinking, or updating on its own for more than five seconds needs a visible pause control when it carries information (2.2.2): carousels, tickers, video with speech. A muted decorative loop is exempt and follows the Interaction rule above. Toasts carrying an action or an error stay until dismissed.
 
 ### Boundaries
 

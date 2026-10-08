@@ -22,7 +22,7 @@ Error messages should answer:
 | --- | --- | --- |
 | Permission denied | `Error 403: Forbidden` | `You don't have permission to view this page. Contact your admin for access.` |
 | Generic validation | `Invalid input` | `Email addresses need an @ symbol. Try: name@example.com.` |
-| Required field | `Required` | `Please enter your email address.` |
+| Required field | `Required` | `Enter your email address.` |
 | Network issue | `Request failed` | `We couldn't reach the server. Check your connection and try again.` |
 | Server issue | `System error encountered` | `Something went wrong on our end. Try again in a few minutes.` |
 
@@ -31,7 +31,7 @@ Error messages should answer:
 | Situation | Template |
 | --- | --- |
 | Format error | `[Field] needs to be [format]. Example: [example].` |
-| Missing required field | `Please enter [what is missing].` |
+| Missing required field | `Enter [what is missing].` |
 | Permission denied | `You don't have access to [thing]. [What to do instead].` |
 | Network error | `We couldn't reach [thing]. Check your connection and [action].` |
 | Server error | `Something went wrong on our end. We're looking into it. [Alternative action].` |
@@ -46,6 +46,7 @@ Error messages should answer:
 - Phrase hints positively (`Use only letters`, not `Don't use numbers or symbols`) and show them before the mistake, not after.
 - Avoid "we" in errors; it reads as deflection. `Unable to save. Check your connection and try again.` over `We're having trouble saving.`
 - When the same error keeps firing, redesign the interaction instead of rewording the message.
+- Cut `Please` from routine instructions and `successfully` from confirmations: `Changes saved`, not `Changes saved successfully`.
 
 ## Form Labels And Instructions
 
@@ -143,6 +144,16 @@ Rules:
 | `Loading...` | `Saving your draft...` |
 | `Loading...` for a long process | `Analyzing your data. This usually takes 30-60 seconds.` |
 
+Keep the in-progress and done strings parallel, so `Saving changes…` resolves to `Changes saved`:
+
+| State | Pattern | Example |
+| --- | --- | --- |
+| In progress | Verb in `-ing` plus the object | `Saving changes…`, `Loading invoices…` |
+| Done | Object plus past-tense verb | `Changes saved`, `Invite sent to sam@example.com` |
+| Failed | What didn't happen, then the next step | `Changes not saved. Check your connection and try again.` |
+| Unavailable | Why, and what unlocks it, beside the control | `Add a payment method to publish` |
+| Partial | Counts for both outcomes | `9 of 12 files uploaded. Retry 3 failed files` |
+
 Rules:
 
 - Say what is happening.
@@ -206,18 +217,31 @@ Avoid cute copy when the user is blocked, stressed, or making an irreversible ch
 
 ## Translation-Friendly Copy
 
-Plan for text expansion:
-
-| Language | Typical Expansion |
-| --- | --- |
-| German | About 30% longer |
-| French | About 20% longer |
-| Finnish | About 30-40% longer |
-| Chinese | Often fewer characters, but not always less visual width |
+Translated strings grow, and short ones grow proportionally more, so a one-word button label is the riskiest text on the screen. Room for it is `interface`'s concern (`max-width`, `min-height`, wrapping rows); the string itself is yours.
 
 Rules:
 
-- Keep full sentences as single strings; word order varies by language. Never assemble `"You have " + n + " new messages"`; use a templated string with real pluralization.
+- Keep full sentences as single strings; word order varies by language. Never assemble `"You have " + n + " new messages"` or pick a suffix with `n === 1 ? "" : "s"`. Many languages have more than two plural forms, so write one ICU message with a plural argument, which most i18n libraries read:
+
+  ```text
+  inbox.count = {count, plural,
+    =0 {No new messages}
+    one {# new message}
+    other {# new messages}
+  }
+  invite.sent = {name} invited you to {project}
+  ```
+
+  `=0` matches zero exactly; `one` and `other` are plural categories, and a translator adds `few` or `many` where the language needs them. Without a library, pick the category with `new Intl.PluralRules(locale).select(count)`.
+- Never hand-build a number, date, or list. Pass the user's locale to `Intl`:
+
+  | Value | Call | `en-US` output |
+  | --- | --- | --- |
+  | Currency | `new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" })` | `€4,320.00` |
+  | Date | `new Intl.DateTimeFormat(locale, { dateStyle: "medium" })` | `Jun 30, 2026` |
+  | Relative time | `new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(-1, "day")` | `yesterday` |
+  | List | `new Intl.ListFormat(locale, { type: "conjunction" })` | `Ana, Ben, and Cy` |
+
 - Give translators context about where each string appears.
 - Avoid unexplained abbreviations.
 - Prefer `5 minutes ago` over `5 mins ago`.

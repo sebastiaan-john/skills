@@ -62,8 +62,8 @@ useEffect(() => {
 }, []);
 ```
 
-## 7. Minimum 44px touch targets
-Hit areas must be at least 44px on mobile and 24px on desktop (WCAG 2.5.5/2.5.8). Extend the target beyond the visible glyph with padding or a pseudo-element rather than enlarging the icon itself.
+## 7. Minimum hit areas
+WCAG 2.5.8 (AA) requires a 24px target or one of its exceptions; 44px is 2.5.5 (AAA) and the usual touch target. Extend the target beyond the visible glyph with padding or a pseudo-element on a wrapper or the button, never on an `<input>`, rather than enlarging the icon itself.
 ```css
 .icon-btn { position: relative; }
 .icon-btn::after {

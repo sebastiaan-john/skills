@@ -58,9 +58,11 @@ Measure a foreground against the background it renders on, meaning the nearest a
 | Content | WCAG 2 AA | APCA minimum |
 | --- | --- | --- |
 | Body text, under 24px | 4.5:1 | Lc 75 |
-| Large text, 24px or 18.5px bold and up | 3:1 | Lc 45 to 60 |
+| Large text, 24px or 18.67px bold and up | 3:1 | Lc 45 to 60 |
 | Labels and headlines | 4.5:1 | Lc 60 |
 | UI components, icons, focus rings | 3:1 | Lc 30 |
+
+`text-white` on a Tailwind `500` fill fails 4.5:1 for most hues, so measure it and move the fill to `600`. Text over a color with alpha (`/50`, `rgba(`, `color-mix()` with `transparent`) has no pair to compute from the tokens; measure the rendered result or use a solid token.
 
 WCAG 2 has the legal standing; APCA models perception better and is the tiebreaker above it. When a pair fails, report the pair, the measured value, and the threshold it misses. Changing the colors is a design decision; do it when asked, by moving lightness and holding hue, then remeasure. A mid-lightness background caps what any text color can reach, so it is the background that has to change.
 

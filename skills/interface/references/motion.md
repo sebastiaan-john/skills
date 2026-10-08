@@ -186,7 +186,8 @@ Use 30-80ms between items, staying near 30-50ms for dense lists, and 50-100ms be
 ## 9. Performance
 
 - **Animate `transform` and `opacity` only.** They skip layout and paint and run on the GPU. `width`, `height`, `margin`, `padding`, `top`, and `left` trigger all three rendering steps.
-- **Never `transition: all`.** It animates unintended properties off the GPU. List exact properties, or use a bracketed property list such as `transition-[opacity,transform,filter]` in Tailwind.
+- **Never `transition: all`.** It animates unintended properties off the GPU. List exact properties, or use a bracketed property list such as `transition-[opacity,transform,filter]` in Tailwind. In Tailwind 4, `transition-transform` covers `transform, translate, scale, rotate` and `hover:` already compiles under `@media (hover: hover)`; in Tailwind 3 it covers `transform` only and `hover:` is ungated.
+- **Put an entrance's hidden state in the `from` keyframe with `animation-fill-mode: both`**, never `opacity: 0` in the base rule. An item whose animation never runs (reduced motion, a failed script) has to stay visible.
 - **Do not drive child transforms from a CSS variable on the parent.** Changing an inherited variable recalculates styles for every child. Set `transform` directly on the element instead.
 
   ```js
@@ -213,7 +214,7 @@ Use 30-80ms between items, staying near 30-50ms for dense lists, and 50-100ms be
   ```
 
 - **Never drive animation from `window.addEventListener("scroll")`** or from scroll position held in component state. Both run work on every scroll frame. Use `useScroll()`, `IntersectionObserver`, GSAP ScrollTrigger, or CSS scroll-driven animations (`animation-timeline: view()`).
-- **Use `will-change` only for an active `transform`, `opacity`, or small `filter` animation**, where it fixes first-frame stutter by pre-promoting a layer, especially in Safari. It costs memory. Never `will-change: all`, never on non-compositor properties, never preemptively on every animated element.
+- **Use `will-change` only for an active `transform`, `opacity`, or small `filter` animation**, where it fixes first-frame stutter by pre-promoting a layer, especially in Safari. It costs memory. Name the property you animate (`scale` for `scale`, `transform` for `transform`). Never `will-change: all`, never on non-compositor properties, never preemptively on every animated element. Any of these values makes the element the containing block for its `position: fixed` descendants, so a fixed modal or tooltip inside it stops tracking the viewport, and creates a stacking context that can reorder `z-index` against siblings.
 - **Suppress transitions on a theme switch.** Flipping the theme changes color, background, border, and shadow on nearly every element at once, and every transition on those properties fires together, so the switch smears. Inject `*,*::before,*::after{transition:none !important}`, force a reflow so the new colors commit, then remove the style on the next frame.
 - **Skip enter animations on the first render.** `initial={false}` on `AnimatePresence` keeps list and presence entrances off page load; check it leaves an intentional page entrance intact.
 - **Keep per-frame positional change below the perception threshold** to avoid strobing. For very fast motion, a subtle motion blur or stretch encodes speed better than a hard sharp streak.
@@ -249,6 +250,8 @@ Gate hover motion behind input capability, because touch devices fire hover on t
   .element:hover { transform: scale(1.05); }
 }
 ```
+
+Where a control draws its own pressed state, set `-webkit-tap-highlight-color: transparent` so the default gray flash on touch does not double it.
 
 ## 11. Cohesion
 

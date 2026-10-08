@@ -31,6 +31,38 @@ Default to flagging. Approval is earned. A transition that runs but feels sluggi
 - **P2.** Confusing hierarchy, weak layout, missing state, excessive or missing motion, metadata or social preview issue. Motion that is noticeably off lands here: wrong origin, non-interruptible dynamic UI, missing reduced-motion handling.
 - **P3.** Polish detail, consistency drift, minor typographic or visual refinement. Missing stagger, an unmasked crossfade, token consolidation.
 
+## Blockers on sight
+
+Once confirmed, each of these is at least P1 whatever the surface, and never averaged down because the surface is minor:
+
+- An interactive control with no accessible name.
+- A keyboard-reachable control with no visible focus indicator.
+- A control or path reachable by pointer but not by keyboard.
+- Motion or auto-playing content that ignores `prefers-reduced-motion`.
+- Content or a control clipped, overlapped, or unreachable at 320px width or 200% zoom.
+- Body or control text whose rendered contrast pair fails its ratio ([color.md](color.md)).
+- State or meaning carried by color alone, or by motion alone with no color, icon, or label left behind.
+- A destructive action with no confirmation, undo, or distinct treatment.
+- Truncated content with no way to reach the full value.
+- Content or a control reachable only past a scroll edge or behind a disclosure with no visible cue.
+- An error that names no way to recover.
+- A semantic color used against its meaning, such as the danger hue on a non-destructive action.
+
+These rank above every other finding. When more fire than the report can carry, list them first and say how many were cut. A documented project convention settles taste and never excuses one of these.
+
+Not on the list, by decision: a muted decorative video loop with no pause control (it rests on its first frame under reduced motion instead), and a loading spinner that keeps spinning. [baseline.md](baseline.md) Interaction has both rules.
+
+## Hold the change to its intent
+
+Read the PR title and body, the linked issue, and the commit messages, then check the interface delivers what they claim. A surface review inspects only the states that exist, so look for the absent ones:
+
+- A new variant, size, or theme applied to some states but not all of hover, focus, active, disabled, loading, and selected.
+- A new user-facing string with no entry in the translation catalog the project maintains.
+- A new component with no empty, loading, error, disabled, or narrow-width state.
+- A control added to one surface but not to the siblings that already carry its peers.
+
+Whether a change does too much is a process question for the `end-state` lane, not an interface finding.
+
 ## Finding format
 
 Lead with findings, ordered by severity. Group by file and cite `file:line` so the path is clickable. Give the rule ID or reference section, then one short line of user impact, then a concrete fix. Mark a surface that already honors a rule with a pass.
