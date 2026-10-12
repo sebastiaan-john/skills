@@ -34,7 +34,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Understanding | `how`, `why`, `teach`, `research`, `recall` |
 | Design before code | `architect`, `grilling` (with `grill-me` and `grill-with-docs` entry points), `to-questionnaire` (questions for someone who holds what you lack), `prototype` (logic walkthrough, UI variants, component states), `codebase-design`, `domain-modeling` (owns `GLOSSARY.md` and ADRs), `improve-codebase-architecture` |
 | Debugging | `tdd`, `diagnosing-bugs` |
-| Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `second-opinion`, `correct` (make a repeated mistake impossible) |
+| Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `second-opinion`, `correct` (make a repeated mistake impossible) |
 | Parallel work | `swarm`, `arena` |
 | Verification | `create-verification-skill` |
 | Tracker flow | `to-spec`, `to-tickets`, `triage`, `wayfinder`; `setup-matt-pocock-skills` writes the per-repo tracker, label, and glossary config under `docs/agents/` they read |
