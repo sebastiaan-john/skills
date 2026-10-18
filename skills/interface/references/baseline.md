@@ -36,7 +36,7 @@ The goal is not decorative perfection. The goal is an interface that is understa
 - Do not block paste in inputs or textareas.
 - Prefer `h-dvh` over `h-screen` for full-height mobile surfaces, and respect safe-area insets for fixed mobile UI.
 - A muted decorative video loop plays on its own and rests on its first frame under reduced motion. It gets no per-tile pause control; a muted loop is not timed content the user needs. Start playback from a mount-time `play()` when the decision depends on client-only state such as the reduced-motion query, because an `autoplay` attribute set after hydration misses the browser's ready-state check. A hover-to-play replacement needs a touch path, since `:hover` never fires on touch.
-- Loading indicators spin, hold still under reduced motion, and announce through a status region. A `loading` button swaps its leading icon for the spinner and sets `aria-busy`. Decorative repaint (pulse, shimmer, ping) goes.
+- Loading indicators spin, hold still under reduced motion, and announce through a status region. A `loading` button swaps its leading icon for the spinner and sets `aria-busy`.
 
 ## Layout
 

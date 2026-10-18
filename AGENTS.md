@@ -49,7 +49,7 @@ Done means observed, not inferred. Accepted forms:
 - Before substantial UI, layout, or product-copy implementation, gather references (Mobbin, and the product's named competitors) and build distinct static mocks with realistic data in an isolated artifact directory. Wait for my pick. The approved mock is the spec: before reporting the implementation, compare it to the mock region by region and name every deviation.
 - Show mocks and screenshots at a URL I can open from where I am. On a remote machine a localhost link is not a deliverable; upload to the project's bucket or another reachable host. Publish only where hosting is already authorized.
 - Information density, minimal copy, no decorative card or pill chrome, no light-gray subtitle lines above sections.
-- No decorative continuously repainting effects (pulse, shimmer, ping, glow). Loading indicators spin and hold still under reduced motion. Muted decorative video loops play without a per-tile pause control and rest on their first frame under reduced motion. Respect reduced motion.
+- Loading indicators spin and hold still under reduced motion. Muted decorative video loops play without a per-tile pause control and rest on their first frame under reduced motion. Respect reduced motion.
 - Never change production or daily-driver build and preview channels without explicit authorization.
 
 ## Writing and delivery
