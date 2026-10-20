@@ -26,7 +26,7 @@ Open a todolist with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message, in the background (delegation guide, Background section), each on the configured engine resolved per the delegation guide (`~/.agents/skills/poteto-mode/references/harness.md`).
+Spawn all N workers in one message, in the background, each on the configured engine resolved per the delegation guide (`~/.agents/skills/poteto-mode/references/harness.md`).
 
 When a worker must start from a non-default branch, create its worktree or checkout from that branch.
 

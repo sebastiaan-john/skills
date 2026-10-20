@@ -48,7 +48,7 @@ Project-specific skills (Clerk, a repo's verification skill) belong in that proj
 
 ## Models
 
-The lead is the model the session started on and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run Opus 5.5 under Claude and GPT-6.1 Sol under Codex and the lead plans, reviews each diff, and verifies. Fable 5.1 and GPT-6 Astra are reserved for a final-verdict seat such as the arena cross-judge. `skills/poteto-mode/references/harness.md` has the routing, including the T3 Code delegation, PR watching, and scheduling tools; the repo's `pstack-models.md` (installed to `~/.agents/`) and the Codex `agents.default_subagent_*` keys hold the per-role choices, managed by `setup-pstack`.
+The lead is the model the session started on and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run Opus 5.5 under Claude and GPT-6.1 Sol under Codex and the lead plans, reviews each diff, and verifies. Fable 5.1 and GPT-6 Astra are reserved for a final-verdict seat such as the arena cross-judge. `skills/poteto-mode/references/harness.md` has the routing and the isolation rule; the repo's `pstack-models.md` (installed to `~/.agents/`) holds the per-role choices, managed by `setup-pstack`.
 
 Claude Code uses Browserbase through `browse` and never the Claude web/Chrome integration. Codex uses its native browser.
 

@@ -18,7 +18,7 @@ Own the requested outcome from investigation through delivery. Pick the matching
 
 ## Delegation
 
-One agent does ordinary work. Delegate independent implementation slices, broad exploration, and independent review. Give each delegate the goal, scope, file ownership, constraints, pointers, and the verification you expect. `references/harness.md` covers native tools, model routing, and cross-provider bridges. Keep doing useful lead work while delegates run, verify their findings yourself, and treat model agreement as a lead to check.
+One agent does ordinary work. Delegate independent implementation slices, broad exploration, and independent review. Give each delegate the goal, scope, file ownership, constraints, pointers, and the verification you expect. `references/harness.md` covers model routing and isolation. Keep doing useful lead work while delegates run, verify their findings yourself, and treat model agreement as a lead to check.
 
 ## Long-running work
 
