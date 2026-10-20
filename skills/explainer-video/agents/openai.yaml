@@ -1,0 +1,5 @@
+interface:
+  display_name: "Explainer Video"
+  short_description: "Narrated animated video explaining a PR or issue"
+policy:
+  allow_implicit_invocation: false
