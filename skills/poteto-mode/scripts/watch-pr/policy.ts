@@ -353,7 +353,8 @@ const deadlinePassed = (
   started: number,
   options: T.PollingOptions,
   now: number
-): boolean => options.timeout > 0 && now - started >= options.timeout;
+): boolean =>
+  options.once || (options.timeout > 0 && now - started >= options.timeout);
 type StepResult<V> =
   | { readonly kind: "terminal"; readonly verdict: V }
   | {
@@ -384,7 +385,11 @@ async function pollUntilTerminal<V>(args: {
     } catch (error) {
       if (!(error instanceof WatcherQueryError)) throw error;
       failures += 1;
-      if (!error.failure.retryable || failures >= args.options.maxQueryErrors)
+      if (
+        !error.failure.retryable ||
+        args.options.once ||
+        failures >= args.options.maxQueryErrors
+      )
         return statusQueryVerdict(args.stamp, failures, error.failure);
       const retryInSeconds = queryBackoffSeconds(
         args.options.interval,
@@ -428,10 +433,7 @@ export async function runSimple(args: {
   readonly options: T.PollingOptions;
 }): Promise<T.TerminalVerdict> {
   const stamp = verdictFactory(args.dependencies.clock, args.mode);
-  // A one-shot status read reports a failed query instead of retrying it.
-  const options = args.statusOnly
-    ? { ...args.options, maxQueryErrors: 1 }
-    : args.options;
+  const options = args.statusOnly ? { ...args.options, once: true } : args.options;
   const step = async (): Promise<StepResult<T.TerminalVerdict>> => {
     const rows: T.PrSnapshot[] = [];
     for (const context of args.contexts)

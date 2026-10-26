@@ -411,4 +411,6 @@ export interface PollingOptions {
   readonly timeout: number;
   readonly maxQueryErrors: number;
   readonly allowDraft: boolean;
+  /** Classify one read and exit: the deadline counts as reached and a failed query is not retried. */
+  readonly once: boolean;
 }

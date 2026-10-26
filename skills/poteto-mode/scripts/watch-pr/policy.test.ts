@@ -41,6 +41,7 @@ const options = {
   timeout: 0,
   maxQueryErrors: 5,
   allowDraft: false,
+  once: false,
 } satisfies PollingOptions;
 
 describe("readiness truth table", () => {
@@ -477,6 +478,40 @@ describe("polling deadline sleeps", () => {
     });
     expect(result.kind).toBe("READY");
     expect(sleeps).toEqual([60]);
+  });
+
+  for (const mode of ["single", "queued-stack"] as const) {
+    it(`classifies one ${mode} read under --once without sleeping`, async () => {
+      const sleeps: number[] = [];
+      const dependencies = {
+        reader: fakeReader({ fastPath: { kind: "checks", checks: [pendingCheck()] } }),
+        clock: {
+          now: () => 0,
+          observedAt: () => "2026-07-26T00:00:00.000Z",
+          async sleep(seconds: number) { sleeps.push(seconds); },
+        },
+        emit() {},
+      };
+      const once = { ...options, once: true };
+      const result = mode === "queued-stack"
+        ? await runQueued({ dependencies, contexts: [context(1)], options: once })
+        : await runSimple({ dependencies, contexts: [context(1)], mode: "single", statusOnly: false, options: once });
+      expect(result.kind).toBe("TIMEOUT");
+      expect(sleeps).toEqual([]);
+    });
+  }
+
+  it("returns READY from one --once read of a passing PR", async () => {
+    const result = await runSimple({
+      dependencies: {
+        reader: fakeReader({ fastPath: { kind: "checks", checks: [passingCheck()] } }),
+        clock: { now: () => 0, observedAt: () => "2026-07-26T00:00:00.000Z", async sleep() {} },
+        emit() {},
+      },
+      contexts: [context(1)], mode: "single", statusOnly: false,
+      options: { ...options, once: true },
+    });
+    expect(result.kind).toBe("READY");
   });
 
   it("reports a failed query from a status-only read without retrying", async () => {
