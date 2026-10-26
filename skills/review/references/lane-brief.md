@@ -14,17 +14,17 @@ Change: `{DIFF_COMMAND}` in `{REPO_PATH}`, base `{BASE_SHA}`, head `{HEAD_SHA}`.
 
 Spec: `{SPEC_PATH}`.
 
-Already dismissed in earlier passes, do not report again: {DISMISSED}
+Already dismissed in earlier passes, each with its reason, do not report again: {DISMISSED}
 
 Read the surrounding code the change depends on: callers, types, sibling modules, and the libraries it calls. Judge the change in its system, not only the hunk.
 
-Read the `-` side of every hunk, not only the `+` side. Regressions are invisible in the post-change state. `references/removed-signals.md` lists what to search for on removed lines and which replacements clear the signal; a removal with no replacement is a regression finding.
+Read the `-` side of every hunk, not only the `+` side. Regressions are invisible in the post-change state. `removed-signals.md`, one folder above your lane file, lists what to search for on removed lines and which replacements clear the signal; a removal with no replacement is a regression finding.
 
 Say for each finding whether the change introduced it, regressed something that worked before, or found it already present in touched code. Status follows what the diff touched, not which file the line sits in: a line the change never touched is pre-existing even three lines from a hunk. Report pre-existing findings, but keep them few and mark them; the author asked whether they made things worse.
 
 Do not spawn other agents. Stay read-only in the repository, except in an isolated checkout the lead gave you for your own use. You may run read-only commands, the existing tests, and scratch scripts outside the repository to prove a claim. Anything that needs another checkout, such as running tests at the parent revision, goes in a scratch clone outside the repository. If you cannot run commands or write scratch files, review the pasted diff and report each fact you could not run as unproven.
 
-Report every finding the lane covers, including ones you are unsure about. Do not filter by severity or cap the count; the lead verifies and filters in a separate pass. Mark uncertain findings as such rather than dropping them. An empty result is valid when nothing in the lane applies.
+Report every finding the lane covers, and mark the ones you are unsure about as uncertain. Do not filter by severity or cap the count; the lead verifies and filters in a separate pass. An empty result is valid when nothing in the lane applies.
 
 For each finding return:
 

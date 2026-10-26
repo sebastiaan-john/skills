@@ -20,7 +20,7 @@ Copy `references/decision-log-template.tsv` (the header row) to start a clean lo
 - **evidence.** A link or path that proves it: commit SHA, PR number, `file:line`, or an artifact, trace, or screenshot path. Never a paragraph.
 - **result.** The outcome or predicate state: `tests green`, `reverted`, `pixel-diff 0`, `INCONCLUSIVE`, `open`.
 
-An example, plain-spoken so a reviewer reads it at a glance. This is illustration only; don't copy these rows into a real log.
+An illustration of plain-spoken rows a reviewer reads at a glance (keep these rows out of a real log):
 
 ```
 ts	phase	decision	why	evidence	result
@@ -32,36 +32,32 @@ ts	phase	decision	why	evidence	result
 
 ## Logging a row
 
-Write each entry the way you'd tell a teammate what you did. Plain words, concrete actions, no AI speak or abstract jargon (the **unslop** skill (`~/.agents/skills/unslop/SKILL.md`) applies to log text too). A reviewer should understand each row without decoding it.
+Write each entry the way you'd tell a teammate what you did: concrete actions a reviewer understands without decoding.
 
 Use the helper so rows stay well-formed: `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It stamps `ts`, writes the header on first use, strips stray tabs/newlines, and prefixes any cell starting with `=`, `+`, `-`, or `@` with a single quote so a reviewer opening the log in a spreadsheet doesn't trigger formula execution. A bare `printf` appending a row works too, but mind those same bytes if cells come from generated or user-supplied text.
 
-Log decision points and checkpoints, not every action: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration. Skip the trivial and self-evident.
+Log decision points and checkpoints: a fork chosen, a unit completed with its verification result, a pivot or revert with its trigger, a blocker surfaced, a gate fixed. For loop runs, one row per iteration.
 
 ## Where it lives
 
-By default the log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git. Most work doesn't need a committed trail; the local log still keeps the run honest and can be discarded after.
+By default the log is a working artifact kept out of git: `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once. The local log still keeps the run honest and can be discarded after.
 
 Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result: a large cross-language port, a multi-week migration, anything where confidence has to be shown rather than assumed. A committed log renders as a table in the PR.
 
 ## Rules
 
 - One row is one decision or checkpoint. If it doesn't fit on one line, the decision isn't crisp yet.
-- Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
-- Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it (the **encode-lessons-in-structure** principle, `~/.agents/skills/poteto-mode/references/principles/encode-lessons-in-structure.md`).
+- Append-only. A wrong call gets a new row that supersedes it; history stays unedited.
+- Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it.
 
 ## Check the evidence
 
-Before delivery, check consequential rows against the actual artifacts and relevant task history. A transcript is useful when a claim depends on what happened during the run; use only this task's transcript or digest. Do not read unrelated chats or require a whole transcript scan for a short log.
+Before delivery, check consequential rows against the actual artifacts and this task's history. Use this task's transcript or digest when a claim depends on what happened during the run; a short log needs no whole-transcript scan.
 
-Keep historical decisions intact and append corrections when later evidence changes them. Mark unsupported or mistaken claims explicitly; do not silently rewrite the history into a cleaner story. Never log intentions as completed work.
+Mark unsupported or mistaken claims explicitly in an appended row rather than rewriting history into a cleaner story. Never log intentions as completed work.
 
-Use an independent review of the trail when the user requests it or the stakes and length justify it. A different model can add perspective, but evidence establishes correctness. Report material unresolved flags with row/artifact pointers. A log does not require another agent or an empty Attention section by default.
+Use an independent review of the trail when the user requests it or the stakes and length justify it. A different model can add perspective, but evidence establishes correctness. Report material unresolved flags with row/artifact pointers.
 
 ## Reviewing the trail
 
-Read top to bottom, follow the evidence pointers, spot-check. GitHub renders a committed TSV as a table; `column -s$'\t' -t decisions.tsv` renders it in a terminal. A row whose evidence doesn't resolve, or whose result is unverified, is the audit catching a gap.
-
-## Composing this skill
-
-Other skills route their audit trail here instead of inventing one. Reference it by name and let it own the format; don't restate the columns.
+Read top to bottom, follow the evidence pointers, spot-check. `column -s$'\t' -t decisions.tsv` renders the log in a terminal. A row whose evidence doesn't resolve, or whose result is unverified, is the audit catching a gap.

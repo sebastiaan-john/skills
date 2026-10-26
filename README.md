@@ -33,14 +33,13 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 
 | Job | Skill |
 |---|---|
-| Implementation lifecycle | `poteto-mode` (playbooks for bug fix, feature, refactor, large change, merge conflicts, PR prep, babysit, shipping, autonomous run, handoff, session pickup) |
-| Understanding | `how`, `why`, `teach`, `research`, `recall`, `explainer-video` (narrated Manim video of a PR, issue, or answer) |
-| Design before code | `architect`, `grilling` (with `grill-me` and `grill-with-docs` entry points), `to-questionnaire` (questions for someone who holds what you lack), `prototype` (logic walkthrough, UI variants, component states), `codebase-design`, `domain-modeling` (owns `GLOSSARY.md` and ADRs), `improve-codebase-architecture` |
+| Implementation lifecycle | `poteto-mode` (playbooks for bug fix, perf, feature, refactor, large change, prototype, merge conflicts, PR prep, babysit, shipping, autonomous run, handoff, session pickup) |
+| Understanding | `how`, `why`, `research`, `recall`, `explainer-video` (narrated Manim video of a PR, issue, or answer) |
+| Design before code | `architect`, `grilling` (with a `grill-with-docs` entry point), `codebase-design`, `domain-modeling` (owns `GLOSSARY.md` and ADRs), `improve-codebase-architecture` |
 | Debugging | `tdd`, `diagnosing-bugs` |
-| Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `second-opinion`, `correct` (make a repeated mistake impossible) |
+| Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `correct` (make a repeated mistake impossible) |
 | Parallel work | `swarm`, `arena` |
 | Verification | `create-verification-skill` |
-| Tracker flow | `to-spec`, `to-tickets`, `triage`, `wayfinder`; `setup-matt-pocock-skills` writes the per-repo tracker, label, and glossary config under `docs/agents/` they read |
 | Continuity | `handoff`, `show-me-your-work` |
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, build from a design) |
 | Writing | `unslop`, `technical-writing`, `clarify`, `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
@@ -53,7 +52,7 @@ Project-specific skills (Clerk, a repo's verification skill) belong in that proj
 
 The lead is the model the session started on and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run Opus 5.5 under Claude and GPT-6.1 Sol under Codex and the lead plans, reviews each diff, and verifies. Fable 5.1 and GPT-6 Astra are reserved for a final-verdict seat such as the arena cross-judge. `skills/poteto-mode/references/harness.md` has the routing and the isolation rule; the repo's `pstack-models.md` (installed to `~/.agents/`) holds the per-role choices, managed by `setup-pstack`.
 
-Claude Code uses Browserbase through `browse` and never the Claude web/Chrome integration. Codex uses its native browser.
+Inside T3 Code, agents use its `preview_*` browser tools. Elsewhere, Claude Code uses Browserbase through `browse` and Codex uses its native browser.
 
 ## Editing
 

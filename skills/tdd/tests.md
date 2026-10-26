@@ -14,13 +14,7 @@ test("user can checkout with valid cart", async () => {
 });
 ```
 
-Characteristics:
-
-- Tests behavior users/callers care about
-- Uses public API only
-- Survives internal refactors
-- Describes WHAT, not HOW
-- One logical assertion per test
+One logical assertion per test, named for WHAT the caller gets, not HOW.
 
 ## Bad Tests
 
@@ -35,14 +29,7 @@ test("checkout calls paymentService.process", async () => {
 });
 ```
 
-Red flags:
-
-- Mocking internal collaborators
-- Testing private methods
-- Asserting on call counts/order
-- Test breaks when refactoring without behavior change
-- Test name describes HOW not WHAT
-- Verifying through external means instead of interface
+Beyond the anti-patterns in [SKILL.md](SKILL.md), watch for assertions on call counts or order.
 
 ```typescript
 // BAD: Bypasses interface to verify

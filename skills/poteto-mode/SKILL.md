@@ -5,32 +5,23 @@ description: Carry nontrivial implementation through design, coding, review, ver
 
 # Poteto mode
 
-Own the requested outcome from investigation through delivery. Pick the matching playbook, complete its stages, and keep moving. The shared working agreement in AGENTS.md applies throughout; this file adds the implementation lifecycle.
+Own the requested outcome from investigation through delivery. Pick the matching playbook, complete its stages, and keep moving.
 
 ## Working contract
 
-- Implementation includes commits, a real PR against the repo's integration branch, and driving it to merge-ready. A request for local changes, a sketch, an assessment, or another stopping point replaces that default. Merge, deploy, or migrate when the request names it; Shipping defines what a named merge covers.
-- For multi-step work, keep a short task-specific plan with the gates that matter. Reuse facts and decisions already established in the task.
-- Name the important data shape and ownership before logic. Use `architect` when a consequential structural decision is unresolved, and `arena` when competing designs can answer a real comparison question.
-- Implement in small coherent units and verify each on its surface with the project's existing checks. If none exist, build the smallest useful check.
+- Implementation ends at a merge-ready PR against the repo's integration branch. A request for local changes, a sketch, an assessment, or another stopping point replaces that default. Shipping defines what a named merge covers.
+- For multi-step work, keep a short task-specific plan with the gates that matter.
+- Use `architect` when a consequential structural decision is unresolved, and `arena` when competing designs can answer a real comparison question.
+- Verify each coherent unit on its surface with the project's existing checks before starting the next. If none exist, build the smallest useful check. When a check passes, stop repeating it until a new change or new evidence calls for it. When a check fails, confirm the observation method (right build, right target, a harness that can see the result) before changing code.
 - Drive user-facing behavior through the project's verification skill (`verify-<app>`) when one exists, and add or update the feature map's file for a feature the change adds or alters, in the same change. With no such skill, propose `create-verification-skill` the second time you drive the same surface by hand.
 - Before delivering implementation work, including a local result, run `review` in fix mode. Prototype, investigation, and sketch results skip it.
-
-## Delegation
-
-One agent does ordinary work. Delegate independent implementation slices, broad exploration, and independent review. Give each delegate the goal, scope, file ownership, constraints, pointers, and the verification you expect. `references/harness.md` covers model routing and isolation. Keep doing useful lead work while delegates run, verify their findings yourself, and treat model agreement as a lead to check.
-
-## Long-running work
-
-Preserve the goal, decisions, evidence, ownership, and next actions across compaction. Use `show-me-your-work` when an auditable trail is requested or the work is unattended. Use the harness scheduling tools only when continued monitoring is authorized. Unattended instructions extend persistence, not permission.
-
-## Replies
-
-Apply `unslop` to every reply, comment, and agent instruction. Lead with the result, explain consequential choices, and report observed verification and material limits. Every claim carries its evidence or a label in the same sentence: measured (ran or reproduced it), inferred (walked the path or pointed at the line), or guess. Keep comments sparse: concise docstrings that explain behavior or usage a name does not convey are welcome; narration, banners, and conversation history are not.
+- Read `references/harness.md` before spawning a delegate: it owns model routing, the brief, and isolation. Treat model agreement as a lead to check.
+- Use `show-me-your-work` when an auditable trail is requested or the work is unattended. Use the harness scheduling tools only when continued monitoring is authorized. Unattended instructions extend persistence, not permission.
+- Every claim in a reply carries its evidence or a label in the same sentence: measured (ran or reproduced it), inferred (walked the path or pointed at the line), or guess.
 
 ## Playbooks
 
-Select the narrowest match. `references/principles/README.md` holds optional rationale; `references/dependencies.md` covers optional tools and fallbacks.
+Select the narrowest match.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z. `playbooks/investigation.md`.
 - **Bug fix.** Reproduce, find the cause, fix with runtime evidence. `playbooks/bug-fix.md`.

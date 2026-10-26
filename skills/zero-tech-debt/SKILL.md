@@ -5,28 +5,10 @@ description: Rework a change as if the intended UX and architecture existed from
 
 # Zero Tech Debt
 
-Rework the change from the intended end state, not from the historical path that produced the current patch.
+Rework the change from its intended end state: the code that should exist if the requirement had been known from day one. The steps and the list of what to flag live in review's end-state lane, `~/.agents/skills/review/references/lanes/end-state.md`. This skill applies that lane as edits instead of findings, in the current agent.
 
-## Steps
+1. Read the lane and work its steps against the change.
+2. Fix every flagged item that holds up: delete compatibility nothing consumes, reshape around the final product surface, and move shared rules to one place. Keep the rework to what makes the final shape coherent.
+3. Verify the intended flow, including the deleted assumptions that affect navigation, permissions, or persisted state.
 
-1. State the intended end state in one or two sentences.
-
-2. Search for real callers before preserving compatibility.
-   Check external consumers and persisted data as well as in-repo callers. Delete a mode, prop, wrapper, route alias, or fallback when it is no longer needed by the intended contract.
-
-3. Reshape around the final product surface.
-   Prefer one clear component or flow over mode flags. Split only when it creates an obvious boundary such as state, layout, controls, or domain commands.
-
-4. Move shared rules to one place.
-   Feature flags, permissions, route gating, URL state, and command naming should not be duplicated across pages or hidden in view components.
-
-5. Verify the intended flow.
-   Test the new behavior and any deleted assumptions that affect navigation, permissions, or persisted state.
-
-## Rules
-
-- Optimize for the code that should exist, not the smallest diff from the old shape.
-- Delete dead compatibility paths instead of making them better.
-- Do not invent a generic framework for one feature.
-- Keep the refactor scoped to what makes the final shape coherent.
-- Prefer names that describe product intent over implementation history.
+**Reply:** the end state, what you deleted or reshaped, and how you verified it.

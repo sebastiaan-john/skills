@@ -1,6 +1,6 @@
 ### Shipping
 
-For an explicit request to merge, land, or ship. A green PR or a finished Babysit run alone does not authorize landing; a merge named in the request does.
+For an explicit request to merge, land, or ship. A green PR or a finished Babysit run does not authorize landing.
 
 1. Resolve the target: the PR and the branch it merges into (the repo's integration branch from project memory, or the branch the request named, such as "development into master"). Record the head and base revisions and the repository's merge method.
 2. Verify the head, not the checklist. Rerun the relevant checks at that head, drive the load-bearing behavior on the real surface, and read the PR's own review state. Reuse a verdict already recorded for the same head and base; a changed head or base needs reassessment.

@@ -9,4 +9,4 @@ Check material claims and contradictions against the cited records using availab
 
 Separate direct recorded intent from inference and present-day behavior. No matching search result is only a search limit. Mark short quotations accurately and respect source quotation limits; prefer attributed paraphrases where exact wording is unnecessary. `epistemics.md` has guidance for difficult cases.
 
-Lead with the best-supported answer. Explain the consequential constraint or tradeoff, cite supporting records, and mention remaining uncertainty when it matters. Do not require seven source categories, numerical confidence, a missing-evidence section with invented gaps, or a fixed output template.
+Lead with the best-supported answer. Explain the consequential constraint or tradeoff, cite supporting records, and mention remaining uncertainty when it matters. Size the answer to the evidence, in prose rather than the investigators' section template, with confidence stated in words rather than scores.

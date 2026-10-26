@@ -1,6 +1,6 @@
 # TypeScript patterns
 
-Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic; see the **type-system-discipline** and **boundary-discipline** principles (`~/.agents/skills/poteto-mode/references/principles/`).
+Code examples for each rule in `SKILL.md`.
 
 ## Branded types
 
@@ -9,17 +9,19 @@ Brand primitives so they can't be mixed up. Validate once at creation; downstrea
 ```ts
 type AgentId = string & { readonly __brand: "AgentId" };
 
+function isAgentId(input: string): input is AgentId {
+  return isUUID(input);
+}
+
 function parseAgentId(input: string): AgentId {
-  if (!isUUID(input)) throw new Error(`Invalid agent id: ${input}`);
-  return input as AgentId;
+  if (!isAgentId(input)) throw new Error(`Invalid agent id: ${input}`);
+  return input;
 }
 
 function focusAgent(id: AgentId): void {
   /* input is trusted */
 }
 ```
-
-Reuse the project's existing brand convention or framework IDs. Introduce a brand only when confusing the values is a meaningful risk.
 
 ## Discriminated unions
 
@@ -237,11 +239,10 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 
 ## Boundary validation
 
-Validate once where data crosses in; trust types inside. See the **boundary-discipline** principle.
+Validate once where data crosses in; trust types inside.
 
 - **Wire formats** (proto, JSON-RPC): parse with `ignoreUnknownFields` so forward-compatible changes don't break old clients.
 - **Persisted JSON:** versioned blob with a try/catch around the parse.
-- **Don't re-validate** deep in call chains.
 
 ## Schema-derived types
 

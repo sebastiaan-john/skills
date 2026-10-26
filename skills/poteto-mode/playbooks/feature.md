@@ -3,9 +3,9 @@
 Carry the behavior change through implementation, review, verification, and the agreed delivery point.
 
 1. Understand the affected path and acceptance criteria. Reuse existing exploration; use `how` only for an unresolved behavior question.
-2. Name the data shape, ownership, and important integration boundaries. Use `architect` for a consequential unresolved design choice. Explore competing candidates only when their tradeoff matters.
-3. Implement in coherent units. Delegate independent slices when useful, with explicit file ownership and success criteria. Keep a coupled change with one owner. A small feature can stay with the lead; the lead reviews a delegated diff before integrating it. The lead continues integration or verification work while delegates run.
-4. Exercise the changed behavior on its matching surface and run relevant checks. Add focused durable tests where they protect the behavior. Do not commit scratch probes.
-5. Deliver through **Opening a PR** when PR delivery is in scope. Otherwise present the verified local result. Keep commits coherent and passing; do not split one small feature into a stack solely to increase PR count.
+2. Name the data shape, ownership, and important integration boundaries before writing logic.
+3. Implement in coherent units. A delegated slice gets explicit file ownership and success criteria; the lead reviews its diff before integrating it.
+4. Exercise the changed behavior on its matching surface and run relevant checks.
+5. Deliver through **Opening a PR** when PR delivery is in scope. Otherwise present the verified local result.
 
 **Reply:** the resulting behavior, consequential design choice, verification, delivery status, and unresolved limits.

@@ -15,7 +15,7 @@ Trace each suspected bug to a concrete execution path. For "this could be null",
 
 ## Cause versus symptom
 
-Read beyond the changed files: callers, callees, types, sibling modules. Understand why the code exists before judging whether the change addresses the right layer.
+Understand why the code exists before judging whether the change addresses the right layer.
 
 - A guard clause that masks a deeper invariant violation.
 - Retry logic that hides a broken contract.
