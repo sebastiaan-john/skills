@@ -105,7 +105,7 @@ export function parseArgs(
     )
     .option(
       "--stack-prs <n,...>",
-      "frozen bottom-to-top queue (queued mode only)",
+      "frozen bottom-to-top stack list (stack or queued mode)",
       stackPrList
     )
     .option("--interval <seconds>", "poll interval", positiveNumber, 60)
@@ -137,8 +137,8 @@ export function parseArgs(
     .option("--pretty", "render human text instead of JSON", false);
   program.parse(argv, { from: "user" });
   const raw = program.opts<RawOptions>();
-  if (raw.stackPrs !== undefined && !raw.queuedStack)
-    program.error("error: --stack-prs requires --queued-stack");
+  if (raw.stackPrs !== undefined && !raw.queuedStack && !raw.stack)
+    program.error("error: --stack-prs requires --stack or --queued-stack");
   return {
     owner: raw.owner ?? null,
     repo: raw.repo ?? null,

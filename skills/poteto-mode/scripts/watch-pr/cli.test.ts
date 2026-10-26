@@ -165,6 +165,19 @@ describe("main", () => {
     );
   });
 
+  it("classifies a frozen stack once as READY when every PR is clear", async () => {
+    const harness = testRuntime(
+      fakeReader({ fastPath: { kind: "checks", checks: [passingCheck()] } })
+    );
+    const code = await main(
+      ["--owner", "owner", "--repo", "repo", "--stack", "--stack-prs", "1,2", "--once"],
+      harness.runtime
+    );
+    expect(code).toBe(0);
+    const verdict: unknown = JSON.parse(harness.stdout.at(-1) ?? "null");
+    expect(verdict).toMatchObject({ kind: "READY", mode: "stack", scope: { kind: "stack" } });
+  });
+
   it("bypasses the queue machine for queued-stack status-only", async () => {
     const reader = fakeReader();
     const harness = testRuntime(reader);
