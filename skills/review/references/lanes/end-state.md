@@ -1,6 +1,6 @@
 # End state lane
 
-Would the code look like this if the requirement had been known from day one? Judge the change from the intended end state, not from the historical path that produced the patch. Optimize for the code that should exist, not the smallest diff from the old shape.
+Would the code look like this if the requirement had been known from day one? Judge the change from the intended end state: the code that should exist, not the smallest diff from the old shape or the history that produced the patch.
 
 ## Steps
 

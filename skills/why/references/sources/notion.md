@@ -1,17 +1,6 @@
 # Notion Docs
 
-## What this source contains
-
-- PRDs (product requirement documents)
-- Technical specs and RFCs
-- Architectural decision records (ADRs)
-- Meeting notes from design reviews
-- Team pages with domain context
-- Postmortems from incidents
-- Runbooks that may explain defensive code
-- Strategy documents that set priorities
-
-Notion is where "why" often lives in long-form before it becomes code. A significant feature usually has a doc.
+Notion holds the long-form "why" from before the code: PRDs, specs and RFCs, ADRs, design-review notes, postmortems, runbooks that explain defensive code, and strategy docs. A significant feature usually has a doc.
 
 ## How to search it
 
@@ -26,30 +15,24 @@ Use the Notion MCP.
 2. **Fetch candidate pages with `notion-fetch`.** Read the full content, not the preview; rationale is often buried mid-document.
 3. **Follow backlinks and child pages.** Design docs often have sub-pages for alternatives considered, appendices, or implementation notes.
 4. **Check related databases.** `notion-query-data-sources` and `notion-query-meeting-notes` can surface meeting notes that discussed the decision.
-5. **Search author-specific spaces.** If the PR author has a personal notebook (common at some companies), it may hold exploratory thinking that preceded the code.
+5. **Search author-specific spaces.** A PR author's personal notebook may hold exploratory thinking that preceded the code.
 
 ## What good evidence looks like here
 
 - A PRD with a "Problem statement" or "Motivation" section that matches the target code's purpose
 - An "Alternatives considered" or "Rejected approaches" section
 - A postmortem that names the target code as the fix for a specific incident
-- Meeting notes that record "we decided X because Y" and tie to the same author/date range as the PR
-- An ADR template filled out non-trivially (status, context, decision, consequences)
+- Meeting notes that record "we decided X because Y" and match the PR's author and date range
+- An ADR filled out non-trivially (status, context, decision, consequences)
 
 ## Common pitfalls
 
-- **Outdated docs.** Specs are often written before implementation and not updated; the doc may describe a plan that changed. Cross-check against the actual PR.
-- **Doc vs. reality drift.** A spec may say "we'll do X" but the code actually does Y. Flag the divergence; the synthesizer will surface the contradiction.
-- **Boilerplate templates.** Some orgs require a "Why" section that gets filled with fluff. Look for specificity.
+- **Plan versus reality.** Specs are often written before implementation and never updated. When the doc says X and the code does Y, record the divergence as a contradiction.
+- **Boilerplate templates.** A required "Why" section is often fluff. Look for specificity.
 - **Unlinked docs.** The most relevant doc may not be linked from anywhere. Broad keyword searches help.
-- **Multiple drafts.** If a topic has multiple docs, find the one that was finalized or most recently updated. Check dates.
-- **Access-restricted pages.** If you can't access a page, note it as a gap.
+- **Multiple drafts.** Find the finalized or most recently updated doc. Check dates.
+- **Access-restricted pages.** Record an inaccessible page as a gap.
 
 ## What to return
 
-For each relevant doc:
-- Title and URL
-- Authors and last-updated date
-- The motivation text (verbatim quote), with page/section location
-- Relevant linked pages (so the synthesizer can cite them)
-- Whether the doc was finalized or draft
+Per doc, beyond the excerpt, location, author, and date: title, URL, page section, last-updated date, linked pages worth citing, and whether it was finalized or a draft.

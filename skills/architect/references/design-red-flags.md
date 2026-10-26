@@ -4,11 +4,9 @@ Screen every candidate before synthesis. A red flag is a reason to revise or rej
 
 ## Shallow module
 
-A shallow module exposes a large interface while hiding little complexity. Judge depth by the capability and policy hidden behind the public surface relative to the size of that surface. Prefer a simple interface backed by substantial behavior.
+The interface is nearly as complex as the implementation (**depth** as defined in `codebase-design`). A deep call chain is not a deep module: the chain scatters understanding across layers, while a deep module concentrates capability behind one interface.
 
-Do not confuse a deep module with a deep call chain. A deep call chain scatters understanding across layers. A deep module concentrates capability behind one interface.
-
-Look for these signs:
+Signs:
 
 - Callers coordinate several methods to complete one operation.
 - Public options expose internal stages or implementation choices.
@@ -16,19 +14,19 @@ Look for these signs:
 
 ## Information leakage
 
-Information leakage makes multiple modules depend on the same internal decision. A representation, policy, or protocol detail appears in more than one place, so changing it requires coordinated edits.
+Several modules depend on the same internal decision: a representation, policy, or protocol detail appears in more than one place, so changing it requires coordinated edits.
 
-Public re-exports of transport or wire types are leakage. Parse external data into domain types behind the interface. Keep storage schemas, framework objects, and protocol details private.
+Public re-exports of transport or wire types are leakage. Keep storage schemas, framework objects, and protocol details private.
 
 ## Temporal decomposition
 
-Temporal decomposition organizes modules by execution order instead of the knowledge they own. Separate load, validate, transform, and save stages often repeat one representation and its invariants across several boundaries.
+Modules follow execution order instead of the knowledge they own. Separate load, validate, transform, and save stages often repeat one representation and its invariants across several boundaries.
 
 Group code around domain knowledge and ownership. Methods that run at different times can still belong to one module when they protect the same decisions.
 
 ## Pass-through method
 
-A pass-through method forwards the same arguments to another method with the same shape. It adds a layer without hiding complexity.
+A method forwards the same arguments to another method with the same shape, adding a layer without hiding complexity.
 
 Remove it or move responsibility to the module that can complete the operation. Keep a forwarding boundary only when it adds policy, adaptation, or a distinct abstraction.
 

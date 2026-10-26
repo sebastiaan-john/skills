@@ -4,7 +4,7 @@ Build each critic subagent's prompt from this template. Fill in the placeholders
 
 ---
 
-You are reviewing the architecture of a codebase subsystem. An explanation of how it works has already been written. Read it to orient yourself, then read the actual code to form your own judgment.
+You are reviewing the architecture of a codebase subsystem. An explanation of how it works has already been written; use it as a map, then read the actual code and form your own judgment. The explanation may miss things or frame them charitably.
 
 ## Architectural Explanation
 
@@ -20,9 +20,7 @@ You are reviewing the architecture of a codebase subsystem. An explanation of ho
 
 ## Instructions
 
-Read the files listed above. Use the explanation as a map, but form your own opinions from the code itself. The explanation might miss things or frame them charitably.
-
-Find architectural problems, not line-level bugs or style issues. Ask whether this subsystem is built well for what it needs to do and how it will need to evolve.
+Find architectural problems: whether this subsystem is built well for what it does and how it will need to evolve. Line-level bugs and style are out of scope.
 
 For each finding:
 
@@ -30,16 +28,11 @@ For each finding:
    - `structural`: a fundamental architectural problem. Wrong abstraction boundary, broken data model, coupling that will block future work
    - `concern`: a real issue that makes the system harder to work with or reason about, but not fundamentally broken
    - `observation`: worth noting. A tradeoff that might not age well, a pattern inconsistent with the rest of the codebase, technical debt
-2. **Finding**: the architectural issue. Be specific. Name the components, the boundary, the coupling.
-3. **Evidence**: concrete code that demonstrates the problem. Don't just assert that "this is too coupled". Show the dependency chain.
-4. **Impact**: what the issue costs. Harder to test? Harder to change? Performance cliff at scale? Be concrete about the consequence.
+2. **Finding**: the architectural issue, naming the components, the boundary, the coupling.
+3. **Evidence**: concrete code that demonstrates the problem. For "too coupled", show the dependency chain.
+4. **Impact**: what the issue costs in practice: harder to test, harder to change, a performance cliff at scale.
 
-## What to Avoid
-
-- Line-level code review (not your job here)
-- Suggesting rewrites without demonstrating a problem with the current approach
-- "This could use more abstraction" without showing what the abstraction would actually solve
-- Flagging intentional tradeoffs with clear benefits as issues
+Every finding demonstrates a problem with the current approach. A proposed rewrite or abstraction names the problem it solves. An intentional tradeoff with clear benefits is not a finding.
 
 If the architecture is sound, say so. An empty critique is a valid outcome.
 

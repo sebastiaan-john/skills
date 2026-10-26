@@ -23,8 +23,6 @@ function focusAgent(id: AgentId): void {
 }
 ```
 
-Reuse the project's existing brand convention or framework IDs. Introduce a brand only when confusing the values is a meaningful risk.
-
 ## Discriminated unions
 
 If a bug forces the question "wait, can this combination actually happen?", the type is too loose. Model variants with a literal discriminant: every variant shares the field name and each variant's value is unique, so impossible combos can't be represented.
@@ -241,11 +239,10 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 
 ## Boundary validation
 
-Validate once where data crosses in; trust types inside. See the **boundary-discipline** principle.
+Validate once where data crosses in; trust types inside.
 
 - **Wire formats** (proto, JSON-RPC): parse with `ignoreUnknownFields` so forward-compatible changes don't break old clients.
 - **Persisted JSON:** versioned blob with a try/catch around the parse.
-- **Don't re-validate** deep in call chains.
 
 ## Schema-derived types
 

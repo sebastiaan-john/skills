@@ -1,6 +1,6 @@
 ### Babysit
 
-Drive a PR or stack to merge-ready and stop there. For "babysit this", "get it green", "merge-ready", "watch CI", "address the bot comments", and "check on PR X". Merging is Shipping and needs a request that names it.
+Drive a PR or stack to merge-ready and stop there. For "babysit this", "get it green", "merge-ready", "watch CI", "address the bot comments", and "check on PR X".
 
 Babysitting starts after **Opening a PR**, or when asked. For a stack, it starts once the whole stack exists, because building and babysitting compete for the same agent.
 
@@ -31,7 +31,7 @@ Before starting `drive`, confirm nothing else is babysitting the same PRs. Two b
 |---|---|---|
 | Merge conflict | Rebase onto the base, resolve, push | Report which branch needs the rebase and stop on that PR. Do not restack, force-push, or resubmit the stack; the owner does that. Name trunk drift the rebase must reconcile. |
 | Review thread from a person | Fix or answer, cite the commit | Same, in the lowest PR that owns the code |
-| Bot comment | Triage per `../references/bugbot-triage.md`: fix with a red-first proof, dismiss with the disproof on the thread, or ask for security, auth, billing, data, and migration findings. Resolve every thread either way; the resolved count is how the user tracks progress. Loop until a pass returns no new real findings. Never churn code to quiet a bot. From the third bot pass on, lean toward dismissing documented patterns. | Same. If the owning PR already merged, the fix is a new PR on top of the stack, appended to the frozen queue list. |
+| Bot comment | Triage per `../references/bugbot-triage.md`: fix with a red-first proof, dismiss with the disproof on the thread, or ask the user. Loop until a pass returns no new real findings. Never churn code to quiet a bot. From the third bot pass on, lean toward dismissing documented patterns. | Same. If the owning PR already merged, the fix is a new PR on top of the stack, appended to the frozen queue list. |
 | CI failure inside the diff | Fix it in the owning commit | Same |
 | CI failure outside the diff | Compare against the base. A stale base reproduces every time; report it as needing a rebase. | Same, and check ancestry: it may come from a parent. |
 | Flake or infrastructure | One fresh build, never a job retry (a retry reuses the stale ref). An identical second failure is not flake; read the logs. | Same |

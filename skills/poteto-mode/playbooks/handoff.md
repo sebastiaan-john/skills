@@ -1,6 +1,6 @@
 ### Handoff
 
-Stop cleanly and leave a note a fresh agent can resume from. For "handoff", "pause", going offline, a harness restart, or imminent context compaction. On "keep going" or "going to bed, keep going", do not pause; that is Autonomous run.
+Stop cleanly and leave a note a fresh agent can resume from. For "handoff", "pause", going offline, a harness restart, or imminent context compaction. "Keep going" or "going to bed, keep going" is Autonomous run, not a pause.
 
 1. Stop at a safe boundary. Finish or back out of the current atomic step, start nothing new, and cancel nested delegates. Do not open a PR or push to pause unless one was already out.
 2. Make the work durable. Commit uncommitted edits as one `wip:` commit on the current branch. If the tree is broken, say so in one line of the commit body.

@@ -5,7 +5,7 @@ description: Audit or rewrite unclear product copy, labels, errors, and instruct
 
 # Clarify
 
-Use this skill to find unclear, confusing, or poorly written interface text and rewrite it. Vague copy creates support tickets and abandonment; specific copy gets users through the task.
+Find unclear interface text and rewrite it so users get through the task.
 
 ## Required Context
 
@@ -40,26 +40,19 @@ For each copy area, decide:
 - Tone: helpful, serious, reassuring, celebratory, apologetic, or neutral.
 - Constraints: length, layout, translation expansion, and screen-reader context.
 
-Good UX writing is usually invisible. Users should understand immediately without noticing the words.
-
 ## Rewrite Rules
 
 - Be specific: `Enter email` becomes `Enter your email address`.
 - Be concise: cut filler, but keep enough context to act.
-- Use active voice: `Save changes`, not `Changes will be saved`.
 - Tell users what to do next, not only what happened.
-- Keep terminology consistent. Do not vary words for variety.
-- Include examples when format expectations are easy to miss.
-- Do not blame users.
-- Do not use humor for errors.
-- Do not use placeholders as the only labels.
-- Do not use vague buttons like `OK`, `Submit`, `Yes`, or `No` when a specific action fits.
+- Describe the problem, not the user's mistake: `This field is required`, not `You made an error`. No humor in errors: users are already blocked.
+- Give every field a persistent label. Placeholders disappear when users type.
 
 ## Common Rewrites
 
 - Error: explain what happened, why if useful, and how to fix it.
-- Form label: name the field clearly; put format examples in hint or placeholder text.
-- Button or CTA: use a specific verb + object, such as `Create account` or `Save changes`.
+- Form label: name the field clearly; put a format example in hint or placeholder text when the format is easy to miss.
+- Button or CTA: use a specific verb + object, such as `Create account` or `Save changes`, instead of `OK`, `Submit`, `Yes`, or `No`.
 - Tooltip/help: answer the implicit question without repeating the label.
 - Empty state: explain why it is empty and offer the next action.
 - Success: confirm what happened and what happens next.
@@ -67,7 +60,7 @@ Good UX writing is usually invisible. Users should understand immediately withou
 - Confirmation: name the exact risky action, consequence, and specific confirm/cancel labels.
 - Navigation: use user-facing domain language, not internal jargon.
 
-For detailed patterns and examples, see [REFERENCE.md](REFERENCE.md).
+For weak/better examples, templates, and rules per string type, plus capitalization, settings, voice, accessibility, and translation, read [REFERENCE.md](REFERENCE.md).
 
 ## Verification
 

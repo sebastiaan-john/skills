@@ -33,7 +33,6 @@ Explain with the concrete object first: it moves, and the viewer already knows w
 - **Change the picture, never swap it.** Show the fix by transforming the existing objects (`Transform`, `ReplacementTransform`, `TransformMatchingShapes`) so the eye follows each piece from old to new.
 - **Focus.** Dim context to about 0.3 opacity rather than removing it. Group with a `Brace` and a label. Name a single element with `Circumscribe`, `Indicate`, or `Flash` as the voice says it.
 - **Camera.** Zoom into the detail that carries the insight with `self.camera.frame.animate.scale(0.7).move_to(point)`, then back out with `scale(1 / 0.7)`. Frame the zoom so no box is cut in half.
-- **Land on the word.** Put `self.cue("word")` before each motion that the narration names, so it starts as the word is spoken.
 - **Text is short.** On-screen text is a label of a few words or an exact identifier. A full sentence appears only to quote a real error message.
 - Establish the rule before showing it broken. One dominant motion at a time. Most `run_time` values sit between 0.6 and 1.6 seconds. Flat fills and strokes only, with no glow, gradients, or 3D tilt.
 

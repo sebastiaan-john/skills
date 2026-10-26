@@ -5,7 +5,7 @@ description: Run explicitly requested parallel coverage, experiments, or indepen
 
 # Swarm
 
-Fan out N parallel workers. They may cover separate slices, race the same brief, or mix both. The parent waits, aggregates, and returns one report.
+Fan out N parallel workers, wait, aggregate, and return one report.
 
 ## Start
 
@@ -30,16 +30,14 @@ Spawn all N workers in one message, in the background, each on the configured en
 
 When a worker must start from a non-default branch, create its worktree or checkout from that branch.
 
-Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence.
+Write each brief to the delegation guide's template and name the exact slice or race arm. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence.
 
 If a worker drops out, proceed with N-1 and note it.
 
 ## Phase C: Aggregate
 
-Read the terminal results. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front. Use first pass, rank all, or best-of. Do not paste raw worker dumps.
-
-Keep a compact result table, one-line evidenced issues, and explicit gaps or dropouts.
+Read the terminal results. For coverage, every required slice needs a result. For a race, apply the selection rule declared up front.
 
 ## Phase D: Report
 
-Return one consolidated in-chat report with the table, issue one-liners, gaps or dropouts, and the race rule when used.
+Return one consolidated in-chat report: a compact result table, one-line evidenced issues, explicit gaps or dropouts, and the race rule when used. Summarize; leave raw worker output out.

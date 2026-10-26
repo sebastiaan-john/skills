@@ -5,28 +5,25 @@ description: Rework a change as if the intended UX and architecture existed from
 
 # Zero Tech Debt
 
-Rework the change from the intended end state, not from the historical path that produced the current patch.
+Rework the change from the intended end state, not from the historical path that produced the current patch. Optimize for the code that should exist, not the smallest diff from the old shape.
 
 ## Steps
 
 1. State the intended end state in one or two sentences.
 
 2. Search for real callers before preserving compatibility.
-   Check external consumers and persisted data as well as in-repo callers. Delete a mode, prop, wrapper, route alias, or fallback when it is no longer needed by the intended contract.
+   Check external consumers and persisted data as well as in-repo callers. Delete a mode, prop, wrapper, route alias, or fallback the intended contract no longer needs, rather than improving it.
 
 3. Reshape around the final product surface.
    Prefer one clear component or flow over mode flags. Split only when it creates an obvious boundary such as state, layout, controls, or domain commands.
 
 4. Move shared rules to one place.
-   Feature flags, permissions, route gating, URL state, and command naming should not be duplicated across pages or hidden in view components.
+   Feature flags, permissions, route gating, URL state, and command naming each live once, outside view components.
 
 5. Verify the intended flow.
    Test the new behavior and any deleted assumptions that affect navigation, permissions, or persisted state.
 
 ## Rules
 
-- Optimize for the code that should exist, not the smallest diff from the old shape.
-- Delete dead compatibility paths instead of making them better.
-- Do not invent a generic framework for one feature.
 - Keep the refactor scoped to what makes the final shape coherent.
 - Prefer names that describe product intent over implementation history.

@@ -1,22 +1,8 @@
 # Clarify Copy Reference
 
-Use this reference when the rewrite needs examples, templates, or a deeper UX-writing pass.
-
-## Core Principle
-
-Clear copy helps users succeed. Unclear copy creates frustration, errors, abandonment, and support tickets. Every interface string should help the user understand one of three things:
-
-- What is this?
-- What happened?
-- What should I do next?
+Examples, templates, and rules per string type. The rules in `SKILL.md` still apply.
 
 ## Error Messages
-
-Error messages should answer:
-
-1. What happened?
-2. Why did it happen, if the reason is useful?
-3. How can the user fix it or continue?
 
 | Situation | Weak | Better |
 | --- | --- | --- |
@@ -38,10 +24,7 @@ Error messages should answer:
 
 ### Error Rules
 
-- Do not blame the user: write `This field is required`, not `You made an error`.
-- Do not use humor. Users are already blocked.
-- Avoid raw codes unless users need them for support.
-- Add examples for strict formats.
+- Show raw codes only when users need them for support.
 - Give a support path when users cannot fix the problem themselves.
 - Phrase hints positively (`Use only letters`, not `Don't use numbers or symbols`) and show them before the mistake, not after.
 - Avoid "we" in errors; it reads as deflection. `Unable to save. Check your connection and try again.` over `We're having trouble saving.`
@@ -58,15 +41,11 @@ Error messages should answer:
 
 ### Form Rules
 
-- Use clear, specific labels.
-- Show format expectations with examples.
 - Explain why you are asking when the reason is not obvious.
 - Put instructions before or near the field they affect.
 - Keep required-field indicators clear and consistent.
 
 ## Buttons And CTAs
-
-Never use vague labels when a specific action is available.
 
 | Weak | Better | Why |
 | --- | --- | --- |
@@ -78,8 +57,6 @@ Never use vague labels when a specific action is available.
 
 ### Button Rules
 
-- Prefer verb + object.
-- Match the user's mental model.
 - For destructive actions, name the destruction.
 - Use counts when useful: `Delete 5 items`, not `Delete selected`.
 - Use `Delete` for permanent removal; `Remove` suggests something may remain recoverable or detached from a list.
@@ -103,12 +80,7 @@ Pick title case or sentence case per element type and apply it to every instance
 | --- | --- |
 | `This is the username field.` | `Choose a username. You can change this later in Settings.` |
 
-Rules:
-
-- Add value; do not repeat the label.
-- Answer the implicit question: what is this, why do you need it, or what happens next?
-- Keep it brief.
-- Link to detailed docs only when the explanation would interrupt the flow.
+Answer what it is, why you need it, or what happens next. Link to detailed docs only when the explanation would interrupt the flow.
 
 ## Empty States
 
@@ -122,20 +94,13 @@ Empty states are onboarding moments:
 | --- | --- |
 | `No items` | `No projects yet. Create your first project to get started.` |
 
-Do not make empty states feel like dead ends.
-
 ## Success Messages
 
 | Weak | Better |
 | --- | --- |
 | `Success` | `Settings saved. Your changes take effect immediately.` |
 
-Rules:
-
-- Confirm what happened.
-- Explain what happens next if relevant.
-- Keep it brief.
-- Match the importance of the moment; celebrate only meaningful wins.
+Match the importance of the moment; celebrate only meaningful wins.
 
 ## Loading States
 
@@ -154,23 +119,11 @@ Keep the in-progress and done strings parallel, so `Saving changes…` resolves 
 | Unavailable | Why, and what unlocks it, beside the control | `Add a payment method to publish` |
 | Partial | Counts for both outcomes | `9 of 12 files uploaded. Retry 3 failed files` |
 
-Rules:
-
-- Say what is happening.
-- Set expectations for long waits.
-- Show progress when possible.
-- Offer a cancel or escape hatch when appropriate.
+Show progress when possible, and offer a cancel or escape hatch when appropriate.
 
 ## Confirmation Dialogs
 
 Most confirmations are design friction. Prefer undo when the risk is low and reversible.
-
-When confirmation is needed:
-
-- Name the exact action.
-- Explain the consequence.
-- Use specific button labels.
-- Avoid `Are you sure?`, `Yes`, and `No`.
 
 | Weak | Better |
 | --- | --- |
@@ -185,12 +138,7 @@ When confirmation is needed:
 | `Things` | `Team members` |
 | `Options` | `Settings` |
 
-Rules:
-
-- Use language users understand.
-- Avoid internal jargon.
-- Make hierarchy clear.
-- Use breadcrumbs, current-location markers, or section labels when they improve information scent.
+Use breadcrumbs, current-location markers, or section labels when they help users tell where they are.
 
 ## Voice And Tone
 
@@ -243,8 +191,7 @@ Rules:
   | List | `new Intl.ListFormat(locale, { type: "conjunction" })` | `Ana, Ben, and Cy` |
 
 - Give translators context about where each string appears.
-- Avoid unexplained abbreviations.
-- Prefer `5 minutes ago` over `5 mins ago`.
+- Spell out abbreviations: `5 minutes ago`, not `5 mins ago`.
 - Keep variables clear and named.
 
 ## Terminology Consistency
@@ -258,24 +205,10 @@ Pick one term and stick with it.
 | `Sign in` / `Log in` / `Enter` | `Sign in` |
 | `Create` / `Add` / `New` | `Create` |
 
-Build a terminology glossary when a product area repeats important nouns and actions. Variety creates confusion.
+Build a terminology glossary when a product area repeats important nouns and actions.
 
 ## Redundancy Check
-
-Say it once, clearly.
 
 - If the heading explains it, the intro may be redundant.
 - If the button is clear, do not explain it again.
 - If the error gives a fix, avoid a second sentence that repeats the same fix.
-
-## Final Review Checklist
-
-- Is the primary message obvious?
-- Is the next action clear?
-- Is the wording specific without being verbose?
-- Does the tone match the user's mental state?
-- Does terminology match nearby UI?
-- Are labels persistent and accessible?
-- Do links and icon buttons make sense without visual context?
-- Will translated copy have enough room?
-- Did you remove jargon, blame, vague buttons, and unnecessary humor?

@@ -31,7 +31,7 @@ A function does not need documentation because it exists, is complex, or has sid
 
 Inspect a lint or type suppression before flagging it. Report what the directive does and any underlying defect separately; removing one can change the build.
 
-For each finding, give the proposed deletion or the shorter wording. Shorten duplicated or overlong documentation without losing useful content. Report a broader refactor idea as a note, not as comment cleanup.
+For each finding, give the proposed deletion or the shorter wording that keeps the useful content. Report a broader refactor idea as a note, not as comment cleanup.
 
 ## Prompt and docs diffs
 

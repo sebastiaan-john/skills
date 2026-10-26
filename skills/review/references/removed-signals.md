@@ -23,7 +23,7 @@ What to look for on the `-` side of a hunk. A row here is a lead, not a finding.
 
 ## Equivalent replacements
 
-These clear the signal. Check for them before reporting, or refactors come back as regressions:
+These clear the signal, so a refactor does not come back as a regression:
 
 - A guard moved to the boundary, a type, or a lint rule that makes the bad input impossible.
 - A test deleted with the behavior it tested, or replaced by one at the interface the change deepened.
