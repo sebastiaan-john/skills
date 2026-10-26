@@ -15,9 +15,10 @@
    - **Scheduling.** The work must happen, but not during the interactive moment. Move it to where nobody is waiting: idle callbacks, a background warmup after boot, precompute before the user arrives, cleanup after the frame commits. Distinct from Lazy (later-when-needed): Scheduling often runs the work *earlier* than the hot moment, or in its shadow. The win is perceived latency, so measure the interactive path, not total work done.
 3. Plan the fix from the trace. Use `architect` for an unresolved structural decision. Implement directly or delegate a bounded slice when useful, using the perf-issue role through `../references/harness.md`; review the diff. Capture a post-fix trace. Verify each attempt before trying the next.
 4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass; flag it.
-5. Cite the measurement in the PR.
-6. Run **Opening a PR**.
+5. Explain the number before reporting it. Ask "why not double?" and name what bounds the result (a core, a lock, the disk, the network, the load generator) from a profile or counters taken during the run. Rule out errors, skipped or cached work, code that never ran, an untuned comparison side, and noise. Report the run count and spread with the number.
+6. Cite the measurement in the PR.
+7. Run **Opening a PR**.
 
 For sustained improvement against a metric, loop this playbook with one commit per accepted win and a `show-me-your-work` row per attempt.
 
-**Reply:** baseline number, post-fix number, delta, artifact path.
+**Reply:** baseline number, post-fix number, delta, what bounds it, run count and spread, artifact path.

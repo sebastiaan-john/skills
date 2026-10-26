@@ -14,6 +14,8 @@ Role choices live in `~/.agents/pstack-models.md` (installed from the skills rep
 - `inherit`: the parent's model, with no override.
 - An optional effort suffix, `claude:opus(high)` or `codex:gpt-6.1-sol(xhigh)`, sets the reasoning level when the harness exposes one for that model. Without a suffix the harness default applies.
 
+Start each spawn from the role's line, then size the effort to the job: one step up for the hardest or subtlest work, one or two down for routine slices such as a mechanical edit or a file search. Change only the effort, never the family the role names, so a panel stays diverse.
+
 Resolve an engine through the harness's capability listing before choosing a path: `claude:` to its Claude provider, `codex:` to its Codex provider, the model matched against what the listing shows. T3 ships built-in provider instances that do not appear in its settings file, so never assume an engine is missing. When no listed provider serves the engine, continue with what is available and say so; a same-model fallback is not cross-model validation. Report the resolved model when the harness returns it, and avoid duplicate resolved models in a cross-model panel unless repeated attempts were requested.
 
 ## Native delegation
