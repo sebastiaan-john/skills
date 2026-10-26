@@ -479,4 +479,22 @@ describe("polling deadline sleeps", () => {
     expect(sleeps).toEqual([60]);
   });
 
+  it("reports a failed query from a status-only read without retrying", async () => {
+    const sleeps: number[] = [];
+    const result = await runSimple({
+      dependencies: {
+        reader: fakeReader({ fastPath: { kind: "checks", checks: [] } }),
+        clock: {
+          now: () => 0,
+          observedAt: () => "2026-07-26T00:00:00.000Z",
+          async sleep(seconds) { sleeps.push(seconds); },
+        },
+        emit() {},
+      },
+      contexts: [context(1)], mode: "single", statusOnly: true,
+      options,
+    });
+    expect(result).toMatchObject({ kind: "BLOCKER", exitCode: 7, blocker: { kind: "status-query", failures: 1 } });
+    expect(sleeps).toEqual([]);
+  });
 });

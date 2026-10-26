@@ -428,6 +428,10 @@ export async function runSimple(args: {
   readonly options: T.PollingOptions;
 }): Promise<T.TerminalVerdict> {
   const stamp = verdictFactory(args.dependencies.clock, args.mode);
+  // A one-shot status read reports a failed query instead of retrying it.
+  const options = args.statusOnly
+    ? { ...args.options, maxQueryErrors: 1 }
+    : args.options;
   const step = async (): Promise<StepResult<T.TerminalVerdict>> => {
     const rows: T.PrSnapshot[] = [];
     for (const context of args.contexts)
@@ -518,7 +522,7 @@ export async function runSimple(args: {
   };
   return pollUntilTerminal({
     dependencies: args.dependencies,
-    options: args.options,
+    options,
     stamp,
     step,
   });
