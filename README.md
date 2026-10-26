@@ -14,6 +14,7 @@ Personal skills, agent definitions, and shared instructions for Claude Code, Cod
 | `skills/<name>/references/` | Supporting material read only when the task needs it. |
 | `agents/` | The pstack implementation delegate. |
 | `install.sh`, `tests/` | Installer and its isolated tests. |
+| `LICENSE` | MIT license for this repository. |
 | `LICENSES.md` | Attribution for skills adapted from other authors. |
 
 ## Install
@@ -25,6 +26,8 @@ SKILLS_INSTALL_ROOT=/tmp/stage ./install.sh   # stage without touching ~
 ```
 
 Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and `~/.codex/skills`. T3 Code's Claude provider reads `~/.claude/skills`, not `~/.agents/skills`, so the links are what make the skills visible there. Instructions land in `~/.agents/AGENTS.md` and `~/.agents/CLAUDE.md`, linked from `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`. The installer records the names it owns in `~/.agents/.skills-repo-owned`; `--prune` removes only names it recorded earlier and no longer provides, and leaves skills claimed in `.skill-lock.json` alone. Start a new harness session after installing.
+
+`AGENTS.md` and `CLAUDE.md` are my own working agreement, written in the first person. Installing them makes them your global instructions and moves any existing `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md` to `.bak`. Fork the repo and rewrite both files first, or copy only the skills you want from `skills/`.
 
 ## The stack
 

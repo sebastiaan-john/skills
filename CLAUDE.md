@@ -10,6 +10,6 @@ Computer use that needs Codex's browser or GUI runs as a Codex delegate with a s
 
 When you need a browser yourself, use the `browse` CLI (Browserbase) with the `browse` skill loaded. Never use the Claude Code web/Chrome integration. Inside T3 Code, the `preview_*` tools are the browser; use them first and fall back to `browse` only when they are absent or report unsupported.
 
-- `BROWSERBASE_API_KEY` is set, so the CLI defaults to remote. Pass `--local` for dev servers and trusted sites; reserve `--remote` for protected sites, CAPTCHAs, or proxies.
+- With `BROWSERBASE_API_KEY` set, the CLI defaults to remote. Pass `--local` for dev servers and trusted sites; reserve `--remote` for protected sites, CAPTCHAs, or proxies.
 - Prefer `browse snapshot` over screenshots. Use a named `--session <name>` per task and `browse stop --session <name>` when done.
 - For plain page reads or web search, `browse cloud fetch <url>` and `browse cloud search` beat driving a browser.
