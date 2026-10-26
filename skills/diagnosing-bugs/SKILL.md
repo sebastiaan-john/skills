@@ -86,6 +86,8 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
 
+When the bug appears only after a restart, rank stale persistent state first: config files, caches, lock files, serialized state. If clearing it restores the behavior, the fix validates that state on load.
+
 **Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Proceed with your ranking without waiting if the user is away.
 
 ## Phase 4: Instrument

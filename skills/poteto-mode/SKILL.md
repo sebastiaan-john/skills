@@ -12,7 +12,7 @@ Own the requested outcome from investigation through delivery. Pick the matching
 - Implementation ends at a merge-ready PR against the repo's integration branch. A request for local changes, a sketch, an assessment, or another stopping point replaces that default. Shipping defines what a named merge covers.
 - For multi-step work, keep a short task-specific plan with the gates that matter.
 - Use `architect` when a consequential structural decision is unresolved, and `arena` when competing designs can answer a real comparison question.
-- Verify each coherent unit on its surface with the project's existing checks before starting the next. If none exist, build the smallest useful check.
+- Verify each coherent unit on its surface with the project's existing checks before starting the next. If none exist, build the smallest useful check. When a check passes, stop repeating it until a new change or new evidence calls for it. When a check fails, confirm the observation method (right build, right target, a harness that can see the result) before changing code.
 - Drive user-facing behavior through the project's verification skill (`verify-<app>`) when one exists, and add or update the feature map's file for a feature the change adds or alters, in the same change. With no such skill, propose `create-verification-skill` the second time you drive the same surface by hand.
 - Before delivering implementation work, including a local result, run `review` in fix mode. Prototype, investigation, and sketch results skip it.
 - Read `references/harness.md` before spawning a delegate: it owns model routing, the brief, and isolation. Treat model agreement as a lead to check.

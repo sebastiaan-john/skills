@@ -30,9 +30,11 @@ Pick the target per command: `--local`, `--local --headed`, `--remote`, `--remot
 - `--verified` and `--proxies` apply only to `--remote`. `--verified` needs a Browserbase Scale plan. `browse open <url> --remote --verified --proxies` keeps the session identity, so `browse status` and `browse doctor` report the session ID and live-view URL. Use `browse cloud sessions create` plus `--cdp` only for options `open` lacks (region, keep-alive, contexts, a full `--stdin` body).
 - A running session keeps its mode. `--headed`, `--verified`, and `--proxies` are sticky: a conflicting flag on a running session fails until you `browse stop --session <name>` or use another session.
 
+Use `--local` for dev servers, localhost, and trusted sites; reserve `--remote` for protected sites, CAPTCHAs, and proxies. Prefer `browse snapshot` over screenshots.
+
 ## Sessions
 
-Every browser command takes `--session <name>` (`-s`). `BROWSE_SESSION` sets the default, and commands with neither share the `default` session, so parallel tasks without a name overwrite each other's active page. If `BROWSE_SESSION` is already set, every command already targets it: pass `--session` only to deliberately target a different session.
+Give each task its own `--session <name>` and `browse stop --session <name>` when done. Every browser command takes `--session <name>` (`-s`). `BROWSE_SESSION` sets the default, and commands with neither share the `default` session, so parallel tasks without a name overwrite each other's active page. If `BROWSE_SESSION` is already set, every command already targets it: pass `--session` only to deliberately target a different session.
 
 ## Workflow
 
@@ -55,6 +57,8 @@ Command gotchas:
 - `browse doctor --json` gives structured diagnostics for another agent or CI.
 
 ## Cloud APIs
+
+For a plain page read or a web search, `browse cloud fetch` and `browse cloud search` beat driving a browser.
 
 - `browse cloud fetch <url>` returns markdown by default. `--format raw` returns the original body; `--format json --schema <schema>` extracts structured data.
 - `browse cloud search "<query>"` returns web search results.
@@ -83,7 +87,7 @@ browse skills add yelp.com/extract-reviews-2ikb22
 
 ## Troubleshooting
 
-- Same command fails twice with the same error: stop. Init failures are cached for several seconds, so instant retries return the same error. Run `browse doctor --json`, then change approach: fix the key, switch `--local`/`--remote`, or `browse stop --force` and start fresh.
+- Never retry a failing command unchanged. Init failures are cached for several seconds, so instant retries return the same error. Run `browse doctor --json`, then change approach: fix the key, switch `--local`/`--remote`, or `browse stop --force` and start fresh.
 - "No active page": run `browse status --session <name>`, then `browse open <url> --session <name>` or `browse tab new <url> --session <name>`. Use `browse stop --force` if the daemon is stale.
 - 401 Unauthorized on a driver command: the set `BROWSERBASE_API_KEY` made it remote. Fix the key at https://browserbase.com/settings, unset it, or pass `--local`.
 - Remote command fails: check `BROWSERBASE_API_KEY` with `browse cloud projects list`.
