@@ -9,7 +9,7 @@ Examples, templates, and rules per string type. The rules in `SKILL.md` still ap
 | Permission denied | `Error 403: Forbidden` | `You don't have permission to view this page. Contact your admin for access.` |
 | Generic validation | `Invalid input` | `Email addresses need an @ symbol. Try: name@example.com.` |
 | Required field | `Required` | `Enter your email address.` |
-| Network issue | `Request failed` | `We couldn't reach the server. Check your connection and try again.` |
+| Network issue | `Request failed` | `Couldn't reach the server. Check your connection and try again.` |
 | Server issue | `System error encountered` | `Something went wrong on our end. Try again in a few minutes.` |
 
 ### Templates
@@ -19,7 +19,7 @@ Examples, templates, and rules per string type. The rules in `SKILL.md` still ap
 | Format error | `[Field] needs to be [format]. Example: [example].` |
 | Missing required field | `Enter [what is missing].` |
 | Permission denied | `You don't have access to [thing]. [What to do instead].` |
-| Network error | `We couldn't reach [thing]. Check your connection and [action].` |
+| Network error | `Couldn't reach [thing]. Check your connection and [action].` |
 | Server error | `Something went wrong on our end. We're looking into it. [Alternative action].` |
 
 ### Error Rules
@@ -27,7 +27,9 @@ Examples, templates, and rules per string type. The rules in `SKILL.md` still ap
 - Show raw codes only when users need them for support.
 - Give a support path when users cannot fix the problem themselves.
 - Phrase hints positively (`Use only letters`, not `Don't use numbers or symbols`) and show them before the mistake, not after.
-- Avoid "we" in errors; it reads as deflection. `Unable to save. Check your connection and try again.` over `We're having trouble saving.`
+- Use "we" only when the product caused the failure: `Something went wrong on our end`. Elsewhere it reads as deflection: `Unable to save. Check your connection and try again.` over `We're having trouble saving.`
+- End with the action the user can take. The last line is the one people act on.
+- Name who or what resolves a permission or plan denial: an owner, an admin, a team switch, a settings page, an upgrade, or support.
 - When the same error keeps firing, redesign the interaction instead of rewording the message.
 - Cut `Please` from routine instructions and `successfully` from confirmations: `Changes saved`, not `Changes saved successfully`.
 
@@ -44,6 +46,7 @@ Examples, templates, and rules per string type. The rules in `SKILL.md` still ap
 - Explain why you are asking when the reason is not obvious.
 - Put instructions before or near the field they affect.
 - Keep required-field indicators clear and consistent.
+- A prompt asks for one concrete decision: `Which team?`, not a question that bundles several.
 
 ## Buttons And CTAs
 
@@ -57,9 +60,10 @@ Examples, templates, and rules per string type. The rules in `SKILL.md` still ap
 
 ### Button Rules
 
+- Name the object the action changes: `Connect your GitHub account`, not `Connect your account`.
 - For destructive actions, name the destruction.
 - Use counts when useful: `Delete 5 items`, not `Delete selected`.
-- Use `Delete` for permanent removal; `Remove` suggests something may remain recoverable or detached from a list.
+- Match the verb to the mutation, and reuse it in the confirmation and the result: `Create` makes a new resource, `Add` attaches an existing one, `Remove` detaches without destroying data, `Delete` destroys permanently, `Disconnect` ends an integration, and `Revoke` cancels a credential.
 - A confirmation button repeats the consequence, so the dialog is answerable without reading the body: `Delete project` and `Cancel`.
 - One vocabulary per flow: `Get started` to enter, `Continue` or `Next` (pick one) to advance, `Done` to finish. Synonyms make users wonder whether the buttons differ.
 - Match the input device: `tap` on touch, `click` with a pointer, `select` when both are possible.
@@ -119,7 +123,7 @@ Keep the in-progress and done strings parallel, so `Saving changes…` resolves 
 | Unavailable | Why, and what unlocks it, beside the control | `Add a payment method to publish` |
 | Partial | Counts for both outcomes | `9 of 12 files uploaded. Retry 3 failed files` |
 
-Show progress when possible, and offer a cancel or escape hatch when appropriate.
+Progress text describes the phase happening now, not a result that may still fail. Show progress when possible, and offer a cancel or escape hatch when appropriate.
 
 ## Confirmation Dialogs
 
@@ -203,7 +207,6 @@ Pick one term and stick with it.
 | `Delete` / `Remove` / `Trash` | `Delete` |
 | `Settings` / `Preferences` / `Options` | `Settings` |
 | `Sign in` / `Log in` / `Enter` | `Sign in` |
-| `Create` / `Add` / `New` | `Create` |
 
 Build a terminology glossary when a product area repeats important nouns and actions.
 

@@ -17,13 +17,14 @@ Craft over decoration: every detail serves the user. How often someone meets a d
 | Audit a codebase and plan fixes | `references/review.md` part 2 |
 | Propose new motion | `references/review.md` part 3, with values from `references/motion.md` |
 | Name an effect | `references/vocabulary.md` |
+| Labels, errors, empty states, and other product copy | the `clarify` skill |
 | Landing page or portfolio | `references/landing-pages.md` |
 | Build from a Figma file or a design image | `references/build-design.md`, then `references/baseline.md` |
 | Color system, tokens, palette, contrast | `references/color.md` |
 | Gestures and drag | `references/gestures.md`, then `references/motion.md` |
 | Accessibility and metadata | `references/baseline.md`, `references/details/accessibility.md` |
 
-`references/details/` holds seven chapters: typography, motion, design, interactivity, accessibility, copywriting, easter-egg. Load only the ones that match the surface, and cite rules by ID (`motion-11`, `accessibility-3`). Every motion value lives in `references/motion.md`.
+`references/details/` holds six chapters: typography, motion, design, interactivity, accessibility, easter-egg. Load only the ones that match the surface, and cite rules by ID (`motion-11`, `accessibility-3`). Every motion value lives in `references/motion.md`.
 
 ## Rules for every task
 

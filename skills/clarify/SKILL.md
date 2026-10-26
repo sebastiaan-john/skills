@@ -5,7 +5,7 @@ description: Audit or rewrite unclear product copy, labels, errors, and instruct
 
 # Clarify
 
-Find unclear interface text and rewrite it so users get through the task.
+Find unclear interface text and rewrite it so users get through the task. Leave machine contracts (API payloads, enum values, config keys, logs, parseable output) and user-generated content exactly as they are.
 
 ## Required Context
 
