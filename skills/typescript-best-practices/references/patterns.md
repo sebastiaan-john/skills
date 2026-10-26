@@ -1,6 +1,6 @@
 # TypeScript patterns
 
-Code examples for each rule in `SKILL.md`. The underlying principles are language-agnostic; see the **type-system-discipline** and **boundary-discipline** principles (`~/.agents/skills/poteto-mode/references/principles/`).
+Code examples for each rule in `SKILL.md`.
 
 ## Branded types
 

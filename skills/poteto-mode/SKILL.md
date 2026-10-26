@@ -30,7 +30,7 @@ Apply `unslop` to every reply, comment, and agent instruction. Lead with the res
 
 ## Playbooks
 
-Select the narrowest match. `references/principles/README.md` holds optional rationale; `references/dependencies.md` covers optional tools and fallbacks.
+Select the narrowest match.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z. `playbooks/investigation.md`.
 - **Bug fix.** Reproduce, find the cause, fix with runtime evidence. `playbooks/bug-fix.md`.
