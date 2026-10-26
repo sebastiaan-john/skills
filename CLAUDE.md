@@ -8,4 +8,4 @@ Computer use that needs Codex's browser or GUI runs as a Codex delegate with a s
 
 ## Browser
 
-When you need a browser yourself, use the `browse` CLI (Browserbase) with the `browse` skill loaded. Never use the Claude Code web/Chrome integration. Inside T3 Code, the `preview_*` tools are the browser; use them first and fall back to `browse` only when they are absent or report unsupported.
+Never use the Claude Code web/Chrome integration. `AGENTS.md` (Proof) says which browser to use.

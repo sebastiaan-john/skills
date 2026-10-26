@@ -76,6 +76,7 @@ interface RawOptions {
   readonly timeout: number;
   readonly maxQueryErrors: number;
   readonly statusOnly: boolean;
+  readonly once: boolean;
   readonly allowDraft: boolean;
   readonly pretty: boolean;
 }
@@ -104,7 +105,7 @@ export function parseArgs(
     )
     .option(
       "--stack-prs <n,...>",
-      "frozen bottom-to-top queue (queued mode only)",
+      "frozen bottom-to-top stack list (stack or queued mode)",
       stackPrList
     )
     .option("--interval <seconds>", "poll interval", positiveNumber, 60)
@@ -127,12 +128,17 @@ export function parseArgs(
       5
     )
     .option("--status-only", "print one status table and exit 0", false)
+    .option(
+      "--once",
+      "classify one read and exit; still-pending work reports TIMEOUT",
+      false
+    )
     .option("--allow-draft", "do not treat a draft as a merge gate", false)
     .option("--pretty", "render human text instead of JSON", false);
   program.parse(argv, { from: "user" });
   const raw = program.opts<RawOptions>();
-  if (raw.stackPrs !== undefined && !raw.queuedStack)
-    program.error("error: --stack-prs requires --queued-stack");
+  if (raw.stackPrs !== undefined && !raw.queuedStack && !raw.stack)
+    program.error("error: --stack-prs requires --stack or --queued-stack");
   return {
     owner: raw.owner ?? null,
     repo: raw.repo ?? null,
@@ -147,6 +153,7 @@ export function parseArgs(
       timeout: raw.timeout,
       maxQueryErrors: raw.maxQueryErrors,
       allowDraft: raw.allowDraft,
+      once: raw.once,
     },
   };
 }

@@ -1,6 +1,6 @@
 # Delegation guide
 
-Use the tools the current harness injects, and treat its own instructions as the contract for delegation, isolation, PR watching, and scheduling. Those tools change with every T3 nightly, so this file names no tool argument.
+This stack runs in T3 Code, under its Claude or Codex provider. T3's own orchestration instructions are the contract for delegation, isolation, PR watching, and scheduling. Those tools change with every T3 nightly, so this file names no tool argument.
 
 ## Model routing
 
@@ -12,15 +12,16 @@ Role choices live in `~/.agents/pstack-models.md` (installed from the skills rep
 
 - `claude:<model>` or `codex:<model>`: the provider and a model it lists.
 - `inherit`: the parent's model, with no override.
+- `other`: the provider the lead is not on, GPT-6.1 Sol under a Claude lead and Opus 5.5 under a Codex lead.
 - An optional effort suffix, `claude:opus(high)` or `codex:gpt-6.1-sol(xhigh)`, sets the reasoning level when the harness exposes one for that model. Without a suffix the harness default applies.
 
 Start each spawn from the role's line, then size the effort to the job: one step up for the hardest or subtlest work, one or two down for routine slices such as a mechanical edit or a file search. Change only the effort, never the family the role names, so a panel stays diverse.
 
-Resolve an engine through the harness's capability listing before choosing a path: `claude:` to its Claude provider, `codex:` to its Codex provider, the model matched against what the listing shows. T3 ships built-in provider instances that do not appear in its settings file, so never assume an engine is missing. When no listed provider serves the engine, continue with what is available and say so; a same-model fallback is not cross-model validation. Report the resolved model when the harness returns it, and avoid duplicate resolved models in a cross-model panel unless repeated attempts were requested.
+Resolve an engine through the harness's capability listing before choosing a path: `claude:` to its Claude provider, `codex:` to its Codex provider, the model matched against what the listing shows. T3 ships built-in provider instances that do not appear in its settings file, so never assume an engine is missing. When no listed provider serves the engine, say so and substitute another model only when the user agrees, as T3 requires. Report the resolved model when the harness returns it, and avoid duplicate resolved models in a cross-model panel unless repeated attempts were requested.
 
 ## Native delegation
 
-Prefer the harness's own delegate for every child, including same-provider work; use a provider's native subagent only when the harness says it supports the chosen model. Give read-only work the narrowest permissions that still allow the evidence reads. Run independent work concurrently and keep doing lead work.
+Choose between a native subagent and T3's `delegate_task` as T3's instructions say: another provider's model always goes through `delegate_task`. Give read-only work the narrowest permissions that still allow the evidence reads. Run independent work concurrently and keep doing lead work.
 
 Every brief stands alone, because a delegate sees only the brief and cannot ask you a question. Size it to the unit: a one-command slice gets a paragraph, a real slice gets every field.
 
@@ -43,10 +44,10 @@ A delegate that neither writes nor launches the app needs no isolation. Parallel
 
 ## Watching and scheduling
 
-Arm the harness's PR watcher or scheduler and end the turn; the wake is the harness's job, and a wake is news, not a decision. The `watch-pr` script in this skill is for a harness without a PR watcher. A detached shell process does not survive the host exiting, and a shell job never guarantees a later wakeup.
+Arm T3's PR watcher, background wait, or scheduled task and end the turn; the wake is T3's job, and a wake is news, not a decision. After each PR wake, classify readiness with `../scripts/watch-pr/watch-pr --pr <n> --once` (Babysit has the stack form): T3 reports that something changed, the script reports whether the PR is ready and what blocks it. Pass `--once` or `--status-only` every time; without either, the script polls, which T3 forbids. When a scheduled task or watch has done its job, delete or unwatch it.
 
 ## Agents
 
-`poteto-agent` is the wrapper for a substantial implementation slice that needs the shared pstack contract; a bounded helper does not need it. Use the installed agent type when the harness exposes it, otherwise pass the definition as task context with matching permissions.
+`poteto-agent` is the wrapper for a substantial implementation slice that needs the shared pstack contract; a bounded helper does not need it. Use the installed agent type when the spawning tool can select it; otherwise, including any `delegate_task` child, pass the definition as task context with matching permissions.
 
 The lead checks important findings and integrated behavior and owns final delivery unless assigned otherwise. Parent and child never run competing PR loops.

@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a diff, PR, or working tree, including React and TypeScript code, by sending one focused subagent per review lane; fix findings when asked and add a cross-model panel for risky changes.
+description: Review a diff, PR, or working tree, including React and TypeScript code, by sending one focused subagent per review lane; fix findings when asked and add the lead's own model as a panel for risky changes.
 ---
 
 # Review
@@ -46,9 +46,9 @@ When the diff is small enough to hold whole, roughly under 50 changed lines in o
 
 ## 3. Fan out
 
-Spawn every picked lane at once, in the background and read-only, on the `review lanes` engine from `~/.agents/pstack-models.md`, each with a prompt built from `references/lane-brief.md`. The brief goes in the prompt. When lanes share it through a file instead, write the file with the Write tool, outside the repository and outside `/tmp` (which is cleaned between days), and spawn only after the write has returned; a shell heredoc can be refused by a repository hook, and lanes spawned in the same turn start without the brief. When the `ui` or `break` lane must launch the app, it stays in the thread's worktree. When the harness cannot spawn subagents, review inline lane by lane and say so. While lanes run, read the diff yourself so you can judge what comes back.
+Spawn every picked lane at once and read-only, on the `review lanes` engine from `~/.agents/pstack-models.md` (by default `other`, the provider the lead is not on, through T3's `delegate_task`), each with a prompt built from `references/lane-brief.md`. The brief goes in the prompt. When lanes share it through a file instead, write the file with the Write tool, outside the repository and outside `/tmp` (which is cleaned between days), and spawn only after the write has returned; a shell heredoc can be refused by a repository hook, and lanes spawned in the same turn start without the brief. When the `ui` or `break` lane must launch the app, it stays in the thread's worktree. While lanes run, read the diff yourself so you can judge what comes back.
 
-With `panel`, each lane except `ui` and `break` also runs once per panel engine through the harness's own delegate. Establish through its capability listing that it can run the engine; when it cannot, skip that engine and say so. The engines are the `review panel` line in `~/.agents/pstack-models.md`; without it, GPT-6.1 Sol under a Claude lead and Opus 5.5 under a Codex lead.
+With `panel`, each lane except `ui` and `break` also runs once per panel engine, so a risky change gets both model families. Establish through T3's capability listing that it can run each engine; when it cannot, skip that engine and say so. The engines are the `review panel` line in `~/.agents/pstack-models.md`; without it, the lead's own model.
 
 ## 4. Judge
 
