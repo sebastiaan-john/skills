@@ -1,6 +1,6 @@
 # Skills
 
-Personal skills, agent definitions, and shared instructions for Claude Code, Codex, and T3 Code. One entry point for implementation (`poteto-mode`), one skill per distinct job, and no two skills competing for the same trigger.
+Personal skills, agent definitions, and shared instructions for T3 Code and its Claude and Codex providers. One entry point for implementation (`poteto-mode`), one skill per distinct job, and no two skills competing for the same trigger.
 
 ## Layout
 
@@ -44,15 +44,15 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, build from a design) |
 | Writing | `unslop`, `technical-writing`, `clarify`, `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
 | Language and framework | `typescript-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns` (rule sources; `review`'s `react` lane applies them to diffs) |
-| Tools and config | `browse`, `wizard` (bash walkthrough for steps only a human can do), `setup-pstack`, `reflect` |
+| Tools and config | `browse` (local headless browser for proof screenshots), `wizard` (bash walkthrough for steps only a human can do), `setup-pstack`, `reflect` |
 
 Project-specific skills (Clerk, a repo's verification skill) belong in that project's `.claude/skills`, not here.
 
 ## Models
 
-The lead is the model the session started on and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run Opus 5.5 under Claude and GPT-6.1 Sol under Codex and the lead plans, reviews each diff, and verifies. Fable 5.1 and GPT-6 Astra are reserved for a final-verdict seat such as the arena cross-judge. `skills/poteto-mode/references/harness.md` has the routing and the isolation rule; the repo's `pstack-models.md` (installed to `~/.agents/`) holds the per-role choices, managed by `setup-pstack`.
+The lead is the model the session started on and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run Opus 5.5 under Claude and GPT-6.1 Sol under Codex and the lead plans, reviews each diff, and verifies. Fable 5.1 and GPT-6 Astra are reserved for a final-verdict seat such as the arena cross-judge. `skills/poteto-mode/references/harness.md` has the routing and the isolation rule; the repo's `pstack-models.md` (installed to `~/.agents/`) holds the per-role choices, managed by `setup-pstack`. Review lanes run on the provider the lead is not on, so GPT-6.1 Sol reviews what Opus wrote and the reverse; `review panel` adds the lead's own model for risky changes.
 
-Inside T3 Code, agents use its `preview_*` browser tools. Elsewhere, Claude Code uses Browserbase through `browse` and Codex uses its native browser.
+`AGENTS.md` (Proof) sets the browser policy: `browse` runs a local headless Chrome, and nothing here uses Browserbase's cloud.
 
 ## Editing
 

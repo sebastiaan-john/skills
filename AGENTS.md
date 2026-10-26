@@ -26,7 +26,7 @@ I'm Sebastiaan. I like building complex things as simply as possible.
 Done means observed, not inferred. Accepted forms:
 
 - The real flow driven end to end with real inputs and providers, at the volume the change affects (several inputs, not one).
-- For anything user-visible, a screenshot of the changed surface, and when a production version exists, the same view side by side against production.
+- For anything user-visible, a screenshot of the changed surface, and when a production version exists, the same view side by side against production. Take it through the project's verification skill (`verify-<app>`), or `browse --local` with the `browse` skill when there is none. T3's `preview_*` tools are for browser work I ask for or a page I name, not for checking your own change.
 - For an experiment, one artifact (grid, contact sheet, table) that shows original, current production, and the candidate for every input.
 
 "Checks pass" and a delegate's self-report are not proof. If a form of proof is unavailable, say which and why before reporting the work as done.
