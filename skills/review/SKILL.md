@@ -60,7 +60,7 @@ Apply `references/lead-judgment.md`. Merge duplicates across lanes, verify each 
 
 ## 5. Fix
 
-In fix mode, work on the target's own branch; for a named PR, check out its head branch, in an isolated worktree when the current tree holds other work. Apply verified Act on findings and the Consider findings worth their cost that stay inside the change's intent. A proposal that grows the scope goes in the report as a decision for the user. No refactor is too big when the evidence supports it, and no shim survives when a real fix is possible. Rerun the relevant checks and the real feature path.
+In fix mode, work on the target's own branch; for a named PR, check out its head branch, in an isolated worktree when the current tree holds other work. Apply verified Act on findings and the Consider findings worth their cost that stay inside the change's intent. A proposal that grows the scope goes in the report as a decision for the user. Fix at the cause; no shim survives when a real fix is possible. Keep the diff sized to the change's goal: record its changed-line count before the first pass and after the last, report both, and when review grew it, cut before adding more. Decline nits, guards for states that cannot occur, and tests that protect nothing. Rerun the relevant checks and the real feature path.
 
 The loop:
 
