@@ -47,7 +47,8 @@ Done means observed, not inferred. Accepted forms:
 ## Visual work
 
 - Before substantial UI, layout, or product-copy implementation, gather references (Mobbin, and the product's named competitors) and build distinct static mocks with realistic data in an isolated artifact directory. Wait for my pick. The approved mock is the spec: before reporting the implementation, compare it to the mock region by region and name every deviation.
-- Show mocks and screenshots at a URL I can open from where I am. On a remote machine a localhost link is not a deliverable; upload to the project's bucket or another reachable host. Publish only where hosting is already authorized.
+- In a T3 reply, embed each mock, screenshot, or video as `![alt](/absolute/path.png)`. T3 serves the file to whatever device I read on, so it needs no upload. Write every space in the path as `%20` (`/path/to/my%20folder/screenshot.png`). A literal space ends the Markdown link, and I see raw text instead of the image.
+- Outside a T3 reply (PR descriptions, Linear, Slack) and for a running mock, give a URL I can open from where I am. A local path or localhost link is not a deliverable there; upload to the project's bucket or another reachable host. Publish only where hosting is already authorized.
 - Information density, minimal copy, no decorative card or pill chrome, no light-gray subtitle lines above sections.
 - Loading indicators spin and hold still under reduced motion. Muted decorative video loops play without a per-tile pause control and rest on their first frame under reduced motion. Respect reduced motion.
 - Never change production or daily-driver build and preview channels without explicit authorization.
