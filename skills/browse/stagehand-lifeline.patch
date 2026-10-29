@@ -1,0 +1,36 @@
+--- index.mjs
++++ index.mjs
+@@ -4687,6 +4687,7 @@
+ 			env: dependencies.env
+ 		});
+ 		const monitor = monitorChromeProcess(child);
++		if (dependencies.platform !== "win32") bindChromeToProcessLifetime(child, monitor);
+ 		close = memoizedChromeClose(child, monitor, userDataDir, removeProfile, dependencies);
+ 		await abortable(monitor.spawned, signal);
+ 		const cdpUrl = `http://127.0.0.1:${port}`;
+@@ -4863,6 +4864,25 @@
+ }
+ function shouldDisableSandbox(options, dependencies) {
+ 	return Boolean(dependencies.env.CI) || options.chromiumSandbox === false || dependencies.platform === "linux" && dependencies.getuid?.() === 0;
++}
++/**
++* Chrome runs detached in its own process group, so it outlives this process
++* after SIGKILL, SIGHUP, or a crash. A shell in another group blocks reading a
++* pipe whose write end only this process holds; when this process exits for any
++* reason the pipe closes and the shell kills Chrome's group. The shell is killed
++* as soon as Chrome exits, so it never signals a reused group id.
++*/
++function bindChromeToProcessLifetime(child, monitor) {
++	if (child.pid === void 0) return;
++	const lifeline = spawn("/bin/sh", ["-c", "read _; kill -KILL -- -\"$1\"", "stagehand-chrome-lifeline", String(child.pid)], {
++		detached: true,
++		stdio: ["pipe", "ignore", "ignore"]
++	});
++	lifeline.once("error", () => {});
++	lifeline.stdin.once("error", () => {});
++	lifeline.unref();
++	lifeline.stdin.unref();
++	monitor.exited.then(() => lifeline.kill("SIGKILL"));
+ }
+ function monitorChromeProcess(child) {
+ 	let currentExit;
