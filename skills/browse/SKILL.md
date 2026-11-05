@@ -1,7 +1,7 @@
 ---
 name: browse
 description: Drive a local headless browser through the browse CLI to check your own UI change or read a page, where T3's preview tools are off limits.
-compatibility: "Requires the browse CLI (`npm install -g browse`) with `stagehand-lifeline.patch` applied, and Chrome or Chromium on the machine."
+compatibility: "Requires the browse CLI (`npm install -g browse`) with `stagehand-lifeline.patch` and `daemon-idle-timeout.patch` applied, and Chrome or Chromium on the machine."
 license: MIT
 allowed-tools: Bash
 ---
@@ -16,7 +16,9 @@ Pass `--local` on every command that opens a page. A set `BROWSERBASE_API_KEY` m
 
 ## Sessions
 
-Give each task its own `--session <name>` (`-s`) and `browse stop --session <name>` when done, including after a failed `open`. Each session is a background daemon with no idle timeout, so a forgotten one holds its Chrome until someone stops it. Commands without a session share `default`, so parallel tasks overwrite each other's page. If `BROWSE_SESSION` is set, every command already targets it.
+Give each task one `--session <name>` (`-s`) and reuse it for every page the task visits; never open a session per page. Run `browse stop --session <name>` when the task ends, on failure as well as success, including after a failed `open`. Commands without a session share `default`, so parallel tasks overwrite each other's page. If `BROWSE_SESSION` is set, every command already targets it.
+
+Each session is a daemon plus a headless Chrome (typically 300 MB to 1.5 GB of RAM, and a hung renderer can peg a core). With `daemon-idle-timeout.patch` applied, a daemon exits after 30 min without a command. Keep concurrent sessions low and reopen a session if it has timed out instead of assuming it survived.
 
 ## Workflow
 
@@ -34,15 +36,20 @@ browse stop --session settings-check
 - `--headed` is sticky for a running session; stop it before switching.
 - `browse tab close` refuses to close the last tab.
 
-## Chrome lifeline patch
+## Patches
 
-Stagehand starts Chrome in its own process group and closes it only on `browse stop`, SIGTERM, or SIGINT. A daemon that crashes or gets SIGKILL or SIGHUP leaves its Chrome running for good. `stagehand-lifeline.patch` in this skill fixes that: Chrome now exits when its daemon does, however the daemon dies. Do not upgrade `browse` because of its update notice. After anyone reinstalls it, reapply the patch:
+Two patches in this skill fix session lifetime in browse (verified on 0.11.2 and 0.11.3). Before upgrading, check that both still apply with `patch -N --dry-run` on the same paths; after any install or upgrade, reapply both:
 
 ```bash
-patch -N "$(npm root -g)/browse/node_modules/@browserbasehq/stagehand/dist/index.mjs" < ~/.agents/skills/browse/stagehand-lifeline.patch
+root="$(npm root -g)/browse"
+patch -N "$root/node_modules/@browserbasehq/stagehand/dist/index.mjs" < ~/.agents/skills/browse/stagehand-lifeline.patch
+patch -N "$root/dist/lib/driver/daemon/server.js" < ~/.agents/skills/browse/daemon-idle-timeout.patch
 ```
 
 "Ignoring previously applied" means it is already in place.
+
+- `stagehand-lifeline.patch`: Stagehand starts Chrome in its own process group and closes it only on `browse stop`, SIGTERM, or SIGINT. A daemon that crashed or got SIGKILL or SIGHUP left its Chrome running for good. Now Chrome exits when its daemon does, however the daemon dies.
+- `daemon-idle-timeout.patch`: the daemon had no idle timeout, and a hung Chrome stalled its shutdown forever, so `browse stop` and SIGTERM did nothing. Now the daemon shuts down after 30 min without a client connection (`BROWSE_DAEMON_IDLE_MS` overrides it) and exits at most 20 s after any shutdown starts.
 
 ## Troubleshooting
 
