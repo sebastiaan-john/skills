@@ -1,0 +1,62 @@
+--- server.js
++++ server.js
+@@ -4,6 +4,14 @@
+ import { DriverSessionManager } from "../session-manager.js";
+ import { cleanupDaemonFiles, ensureRuntimeDir, getPidPath, getSocketPath, writePrivateFile, } from "./paths.js";
+ import { parseRequest, serializeResponse, } from "./protocol.js";
++// A daemon with no client connection for this long shuts down as if it had
++// received `browse stop`. Agents forget to stop sessions; without this the
++// daemon and its Chrome live until someone kills them.
++const IDLE_TIMEOUT_MS = Number(process.env.BROWSE_DAEMON_IDLE_MS) || 30 * 60_000;
++// A hung Chrome stalls manager.close() indefinitely, which turned SIGTERM and
++// `browse stop` into no-ops. Exit anyway once this grace period passes; the
++// Chrome lifeline then kills the browser's process group.
++const SHUTDOWN_GRACE_MS = 20_000;
+ export async function runDriverDaemon({ session, target, }) {
+     await ensureRuntimeDir();
+     await cleanupDaemonFiles(session, { includeLock: false });
+@@ -12,15 +20,36 @@
+     const manager = new DriverSessionManager(session, target);
+     const server = net.createServer();
+     let shutdownPromise = null;
++    let idleTimer = null;
++    let openConnections = 0;
+     const shutdown = () => {
+         shutdownPromise ??= (async () => {
++            if (idleTimer)
++                clearTimeout(idleTimer);
++            setTimeout(() => process.exit(1), SHUTDOWN_GRACE_MS).unref();
+             await closeServer(server);
+             await manager.close();
+             await cleanupDaemonFiles(session);
+         })();
+         return shutdownPromise;
+     };
++    const armIdleTimer = () => {
++        if (idleTimer)
++            clearTimeout(idleTimer);
++        idleTimer = setTimeout(() => {
++            void shutdown();
++        }, IDLE_TIMEOUT_MS);
++        idleTimer.unref();
++    };
+     server.on("connection", (socket) => {
++        openConnections += 1;
++        if (idleTimer)
++            clearTimeout(idleTimer);
++        socket.once("close", () => {
++            openConnections -= 1;
++            if (openConnections === 0)
++                armIdleTimer();
++        });
+         void handleConnection(socket, manager, shutdown);
+     });
+     process.once("SIGTERM", () => {
+@@ -42,6 +71,7 @@
+     server.on("error", () => {
+         void shutdown();
+     });
++    armIdleTimer();
+     await new Promise((resolve) => {
+         server.once("close", resolve);
+     });
