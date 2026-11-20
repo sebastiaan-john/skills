@@ -4,7 +4,7 @@ Skills in this repository adapted from other authors, all under the MIT license.
 
 | Skills | Source | Copyright notice |
 |---|---|---|
-| `poteto-mode`, `architect`, `arena`, `swarm`, `how`, `why`, `recall`, `reflect`, `setup-pstack`, `show-me-your-work`, `create-verification-skill`, `unslop`, `technical-writing`, `typescript-best-practices`, `review` (lead judgment and lanes), `correct`, `poteto-agent` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) | Copyright (c) 2026 Lauren Tan |
+| `poteto-mode`, `architect`, `arena`, `swarm`, `how`, `why`, `recall`, `reflect`, `setup-pstack`, `show-me-your-work`, `create-verification-skill`, `create-formal-verification-skill`, `unslop`, `technical-writing`, `typescript-best-practices`, `review` (lead judgment and lanes), `correct`, `poteto-agent` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) | Copyright (c) 2026 Lauren Tan |
 | `tdd`, `research`, `grilling`, `grill-with-docs`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `diagnosing-bugs`, `wizard`, `writing-for-agents`, `review` (spec axis and smell baseline), `reflect` (retro categories), `poteto-mode/playbooks/handoff.md` and the merge-danger lines in `opening-a-pr.md` | [mattpocock/skills](https://github.com/mattpocock/skills) | Copyright (c) 2026 Matt Pocock |
 | `interface` (motion, gestures, vocabulary, review references) | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Copyright (c) 2026 Emil Kowalski |
 | `interface/references/details/`, and the object, verb, recovery, and denial rules in `clarify/REFERENCE.md` | [detaildotdesign/skill](https://github.com/detaildotdesign/skill) | detaildotdesign (MIT per its README) |

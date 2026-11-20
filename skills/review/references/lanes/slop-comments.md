@@ -26,7 +26,7 @@ Keep:
 
 - Concise function and class docstrings that help a caller use the code correctly, including for internal code. Input ordering, units, retry behavior, ownership, and non-obvious constraints earn their place.
 - License and legal notices, and necessary tool directives.
-- Explanations of a non-obvious why the code cannot show. A constraint in our own code can still be real.
+- Explanations of a non-obvious why the code cannot show. A constraint in our own code can still be real. For a comment that guards one (`do not remove`, `keep in sync with`, `ask X before changing`), propose the cheapest type, test, or lint that enforces it as a note; the comment goes once the check exists.
 
 A function does not need documentation because it exists, is complex, or has side effects. A comment's existence is not evidence the design is wrong.
 

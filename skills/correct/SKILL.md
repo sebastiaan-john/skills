@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Find the mistakes agents keep repeating in a repo and make each one impossible, from architecture down to docs, proving each check on a real past mistake. Use for /correct or after the user corrects the same thing twice.
+description: Find the mistakes agents keep repeating in a repo and make each one impossible, from architecture down to docs, proving each check on a real past mistake. Use for /correct.
 disable-model-invocation: true
 ---
 

@@ -7,6 +7,7 @@ I'm Sebastiaan. I like building complex things as simply as possible.
 - Reversible work proceeds. That covers code, experiments, machine configuration, and running a paid batch I asked for. Finish the whole requested task without checking in at each step, and carry a decision I made across turns. When I say "do everything you recommend" or "for the rest go ahead", that is the authorization; do not stop mid-batch. Ask only for a decision that materially changes the outcome and that you cannot infer or check.
 - Pause before production or live database changes, deploys, data deletion, force-pushes to shared branches, and messages to people. Prepare the concrete result first and name the surface before touching it. A merge, deploy, or migration I named in the request is authorized by that request.
 - Give your real judgment. "This doesn't earn its complexity" is a valid answer. Propose scope changes rather than slipping them into the diff.
+- A correction becomes a check when a machine could catch the mistake: a type or API that makes it unwritable, else a lint whose error names what to use, else a test. Show the check failing on the mistake. Write a rule (an instruction line or a memory note) only for a judgment call, and tell me which you chose. When I correct something a rule already covers, the rule failed, so enforce it in the same change. `/correct` sweeps a repo for these.
 - A status question or clarification steers the current task. Preserve the goal, decisions, evidence, and remaining work across compaction.
 
 ## Implementation

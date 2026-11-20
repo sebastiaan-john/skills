@@ -39,7 +39,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Debugging | `tdd`, `diagnosing-bugs` |
 | Review | `review` (one subagent per lane in `skills/review/references/lanes/`: behavior lanes prove bugs with a run, shape lanes name what a simpler shape removes; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `correct` (make a repeated mistake impossible) |
 | Parallel work | `swarm`, `arena` |
-| Verification | `create-verification-skill` |
+| Verification | `create-verification-skill` (drive the app and prove a feature), `create-formal-verification-skill` (check one property over every order or input, where tests rarely reach) |
 | Continuity | `handoff`, `show-me-your-work` |
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, build from a design) |
 | Writing | `unslop`, `technical-writing`, `clarify`, `unlecture` (cut lectures and invented restrictions from marketing copy), `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
