@@ -1,0 +1,3 @@
+interface:
+  display_name: "Sync skills"
+  short_description: "Roll out merged skills to every linked machine"

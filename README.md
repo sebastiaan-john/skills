@@ -44,7 +44,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, build from a design) |
 | Writing | `unslop`, `technical-writing`, `clarify`, `unlecture` (cut lectures and invented restrictions from marketing copy), `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
 | Language and framework | `typescript-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns` (rule sources; `review`'s `react` lane applies them to diffs) |
-| Tools and config | `browse` (local headless browser for proof screenshots), `wizard` (bash walkthrough for steps only a human can do), `setup-pstack`, `reflect` |
+| Tools and config | `browse` (local headless browser for proof screenshots), `wizard` (bash walkthrough for steps only a human can do), `setup-pstack`, `reflect`, `sync-skills` (roll out merged skills to every linked machine) |
 
 Project-specific skills (Clerk, a repo's verification skill) belong in that project's `.claude/skills`, not here.
 
