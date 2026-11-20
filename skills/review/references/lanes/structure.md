@@ -2,7 +2,7 @@
 
 Is there a restructuring that keeps the behavior and makes the implementation dramatically simpler? Be ambitious. Look for the "code judo" move: a reorganization that uses the existing architecture better so whole branches, helpers, modes, conditionals, or layers disappear. Prefer deleting complexity over rearranging it. Push past a rename when the issue is structural, and past a cleaner version of the same messy idea when a much simpler idea is plausible.
 
-Propose the ambitious version when you see it, with the current cost and the simpler design.
+Name the ambitious version when you see it: everything it removes, with proof.
 
 ## Questions for every meaningful change
 

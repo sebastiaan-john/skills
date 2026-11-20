@@ -8,7 +8,6 @@ Would the code look like this if the requirement had been known from day one? Ju
 2. Search for real consumers before accepting any preserved compatibility: in-repo callers, external consumers, persisted data, URLs users bookmarked. A mode, prop, wrapper, route alias, fallback, or old API with no consumer under the intended contract should be deleted, not improved.
 3. Check the shape against the final product surface. Prefer one clear component or flow over mode flags. A split is justified only by an obvious boundary such as state, layout, controls, or domain commands.
 4. Check that shared rules live in one place. Feature flags, permissions, route gating, URL state, and command naming should not be duplicated across pages or hidden in view components.
-5. Check that the intended flow is verified, including the deleted assumptions that affect navigation, permissions, or persisted state.
 
 ## Flag
 

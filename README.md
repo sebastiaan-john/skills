@@ -37,7 +37,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Understanding | `how`, `why`, `research`, `recall`, `explainer-video` (narrated Manim video of a PR, issue, or answer) |
 | Design before code | `architect`, `grilling` (with a `grill-with-docs` entry point), `codebase-design`, `domain-modeling` (owns `GLOSSARY.md` and ADRs), `improve-codebase-architecture` |
 | Debugging | `tdd`, `diagnosing-bugs` |
-| Review | `review` (one subagent per lane in `skills/review/references/lanes/`; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `correct` (make a repeated mistake impossible) |
+| Review | `review` (one subagent per lane in `skills/review/references/lanes/`: behavior lanes prove bugs with a run, shape lanes name what a simpler shape removes; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `correct` (make a repeated mistake impossible) |
 | Parallel work | `swarm`, `arena` |
 | Verification | `create-verification-skill` |
 | Continuity | `handoff`, `show-me-your-work` |

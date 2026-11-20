@@ -10,8 +10,9 @@ Does the code do what the intent says, on every path a real caller can reach? Do
 - Idempotency: what happens if the operation runs twice, or a previous run crashed halfway? "It depends on what was left behind" means a missing reconciliation step.
 - Concurrency: when several actors touch the same mutable state, is access serialized by structure (locks, phases, exclusive ownership) or by a convention that will not hold?
 - Async: an awaited value used after its owner unmounted or was cancelled, ordering assumptions between promises, missing cleanup.
+- React: an effect fetch whose stale response can land after a newer one, and index keys on a list that reorders.
 
-Trace each suspected bug to a concrete execution path. For "this could be null", show the call chain that makes it null, or mark the finding uncertain. Prefer running the code over reasoning about it when that is cheap.
+Prove each suspected bug with a run: a failing test, a repro script, or command output. For "this could be null", call the code with the input a real caller passes and show it break.
 
 ## Cause versus symptom
 
@@ -23,7 +24,7 @@ Understand why the code exists before judging whether the change addresses the r
 - A fix in module A that belongs in module B's contract.
 - A comment or convention saying "don't do X" where a type, lint, or runtime check could make X impossible.
 
-For each workaround, name why it is needed and what the proper fix would be.
+For each workaround, show the failure it hides with a run, and name the proper fix.
 
 ## Prompt and docs diffs
 

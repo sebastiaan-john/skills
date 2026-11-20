@@ -1,6 +1,6 @@
 # Security lane
 
-Can an attacker or an unauthorized user reach something they should not through this change? Trace each issue through the code. Show the input path for "this could be an injection vector", or mark the finding uncertain.
+Can an attacker or an unauthorized user reach something they should not through this change? Prove each issue with a run: a request, script, or test that reaches the sink or the record without the check, or the command that finds the secret.
 
 - User input reaching a dangerous sink (SQL, shell, `eval`, `innerHTML`, file paths, URLs for server-side fetches) without validation or escaping.
 - Authentication and authorization: new endpoints, server actions, mutations, or queries that skip the check the neighbors perform. Check that authorization covers the specific record, not only the logged-in state.

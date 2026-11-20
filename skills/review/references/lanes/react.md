@@ -15,9 +15,8 @@ From react.dev ([Rules of React](https://react.dev/reference/rules), [You Might 
   - chains state updates through several effects (compute the next state in the handler);
   - notifies a parent of a state change (call both in the same handler, or lift the state);
   - subscribes to an external store by hand (use `useSyncExternalStore`).
-- An effect that fetches data has cleanup that ignores stale responses. Prefer the project's data layer over raw effect fetching.
+- Prefer the project's data layer over raw effect fetching.
 - State has one owner. Flag duplicated state that can drift, and state that stores what could be derived.
-- List keys are stable identities, not indexes, for lists that reorder.
 
 ## Performance and composition
 

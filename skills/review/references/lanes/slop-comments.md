@@ -9,6 +9,7 @@ Does the change read as written for this codebase, with sparse comments and usef
 - Deep nesting that early returns would flatten.
 - Patterns inconsistent with the file and its neighbors: naming, error style, import style, helper usage.
 - Leftover debug logging, scratch files, or probe scripts committed with the change.
+- Scratch checks promoted to permanent tests, tests that mirror type declarations, and tests for a deletion. Tests are sized like their neighbors.
 
 ## Comments
 
@@ -30,8 +31,6 @@ Keep:
 A function does not need documentation because it exists, is complex, or has side effects. A comment's existence is not evidence the design is wrong.
 
 Inspect a lint or type suppression before flagging it. Report what the directive does and any underlying defect separately; removing one can change the build.
-
-For each finding, give the proposed deletion or the shorter wording that keeps the useful content. Report a broader refactor idea as a note, not as comment cleanup.
 
 ## Prompt and docs diffs
 

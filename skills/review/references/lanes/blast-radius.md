@@ -11,4 +11,4 @@ What does this change break somewhere else? Callers are a one-second grep. The j
 
 ## What to return
 
-Besides the findings: the one fact the change is safe because of, with how far you proved it on the brief's evidence scale (anything short of "ran it" is reported as unproven); risks you checked and cleared, with why; and the cheapest test or repro that would catch the real failure before merge. Cite real code only. A search that finds nothing is still an answer; never invent a caller or an API.
+Besides the findings, which follow the behavior contract: the one fact the change is safe because of, with the command that proves it (a fact you did not run is reported as unproven); risks you checked and cleared, with why; and the cheapest test or repro that would catch the real failure before merge. Cite real code only. A search that finds nothing is still an answer; never invent a caller or an API.
