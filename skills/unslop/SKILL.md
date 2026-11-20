@@ -21,7 +21,7 @@ Edit text to remove AI patterns. Scan for the patterns below and rewrite. Then r
 
 ## Sentences
 
-10. Say what it does, not how it feels. Name the mechanism or the number: "a column rename fails the build", not "types that follow your schema". Cut a sentence that could appear unchanged in another project's docs.
+10. Say what it does, not how it feels. Name the mechanism or the number: "a column rename fails the build", not "types that follow your schema". Cut a claim about the product that could appear unchanged in another project's docs.
 11. One idea per sentence. Split a sentence the reader has to reread.
 12. In prose, write whole sentences with their articles and verbs, and spell out arrows and improvised abbreviations. "Parser rejects bad date → exit 2, no write" becomes "The parser rejects a bad date, exits with code 2, and writes nothing."
 13. Active voice. Name the actor unless it is unknown or does not matter.
