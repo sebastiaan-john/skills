@@ -5,6 +5,7 @@
 # SKILLS_INSTALL_ROOT selects an isolated destination; the default is $HOME.
 # Existing instruction files at symlink destinations are saved as <file>.bak.
 # A gitignored AGENTS.local.md or CLAUDE.local.md is appended to the installed copy.
+# It is read from the main checkout, so an install from a worktree appends it too.
 
 set -euo pipefail
 
@@ -20,6 +21,14 @@ for arg in "$@"; do
 done
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Gitignored files exist only in the main checkout, which owns the shared .git directory.
+# A copy that merely sits inside some other repository keeps its own files.
+LOCAL_DIR="$REPO_DIR"
+if [ "$(git -C "$REPO_DIR" rev-parse --show-toplevel 2>/dev/null)" = "$(cd "$REPO_DIR" && pwd -P)" ] \
+  && git_common="$(git -C "$REPO_DIR" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" \
+  && [ "$(basename "$git_common")" = ".git" ]; then
+  LOCAL_DIR="$(dirname "$git_common")"
+fi
 INSTALL_ROOT="${SKILLS_INSTALL_ROOT:-$HOME}"
 AGENTS_HOME="$INSTALL_ROOT/.agents"
 AGENTS_DIR="$AGENTS_HOME/skills"
@@ -77,7 +86,8 @@ for agent_md in "$REPO_DIR"/agents/*.md; do
 done
 
 link_instructions() {
-  local src="$1" link="$2" rel="$3" local_src="${1%.md}.local.md"
+  local src="$1" link="$2" rel="$3" local_src
+  local_src="$LOCAL_DIR/$(basename "${1%.md}").local.md"
   [ -e "$src" ] || return 0
   cp "$src" "$AGENTS_HOME/$(basename "$src")"
   if [ -e "$local_src" ]; then

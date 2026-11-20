@@ -21,7 +21,7 @@ Install on this machine yourself. Give every other reachable machine to one dele
 
 Per machine:
 
-1. **Find the main checkout.** Take the machine's T3 project for the repo, else a clone under the home directory whose `origin` is the skills repo, else clone it. Install only from this checkout. `AGENTS.local.md` is gitignored and lives only there, so an install from a worktree drops the machine's private notes from the installed `AGENTS.md` without an error.
+1. **Find the main checkout.** Take the machine's T3 project for the repo, else a clone under the home directory whose `origin` is the skills repo, else clone it. Pull and install there, never in a worktree, so the machine's checkout and its installed skills end on the same commit.
 2. **Check it is clean.** Uncommitted changes, a stash, or commits on the checked-out branch that `origin` lacks stop the machine: report what is there and leave it. Other local branches do not stop it.
 3. **Fast-forward `main` to the target.** A `main` that has diverged from `origin/main` stops the machine. Move it only after showing that every commit `origin/main` lacks exists elsewhere (another remote or a pushed branch), and keep the old tip on a backup branch first.
 4. **Run the tests** with the command in the README's Editing section. A failure stops the machine before the install.

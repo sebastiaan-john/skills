@@ -25,9 +25,9 @@ class InstallTest(unittest.TestCase):
         (path / "SKILL.md").write_text(f"---\nname: {name}\n---\nExample\n")
         return path
 
-    def install(self, *args, check=True):
+    def install(self, *args, check=True, checkout=None):
         return subprocess.run(
-            ["bash", str(self.repo / "install.sh"), *args],
+            ["bash", str((checkout or self.repo) / "install.sh"), *args],
             env={**os.environ, "SKILLS_INSTALL_ROOT": str(self.target)},
             capture_output=True, text=True, check=check,
         )
@@ -67,6 +67,24 @@ class InstallTest(unittest.TestCase):
         (self.repo / "CLAUDE.local.md").write_text("private line\n")
         self.install()
         self.assertEqual((self.target / ".agents/CLAUDE.md").read_text(), "@AGENTS.md\n\nprivate line\n")
+
+    def test_a_worktree_install_appends_the_main_checkout_local_instructions(self):
+        """Gitignored files exist only in the main checkout, so a worktree has none to append."""
+        def git(*args):
+            subprocess.run(["git", "-C", str(self.repo), *args], check=True, capture_output=True)
+        git("init", "-q")
+        git("add", "install.sh", "AGENTS.md", "CLAUDE.md", "skills")
+        git("-c", "user.name=test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false",
+            "commit", "-q", "-m", "initial")
+        (self.repo / "AGENTS.local.md").write_text("private line\n")
+        worktree = self.root / "worktree"
+        git("worktree", "add", "-q", "--detach", str(worktree))
+        for checkout in [worktree, self.repo]:
+            with self.subTest(checkout=checkout.name):
+                self.install(checkout=checkout)
+                self.assertEqual(
+                    (self.target / ".agents/AGENTS.md").read_text(), "Shared preferences\n\nprivate line\n"
+                )
 
     def test_removed_skill_claimed_by_another_installer_is_preserved(self):
         self.install()

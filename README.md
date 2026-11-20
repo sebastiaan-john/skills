@@ -9,7 +9,7 @@ Personal skills, agent definitions, and shared instructions for T3 Code and its 
 | `AGENTS.md` | Working agreement shared by both harnesses. |
 | `CLAUDE.md` | Imports AGENTS.md and adds Claude-specific notes. |
 | `pstack-models.md` | Per-role model routing, installed to `~/.agents/pstack-models.md`. |
-| `AGENTS.local.md` | Gitignored. Machine addresses, connection names, anything private. The installer appends them to the installed copy. |
+| `AGENTS.local.md` | Gitignored. Machine addresses, connection names, anything private. The installer appends it to the installed copy, reading it from the main checkout when run from a worktree. |
 | `skills/<name>/SKILL.md` | One skill with a one-line trigger description. |
 | `skills/<name>/references/` | Supporting material read only when the task needs it. |
 | `agents/` | The pstack implementation delegate. |
