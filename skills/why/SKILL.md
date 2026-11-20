@@ -23,12 +23,11 @@ Use tools read-only: no contacting people, creating tickets, or changing the sys
 - A search with no results means no matching evidence was found in that search. It does not prove that a decision was undocumented or that no incident occurred.
 - Quote only short, necessary excerpts within the source's permitted limits. Prefer attributed paraphrases, with exact quotations clearly marked.
 - State which claim is supported directly and which remains uncertain, in words rather than invented confidence scores.
-
-`references/epistemics.md` has detailed guidance for difficult evidence. `references/source-playbook.md` indexes the source-specific search recipes under `references/sources/`; load a recipe only when using that source.
+- A guess embedded in the question ("I assume it's for performance?") is one candidate. Check it against the record like any other.
 
 ## Broad investigations
 
-Delegate distinct evidence questions when the breadth warrants parallel work. Use `../poteto-mode/references/harness.md`, read-only scope, and one bounded question per investigator, built from `references/investigator-prompt.md` with the relevant source recipe appended. Preserve access to the read tools needed for the evidence. The lead continues useful work, verifies important findings, and writes the synthesis; `references/synthesizer-prompt.md` is an optional separate synthesizer.
+Delegate distinct evidence questions when the breadth warrants parallel work. Use `../poteto-mode/references/harness.md`, read-only scope, and one bounded question per investigator, each with the read tools its source needs. Write the synthesis yourself.
 
 ## Answer
 

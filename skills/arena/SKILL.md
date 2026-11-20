@@ -37,13 +37,13 @@ If a candidate fails to produce output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After every Phase B candidate completes, spawn one read-only judge delegate on an engine from `arena cross-judge pool` in `~/.agents/pstack-models.md` when present, otherwise an independent judge chosen through the delegation guide. Prefer a model family different from the parent's. The judge sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs while you read in Phase D. A judge spawned while candidates are still writing sees partial or empty outputs and reports them as dropouts.
+After every Phase B candidate completes, spawn one read-only judge delegate on an engine from `arena cross-judge pool` in `~/.agents/pstack-models.md` when present, otherwise an independent judge chosen through the delegation guide. The judge never runs on the lead's provider: take the first pool entry on another provider, and when none can run, skip the judge and say so. The judge sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs while you read in Phase D. A judge spawned while candidates are still writing sees partial or empty outputs and reports them as dropouts.
 
 ## Phase D: Pick a base
 
 Read every candidate end to end before picking; skimming favors whichever surface looks most familiar.
 
-Score each candidate against the rubric criterion by criterion, not on holistic feel. Compare against the cross-judge. Agreement does not confirm correctness. Disagreement can reflect a legitimate tradeoff, missing evidence, or a weak rubric. Check the consequential claims before deciding.
+Score each candidate against the rubric criterion by criterion, not on holistic feel. Compare against the cross-judge when Phase C ran one. Agreement does not confirm correctness. Disagreement can reflect a legitimate tradeoff, missing evidence, or a weak rubric. Check the consequential claims before deciding.
 
 Pick the candidate a future maintainer can extend most easily without breaking invariants. When two feel tied, prefer the cleaner boundary or smaller surface area.
 
@@ -65,4 +65,4 @@ If verification surfaces a problem the arena did not catch, either Phase A was w
 
 ## Outputs
 
-One synthesized artifact. One short synthesis note alongside it, naming the base and why, the cross-judge's verdict, the grafts (with source candidate), the rejections, any dropouts, and the verification result.
+One synthesized artifact. One short synthesis note alongside it, naming the base and why, the cross-judge's verdict or that Phase C skipped the judge, the grafts (with source candidate), the rejections, any dropouts, and the verification result.

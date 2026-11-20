@@ -14,4 +14,4 @@ Help the reader understand or do the thing they came for. Establish the audience
 - Follow the project's formatting and terminology. Preserve necessary precision and uncertainty while removing filler.
 - Scale PR descriptions and commit messages to the change. A small change needs a short problem/result explanation and relevant validation; it does not need a full documentation framework.
 
-`references/writing-guide.md` contains deeper guidance for tutorials, how-to guides, reference material, explanations, and difficult sentence edits. Read the relevant section when it helps. Leave skills and vocabulary bans unchanged during an unrelated writing task.
+Leave skills and vocabulary bans unchanged during an unrelated writing task.

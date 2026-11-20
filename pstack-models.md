@@ -5,8 +5,6 @@
 # other is the provider the lead is not on: codex:gpt-6.1-sol under Claude, claude:opus under Codex.
 # Panels are comma-separated lists, one delegate per entry.
 swarm workers: claude:opus
-how explorer: claude:opus
-why investigators: claude:opus
 review lanes: other
 review panel: inherit
 arena runners: claude:opus, codex:gpt-6.1-sol

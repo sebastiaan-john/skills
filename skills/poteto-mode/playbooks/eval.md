@@ -20,8 +20,8 @@ Evals test how a change affects agent behavior before promoting it: a new skill 
 2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
 3. **Author one organic prompt.** What a user would type, with no leakage of what's being measured.
 4. **Spawn N parallel candidates** on different engines per the **arena** skill's Phase B. Each works in its own sanitized dir; same prompt to each.
-5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C.
+5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. When Phase C skips the judge, say so and grade alone; a promotion then rests on your reading only.
 6. **Grade from transcripts, not self-report.** Read each candidate's transcript from the active workspace's session store (locations and the cross-workspace limit in **Session pickup** step 1) and note which files it actually opened. Citing a skill is not reading its file, and reading it is not applying it. Grade from the files it really read plus the shape of the code.
-7. **Read every candidate output yourself** end to end and compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
+7. **Read every candidate output yourself** end to end and compare to the judge's verdict when there is one. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
 
-**Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
+**Reply:** variant under test, rubric, per-candidate notes, the judge's verdict or that no judge ran, your synthesis, and a recommendation for whether to promote the variant.
