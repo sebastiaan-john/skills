@@ -49,7 +49,8 @@ Done means observed, not inferred. Accepted forms:
 
 - Before substantial UI, layout, or product-copy implementation, gather references (Mobbin, and the product's named competitors) and build distinct static mocks with realistic data in an isolated artifact directory. Wait for my pick. The approved mock is the spec: before reporting the implementation, compare it to the mock region by region and name every deviation.
 - In a T3 reply, embed each mock, screenshot, or video as `![alt](/absolute/path.png)`. T3 serves the file to whatever device I read on, so it needs no upload. Write every space in the path as `%20` (`/path/to/my%20folder/screenshot.png`). A literal space ends the Markdown link, and I see raw text instead of the image.
-- Outside a T3 reply (PR descriptions, Linear, Slack) and for a running mock, give a URL I can open from where I am. A local path or localhost link is not a deliverable there; upload to the project's bucket or another reachable host. Publish only where hosting is already authorized.
+- In a T3 reply, link a dev server or a running mock by the `localhost` address it prints, such as `http://localhost:5391`. T3 Code tunnels that address to the machine the server runs on, so it opens from every device I read on.
+- Outside a T3 reply (PR descriptions, Linear, Slack), give a URL I can open from where I am. A local path or localhost link is not a deliverable there; upload to the project's bucket or another reachable host. Publish only where hosting is already authorized.
 - Information density, no decorative card or pill chrome.
 - When designing UIs, avoid eyebrows and unnecessary subheads where possible. If the text isn't needed, don't include it.
 - Write product copy for adults. State what the product does, plus its real limits, pricing, and privacy facts. A restriction belongs in copy only when the product enforces it.
