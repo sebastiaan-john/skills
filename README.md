@@ -42,7 +42,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills` and 
 | Verification | `create-verification-skill` (drive the app and prove a feature), `create-formal-verification-skill` (check one property over every order or input, where tests rarely reach) |
 | Continuity | `handoff`, `show-me-your-work` |
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, build from a design) |
-| Writing | `unslop`, `technical-writing`, `clarify`, `unlecture` (cut lectures and invented restrictions from marketing copy), `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
+| Writing | `unslop`, `technical-writing`, `clarify`, `unlecture` (cut lectures, invented restrictions, CYA friction, and decorative eyebrows across copy, UI, prompts, and skills), `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
 | Language and framework | `typescript-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns` (rule sources; `review`'s `react` lane applies them to diffs) |
 | Tools and config | `browse` (local headless browser for proof screenshots), `wizard` (bash walkthrough for steps only a human can do), `setup-pstack`, `reflect`, `sync-skills` (roll out merged skills to every linked machine) |
 
