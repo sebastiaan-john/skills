@@ -34,12 +34,13 @@ AGENTS_HOME="$INSTALL_ROOT/.agents"
 AGENTS_DIR="$AGENTS_HOME/skills"
 CLAUDE_DIR="$INSTALL_ROOT/.claude/skills"
 CODEX_DIR="$INSTALL_ROOT/.codex/skills"
+GEMINI_DIR="$INSTALL_ROOT/.gemini/config/skills"
 AGENT_DEFS_DIR="$AGENTS_HOME/agents"
 CLAUDE_AGENTS_DIR="$INSTALL_ROOT/.claude/agents"
 LOCKFILE="$AGENTS_HOME/.skill-lock.json"
 OWNED_FILE="$AGENTS_HOME/.skills-repo-owned"
 
-mkdir -p "$AGENTS_DIR" "$CLAUDE_DIR" "$CODEX_DIR" "$AGENT_DEFS_DIR" "$CLAUDE_AGENTS_DIR"
+mkdir -p "$AGENTS_DIR" "$CLAUDE_DIR" "$CODEX_DIR" "$GEMINI_DIR" "$AGENT_DEFS_DIR" "$CLAUDE_AGENTS_DIR"
 
 previous_names=" "
 if [ -f "$OWNED_FILE" ]; then
@@ -68,9 +69,10 @@ for skill_md in "$REPO_DIR"/skills/*/SKILL.md; do
     cp -R "$src" "$dest"
   fi
 
-  rm -rf "$link" "$CODEX_DIR/$name"
+  rm -rf "$link" "$CODEX_DIR/$name" "$GEMINI_DIR/$name"
   ln -s "../../.agents/skills/$name" "$link"
   ln -s "../../.agents/skills/$name" "$CODEX_DIR/$name"
+  ln -s "../../../.agents/skills/$name" "$GEMINI_DIR/$name"
 
   echo "  ✓ $name"
   copied=$((copied + 1))
@@ -85,25 +87,36 @@ for agent_md in "$REPO_DIR"/agents/*.md; do
   echo "  ✓ agents/$fname"
 done
 
-link_instructions() {
-  local src="$1" link="$2" rel="$3" local_src
-  local_src="$LOCAL_DIR/$(basename "${1%.md}").local.md"
-  [ -e "$src" ] || return 0
-  cp "$src" "$AGENTS_HOME/$(basename "$src")"
+stage_instructions() {
+  local src="$1" base local_src
+  [ -e "$src" ] || return 1
+  base="$(basename "$src")"
+  local_src="$LOCAL_DIR/${base%.md}.local.md"
+  cp "$src" "$AGENTS_HOME/$base"
   if [ -e "$local_src" ]; then
-    { echo; cat "$local_src"; } >> "$AGENTS_HOME/$(basename "$src")"
+    { echo; cat "$local_src"; } >> "$AGENTS_HOME/$base"
     echo "  + $(basename "$local_src") appended"
   fi
+}
+
+link_instruction() {
+  local name="$1" link="$2" rel="$3"
   if [ -e "$link" ] && [ ! -L "$link" ]; then
     mv "$link" "$link.bak"
     echo "  ! moved existing $link to $link.bak"
   fi
   rm -f "$link"
   ln -s "$rel" "$link"
-  echo "  ✓ $(basename "$src") -> $link"
+  echo "  ✓ $name -> $link"
 }
-link_instructions "$REPO_DIR/AGENTS.md" "$INSTALL_ROOT/.codex/AGENTS.md"  "../.agents/AGENTS.md"
-link_instructions "$REPO_DIR/CLAUDE.md" "$INSTALL_ROOT/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
+
+if stage_instructions "$REPO_DIR/AGENTS.md"; then
+  link_instruction "AGENTS.md" "$INSTALL_ROOT/.codex/AGENTS.md"  "../.agents/AGENTS.md"
+  link_instruction "AGENTS.md" "$INSTALL_ROOT/.gemini/AGENTS.md" "../.agents/AGENTS.md"
+fi
+if stage_instructions "$REPO_DIR/CLAUDE.md"; then
+  link_instruction "CLAUDE.md" "$INSTALL_ROOT/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
+fi
 
 if [ -e "$REPO_DIR/pstack-models.md" ]; then
   cp "$REPO_DIR/pstack-models.md" "$AGENTS_HOME/pstack-models.md"
@@ -111,7 +124,7 @@ if [ -e "$REPO_DIR/pstack-models.md" ]; then
 fi
 
 echo ""
-echo "Installed $copied skill(s):  $REPO_DIR/skills  ->  $AGENTS_DIR  ->  $CLAUDE_DIR"
+echo "Installed $copied skill(s):  $REPO_DIR/skills  ->  $AGENTS_DIR  ->  $CLAUDE_DIR, $CODEX_DIR, $GEMINI_DIR"
 
 pruned=0
 if [ "$PRUNE" -eq 1 ]; then
@@ -120,7 +133,7 @@ if [ "$PRUNE" -eq 1 ]; then
     if [ -f "$LOCKFILE" ] && grep -Fq "\"$name\"" "$LOCKFILE"; then continue; fi
 
     echo "  pruning owned skill: $name"
-    rm -rf "$AGENTS_DIR/$name" "$CLAUDE_DIR/$name" "$CODEX_DIR/$name"
+    rm -rf "$AGENTS_DIR/$name" "$CLAUDE_DIR/$name" "$CODEX_DIR/$name" "$GEMINI_DIR/$name"
     pruned=$((pruned + 1))
   done
 else

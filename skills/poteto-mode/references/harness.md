@@ -1,23 +1,23 @@
 # Delegation guide
 
-This stack runs in T3 Code, under its Claude or Codex provider. T3's own orchestration instructions are the contract for delegation, isolation, PR watching, and scheduling. Those tools change with every T3 nightly, so this file names no tool argument.
+This stack runs in T3 Code, under its Claude, Codex, or Antigravity provider. T3's own orchestration instructions are the contract for delegation, isolation, PR watching, and scheduling. Those tools change with every T3 nightly, so this file names no tool argument.
 
 ## Model routing
 
 The lead is whatever model the session was started on. It does coupled work itself and delegates only fan-out: independent slices, broad exploration, or work larger than one context window. For one chain of work, the lead at lower effort beats an orchestrator.
 
-When work does fan out, workers run Opus 5.5 under a Claude lead and GPT-6.2 Sol under a Codex lead, and the lead plans, reviews each diff, and verifies. Fable 5.2 and GPT-6.2 Astra are reserved for the one seat that gives a final verdict and is not rechecked, such as the arena cross-judge; use them as a worker nowhere else.
+When work does fan out, workers run Opus 5.5 under a Claude lead, GPT-6.2 Sol under a Codex lead, and Gemini 4 Neon under an Antigravity lead, while the lead plans, reviews each diff, and verifies. Fable 5.2 and GPT-6.2 Astra are reserved for the one seat that gives a final verdict and is not rechecked, such as the arena cross-judge; use them as a worker nowhere else.
 
 Role choices live in `~/.agents/pstack-models.md` (installed from the skills repo), one line per role. Read it only when selecting a delegate. Engine notation:
 
-- `claude:<model>` or `codex:<model>`: the provider and a model it lists.
+- `claude:<model>`, `codex:<model>`, or `antigravity:<model>`: the provider and a model it lists.
 - `inherit`: the parent's model, with no override.
-- `other`: the provider the lead is not on, GPT-6.2 Sol under a Claude lead and Opus 5.5 under a Codex lead.
-- An optional effort suffix, `claude:opus(high)` or `codex:gpt-6.2-sol(xhigh)`, sets the reasoning level when the harness exposes one for that model. Without a suffix the harness default applies.
+- `other`: the provider the lead is not on, GPT-6.2 Sol under a Claude lead and Opus 5.5 under a Codex or Antigravity lead.
+- An optional effort suffix, `claude:opus(high)`, `codex:gpt-6.2-sol(xhigh)`, or `antigravity:gemini-4-neon(high)`, sets the reasoning level (`effort` under Claude, `reasoningEffort` under Codex, `thought_level` under Antigravity) when the harness exposes one for that model. Without a suffix the harness default applies.
 
 Start each spawn from the role's line, then size the effort to the job: one step up for the hardest or subtlest work, one or two down for routine slices such as a mechanical edit or a file search. Change only the effort, never the family the role names, so a panel stays diverse.
 
-Resolve an engine through the harness's capability listing before choosing a path: `claude:` to its Claude provider, `codex:` to its Codex provider, the model matched against what the listing shows. T3 ships built-in provider instances that do not appear in its settings file, so never assume an engine is missing. When no listed provider serves the engine, say so and substitute another model only when the user agrees, as T3 requires. Report the resolved model when the harness returns it, and avoid duplicate resolved models in a cross-model panel unless repeated attempts were requested.
+Resolve an engine through the harness's capability listing before choosing a path: `claude:` to its Claude provider, `codex:` to its Codex provider, `antigravity:` to its Antigravity provider, the model matched against what the listing shows. T3 ships built-in provider instances that do not appear in its settings file, so never assume an engine is missing. When no listed provider serves the engine, say so and substitute another model only when the user agrees, as T3 requires. Report the resolved model when the harness returns it, and avoid duplicate resolved models in a cross-model panel unless repeated attempts were requested.
 
 ## Native delegation
 

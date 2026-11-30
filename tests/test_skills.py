@@ -36,8 +36,8 @@ class SkillsTest(unittest.TestCase):
                 self.assertEqual(fields.get("name"), skill.name)
                 self.assertTrue(fields.get("description"))
 
-    def test_a_manual_skill_is_manual_under_both_providers(self):
-        """Claude reads `disable-model-invocation`; Codex reads the policy file."""
+    def test_a_manual_skill_is_manual_under_all_providers(self):
+        """Claude and Antigravity read `disable-model-invocation`; Codex reads the policy file."""
         for skill in SKILLS:
             if frontmatter(skill).get("disable-model-invocation") != "true":
                 continue

@@ -28,7 +28,7 @@ class InstallTest(unittest.TestCase):
     def install(self, *args, check=True, checkout=None):
         return subprocess.run(
             ["bash", str((checkout or self.repo) / "install.sh"), *args],
-            env={**os.environ, "SKILLS_INSTALL_ROOT": str(self.target)},
+            env={**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "SKILLS_INSTALL_ROOT": str(self.target)},
             capture_output=True, text=True, check=check,
         )
 
@@ -38,9 +38,16 @@ class InstallTest(unittest.TestCase):
         (unowned / "SKILL.md").write_text("Not managed by this repository\n")
         self.install("--prune")
         canonical = self.target / ".agents/skills/example"
-        for harness in [".claude", ".codex"]:
-            self.assertEqual((self.target / harness / "skills/example").resolve(), canonical)
+        skill_links = [
+            self.target / ".claude/skills/example",
+            self.target / ".codex/skills/example",
+            self.target / ".gemini/config/skills/example",
+        ]
+        for link in skill_links:
+            self.assertEqual(link.resolve(), canonical)
         self.assertEqual((self.target / ".claude/CLAUDE.md").read_text(), "@AGENTS.md\n")
+        self.assertEqual((self.target / ".codex/AGENTS.md").read_text(), "Shared preferences\n")
+        self.assertEqual((self.target / ".gemini/AGENTS.md").read_text(), "Shared preferences\n")
 
         (self.repo / "skills/example/SKILL.md").write_text("Updated\n")
         self.install()
@@ -50,8 +57,8 @@ class InstallTest(unittest.TestCase):
         self.assertTrue(canonical.exists())
         self.install("--prune")
         self.assertFalse(canonical.exists())
-        for harness in [".claude", ".codex"]:
-            self.assertFalse((self.target / harness / "skills/example").is_symlink())
+        for link in skill_links:
+            self.assertFalse(link.is_symlink())
         self.assertTrue((unowned / "SKILL.md").exists())
 
     def test_model_routing_file_is_copied_when_present(self):
@@ -71,7 +78,11 @@ class InstallTest(unittest.TestCase):
     def test_a_worktree_install_appends_the_main_checkout_local_instructions(self):
         """Gitignored files exist only in the main checkout, so a worktree has none to append."""
         def git(*args):
-            subprocess.run(["git", "-C", str(self.repo), *args], check=True, capture_output=True)
+            subprocess.run(
+                ["git", "-C", str(self.repo), *args],
+                env={**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null"},
+                check=True, capture_output=True,
+            )
         git("init", "-q")
         git("add", "install.sh", "AGENTS.md", "CLAUDE.md", "skills")
         git("-c", "user.name=test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false",
@@ -82,9 +93,19 @@ class InstallTest(unittest.TestCase):
         for checkout in [worktree, self.repo]:
             with self.subTest(checkout=checkout.name):
                 self.install(checkout=checkout)
-                self.assertEqual(
-                    (self.target / ".agents/AGENTS.md").read_text(), "Shared preferences\n\nprivate line\n"
-                )
+                expected = "Shared preferences\n\nprivate line\n"
+                self.assertEqual((self.target / ".agents/AGENTS.md").read_text(), expected)
+                self.assertEqual((self.target / ".codex/AGENTS.md").read_text(), expected)
+                self.assertEqual((self.target / ".gemini/AGENTS.md").read_text(), expected)
+
+    def test_existing_instruction_files_are_backed_up_before_symlinking(self):
+        gemini_agents = self.target / ".gemini/AGENTS.md"
+        gemini_agents.parent.mkdir(parents=True)
+        gemini_agents.write_text("Old local rules\n")
+        self.install()
+        self.assertEqual((self.target / ".gemini/AGENTS.md.bak").read_text(), "Old local rules\n")
+        self.assertTrue(gemini_agents.is_symlink())
+        self.assertEqual(gemini_agents.read_text(), "Shared preferences\n")
 
     def test_removed_skill_claimed_by_another_installer_is_preserved(self):
         self.install()
