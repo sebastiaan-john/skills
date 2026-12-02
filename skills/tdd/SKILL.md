@@ -19,9 +19,7 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 Tests live at **seams**: the places where a module's interface lets you observe behavior without reaching inside.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. Agreeing the seams up front lands testing effort on the critical paths and complex logic instead of every edge case.
-
-Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
+**Name the seams first.** Before writing any test, write down the seams under test with a one-line note on what each catches and misses. If the seam choice is ambiguous or shapes a new public interface, confirm it with the user before writing tests; otherwise proceed so reversible work does not stall.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" as a reference for the vocabulary.
 

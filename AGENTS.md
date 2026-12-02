@@ -52,7 +52,7 @@ Done means observed, not inferred. Accepted forms:
 - In a T3 reply, link a dev server or a running mock by the `localhost` address it prints, such as `http://localhost:5391`. T3 Code tunnels that address to the machine the server runs on, so it opens from every device I read on.
 - Outside a T3 reply (PR descriptions, Linear, Slack), give a URL I can open from where I am. A local path or localhost link is not a deliverable there; upload to the project's bucket or another reachable host. Publish only where hosting is already authorized.
 - Information density, no decorative card or pill chrome.
-- When designing UIs, avoid eyebrows and unnecessary subheads where possible. If the text isn't needed, don't include it.
+- Skip eyebrows and subheads unless they add a fact the heading lacks (tier, status, version, or count). If the text isn't needed, leave it out.
 - Write product copy for adults. State what the product does, plus its real limits, pricing, and privacy facts. A restriction belongs in copy only when the product enforces it.
 - Cut moralizing ("use responsibly"), permission and consent lectures, invented restrictions ("no public figures"), defensive framing ("an honest note"), hedges that weaken a real capability, and repeated "check before publishing" reminders.
 - Loading indicators spin and hold still under reduced motion. Muted decorative video loops play without a per-tile pause control and rest on their first frame under reduced motion. Respect reduced motion.
