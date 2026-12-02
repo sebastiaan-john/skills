@@ -21,7 +21,7 @@ Resolve an engine through the harness's capability listing before choosing a pat
 
 ## Native delegation
 
-Choose between a native subagent and T3's `delegate_task` as T3's instructions say: another provider's model always goes through `delegate_task`. Give read-only work the narrowest permissions that still allow the evidence reads. Run independent work concurrently and keep doing lead work.
+Choose between a native subagent and T3's `delegate_task` as T3's instructions say: another provider's model always goes through `delegate_task`. Start every subagent with a fresh context window rather than forking the parent conversation. Give read-only work the narrowest permissions that still allow the evidence reads. Run independent work concurrently and keep doing lead work.
 
 Every brief stands alone, because a delegate sees only the brief and cannot ask you a question. Size it to the unit: a one-command slice gets a paragraph, a real slice gets every field.
 

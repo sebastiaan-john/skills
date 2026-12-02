@@ -3,7 +3,7 @@ name: research
 description: Research a topic, docs, or API facts in primary sources on a background agent and save the findings as a Markdown file in the repo.
 ---
 
-Spin up a **background agent** to do the research, so you keep working while it reads.
+Spin up a **background agent** with a fresh context window to do the research, so you keep working while it reads.
 
 Its job:
 

@@ -16,7 +16,7 @@ Show this to the user, then immediately proceed to Step 2. The user reads and th
 
 ### 2. Spawn sub-agents
 
-Spawn 3+ sub-agents in parallel. Each must produce a **radically different** interface for the deepened module.
+Spawn 3+ sub-agents in parallel, each with a fresh context window. Each must produce a **radically different** interface for the deepened module.
 
 Give each sub-agent a technical brief separate from the Step 1 explanation (file paths, coupling details, dependency category, what sits behind the seam) and a different design constraint:
 

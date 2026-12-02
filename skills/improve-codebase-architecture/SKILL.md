@@ -19,7 +19,7 @@ Call the Skill tool with "codebase-design" first and use its glossary exactly fo
 - If the user named a direction (a module, a subsystem, a pain point), take it, and skip the inference below.
 - Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
 
-Read `GLOSSARY.md` and any ADRs in that area first. Then spawn a sub-agent to walk the codebase organically and note where it experiences friction:
+Read `GLOSSARY.md` and any ADRs in that area first. Then spawn a sub-agent with a fresh context window to walk the codebase organically and note where it experiences friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**?
