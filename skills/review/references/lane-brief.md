@@ -26,7 +26,7 @@ Do not spawn other agents. Stay read-only in the repository, except in an isolat
 
 ## Behavior contract
 
-Report only failures you ran. A run is a failing test, a repro script, command output, or a screenshot of the running app that shows the wrong behavior. For an instruction or doc diff, it is the command or the quoted lines that show the defect, such as `ls` on a missing path or two rules that contradict each other. A risk you reasoned about but did not run stays out of the report, along with style, naming, structure, and anything that needs a future change to matter. If you cannot run commands, say so and return no findings.
+Report only failures you ran through a real caller or reachable input. A run is a failing test, a repro script, command output, or a screenshot of the running app that shows the wrong behavior. For an instruction or doc diff, it is the command or the quoted lines that show the defect, such as `ls` on a missing path or two rules that contradict each other. A risk you reasoned about but did not run, or a contrived input that no real caller can produce, stays out of the report, along with style, naming, structure, and anything that needs a future change to matter. If you cannot run commands, say so and return no findings.
 
 For each finding return:
 

@@ -15,7 +15,7 @@ You have the full conversation context. Use it.
 
 ## Rerun and check
 
-For each behavior finding, rerun its command at the current revision. Keep the finding when the output shows the failure and the failure breaks the intent. Drop it when it arrived without a command, when the rerun does not reproduce, or when the output is wrong only by a rule the intent does not hold.
+For each behavior finding, rerun its command at the current revision. Keep the finding when the output shows a failure that a real caller can hit and that breaks the intent. Drop it when it arrived without a command, when the rerun does not reproduce, when the repro relies on a contrived or unreachable input that real callers cannot produce, or when the output is wrong only by a rule the intent does not hold.
 
 For each shape removal, rerun its proof and check it meets the shape bar in `lane-brief.md`. When two removals overlap, keep the one that removes more. Write the code yourself in the codebase's style; the lane's reshape sentence points the way and is not a template. In fix mode the checks you rerun after writing are the final word: a removal that turns one red was not behavior-preserving, whatever its lane claimed.
 
@@ -71,4 +71,4 @@ Drop items that show the lane lacked context:
 
 ## Verdict calibration
 
-A good verdict is useful, not comprehensive. The user should be able to read the Bugs group, fix those, and ship with confidence. Include every proven bug, with no minimum or maximum quota.
+A good verdict is useful, not comprehensive. The user should be able to read the Bugs group, fix those, and ship with confidence. Include every proven, reachable bug, with no minimum or maximum quota, and drop pathological edge cases whose cost to handle outweighs real-world impact.
