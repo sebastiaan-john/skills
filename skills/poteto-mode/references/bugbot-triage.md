@@ -6,9 +6,9 @@ For the Babysit playbook's bot threads (Cursor Bugbot, GitHub code review bots, 
 
 Classify each bot thread before acting:
 
-- `fix`: The comment identifies a plausible correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue. Fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread.
-- `dismiss`: The comment matches a documented low-risk pattern below, and the current code proves the concern needs no code change. Reply with a short reason and resolve the thread.
-- `ask`: The comment is novel, high-severity, security/privacy/data-related, or ambiguous. Ask the user instead of guessing.
+- `fix`: The comment reproduces a correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior failure reachable by a real caller. Prove it red first, fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread.
+- `dismiss`: The concern fails reproduction, depends on a contrived or unreachable input that real callers cannot produce, or matches a documented low-risk pattern below where the current code needs no change. Never dismiss a category in "Ask by default". Reply with the disproof or reason and resolve the thread.
+- `ask`: The comment is novel, high-severity, security/privacy/data-related, ambiguous, or fixing it would substantially expand the PR's scope or diff. Ask the user instead of guessing.
 
 When in doubt, ask. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not.
 
@@ -93,7 +93,7 @@ Use `candidate` for one or two examples, `recurring` after multiple real dismiss
 
 - Confidence: candidate
 - Skip when: Never skip the verification; it costs one command. When a PR ships a contract test that pins documentation prose (regexes over a SKILL.md, a snapshot of doc wording) and the bot claims the test and the doc disagree, run that test on the PR tip before classifying. A red run confirms the claim; a green run is the disproof for the dismissal reply.
-- Do not skip when: n/a, since this is a verification shortcut. The third-pass lean toward dismissal misfires here: prose-pinning tests drift because earlier fix rounds edit the prose.
+- Do not skip when: n/a, since this is a verification shortcut. The three-pass stop rule does not skip running an existing contract test: prose-pinning tests drift because earlier fix rounds edit the prose.
 - Example signal: "Contract test omits the pre-fix wait" on a PR whose earlier fix commits reworded the pinned passage.
 - Source: one prose-pinning PR where the claim was real on pass 7 of 8.
 
