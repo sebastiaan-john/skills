@@ -20,7 +20,7 @@ I'm Sebastiaan. I like building complex things as simply as possible.
 - Comments earn their place. Concise function and class docstrings that explain behavior or usage a name and type do not convey are welcome, including for internal code. Keep them in sync with the code. Skip narration, phase labels, and conversation history. Keep constraints, legal notices, and tool directives.
 - I run the dev servers. Never start one that competes with mine on shared ports or a shared Convex deployment; attach to the running one, or work in a worktree with its own deployment, and stop anything you started.
 - Reproduce bugs when feasible, find the cause, and verify the change on the real feature path. State any verification limit.
-- Run the existing checks. Add durable tests where they protect meaningful behavior, sized like the neighboring tests. No regression tests for deletions, no scratch checks promoted to tests. A test that needs a sleep to pass is wrong.
+- Run the existing checks. Add a test only where a regression would cost money, expose another user's data or a secret, lose a user's work, or break a contract with an external service or client, and no type, lint or existing test would catch it. Size it like the neighboring tests. UI behavior, timing, pure helpers and copy are proven by using the feature, not by a test. No regression tests for deletions, no scratch checks promoted to tests. A test that needs a sleep to pass is wrong.
 
 ## Proof
 
