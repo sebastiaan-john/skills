@@ -35,7 +35,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills`, `~/
 |---|---|
 | Implementation lifecycle | `poteto-mode` (playbooks for bug fix, perf, feature, refactor, large change, prototype, merge conflicts, PR prep, babysit, shipping, autonomous run, handoff, session pickup) |
 | Understanding | `how`, `why`, `research`, `recall`, `explain` (ground-up lesson on any topic), `explainer-video` (narrated Manim video of a PR, issue, or answer) |
-| Design before code | `architect`, `grilling` (with a `grill-with-docs` entry point), `codebase-design`, `domain-modeling` (owns `GLOSSARY.md` and ADRs), `improve-codebase-architecture`, `setup-ts-deep-modules` (enforces deep-module boundaries with `dependency-cruiser`) |
+| Design before code | `architect`, `grilling` (with a `grill-with-docs` entry point), `codebase-design`, `domain-modeling` (owns `GLOSSARY.md`), `improve-codebase-architecture`, `setup-ts-deep-modules` (enforces deep-module boundaries with `dependency-cruiser`) |
 | Debugging | `tdd`, `diagnosing-bugs` |
 | Review | `review` (one subagent per lane in `skills/review/references/lanes/`: behavior lanes prove bugs with a run, shape lanes name what a simpler shape removes; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `correct` (make a repeated mistake impossible) |
 | Parallel work | `swarm`, `arena` |

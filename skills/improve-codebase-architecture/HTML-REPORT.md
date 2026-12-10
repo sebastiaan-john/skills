@@ -48,7 +48,7 @@ The diagrams carry the weight; prose is sparse. Each candidate is one `<article>
 - **Problem**: one sentence. What hurts.
 - **Solution**: one sentence. What changes.
 - **Wins**: bullets, ≤6 words each. e.g. "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
-- **ADR callout** (if applicable): one line in an amber-tinted box.
+- **Rejected-before callout** (if applicable): one line in an amber-tinted box.
 
 If a diagram needs a paragraph to be understood, redraw the diagram.
 

@@ -19,7 +19,7 @@ Call the Skill tool with "codebase-design" first and use its glossary exactly fo
 - If the user named a direction (a module, a subsystem, a pain point), take it, and skip the inference below.
 - Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
 
-Read `GLOSSARY.md` and any ADRs in that area first. Then spawn a sub-agent with a fresh context window to walk the codebase organically and note where it experiences friction:
+Read `GLOSSARY.md` and `docs/decisions.md`, where they exist, for that area first. Then spawn a sub-agent with a fresh context window to walk the codebase organically and note where it experiences friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow**?
@@ -35,7 +35,7 @@ Write a self-contained HTML file to the OS temp directory so nothing lands in th
 
 Build the report from [HTML-REPORT.md](HTML-REPORT.md): one card per candidate with a before/after diagram and a recommendation strength, ending with a top recommendation.
 
-**ADR conflicts**: surface a candidate that contradicts an existing ADR only when the friction warrants reopening the ADR, and mark it in the card (_"contradicts ADR-0007, but worth reopening because…"_).
+**Designs already rejected**: surface a candidate that `docs/decisions.md` records as rejected only when the friction warrants reopening it, and mark it in the card (_"rejected before because…, but worth reopening because…"_).
 
 Hold interface proposals for the grilling loop. After the file is written, ask the user: "Which of these would you like to explore?"
 
@@ -45,5 +45,5 @@ Once the user picks a candidate, call the Skill tool with "grilling" to walk the
 
 Call the Skill tool with "domain-modeling" and update `GLOSSARY.md` as decisions crystallize, including a new term when a deepened module is named after a concept the glossary lacks.
 
-- **User rejects the candidate with a load-bearing reason?** Offer an ADR: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Offer only when a future explorer would need the reason to avoid re-suggesting it; skip ephemeral reasons ("not worth it right now") and self-evident ones.
+- **User rejects the candidate with a load-bearing reason?** Offer an entry in `docs/decisions.md`: _"Want me to record this in `docs/decisions.md` so future architecture reviews don't re-suggest it?"_ Offer only when a future explorer would need the reason to avoid re-suggesting it; skip ephemeral reasons ("not worth it right now") and self-evident ones.
 - **Want to explore alternative interfaces for the deepened module?** Use codebase-design's `DESIGN-IT-TWICE.md`.
