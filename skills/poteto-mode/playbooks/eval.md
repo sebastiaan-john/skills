@@ -1,10 +1,8 @@
 ### Eval
 
-**You own the experiment design. Plan, blind, run, synthesize.**
+Compare a proposed skill or prompt with the current version. Keep the comparison hidden from the agents doing the work.
 
-Evals test how a change affects agent behavior before promoting it: a new skill variant, a structural change, a prompt tweak. The failure mode is the observer effect: an agent that knows it's being evaluated behaves differently, so candidates run blind.
-
-**Non-negotiables for blinding:**
+**Blinding**
 
 - No `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate`, or `arena` in any directory, file, or prompt the candidate sees.
 - The candidate prompt looks like an organic user request that states the goal, not the meta: "build me a small todo cli", not "show me how you follow the skill".
@@ -12,16 +10,14 @@ Evals test how a change affects agent behavior before promoting it: a new skill 
 - Name directories and slugs as a user might (project-shaped), not `candidate-1` or `agent-a`.
 - Candidates never learn other candidates exist.
 - The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from. Two judge runs with different prompts don't compare; the calibration drifts.
 
-**Steps:**
+**Steps**
 
-1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only.
-2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
-3. **Author one organic prompt.** What a user would type, with no leakage of what's being measured.
-4. **Spawn N parallel candidates** on different engines per the **arena** skill's Phase B. Each works in its own sanitized dir; same prompt to each.
-5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. When Phase C skips the judge, say so and grade alone; a promotion then rests on your reading only.
-6. **Grade from transcripts, not self-report.** Read each candidate's transcript from the active workspace's session store (locations and the cross-workspace limit in **Session pickup** step 1) and note which files it actually opened. Citing a skill is not reading its file, and reading it is not applying it. Grade from the files it really read plus the shape of the code.
-7. **Read every candidate output yourself** end to end and compare to the judge's verdict when there is one. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
+1. Decide which observable results would justify the change. Write checks for them before the run. Reserve a short rubric for judgments the checks cannot settle.
+2. Choose realistic user requests. For a trigger change, include a request that should leave the skill idle.
+3. For each task and model, run both versions in separate fresh environments. Keep the prompt, starting files, tools and reasoning effort identical. Use the delegation guide for isolation. When comparing models, hold the skill fixed.
+4. Check the outputs and the active workspace's transcripts (see **Session pickup**, step 1). Confirm which files each agent read and whether it saw the other version. Report missing runs and contamination.
+5. Run the checks first. If judgment still matters, use **Arena**, Phase C, to ask one blind judge to grade both sets together against the same rubric. If no independent judge is available, disclose that you graded alone.
+6. Read the outputs yourself. Investigate disagreements and repeat close comparisons when another run could change the decision.
 
-**Reply:** variant under test, rubric, per-candidate notes, the judge's verdict or that no judge ran, your synthesis, and a recommendation for whether to promote the variant.
+**Reply:** Show the paired results and any limits. Recommend keeping, revising or dropping the change.

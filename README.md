@@ -38,7 +38,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills`, `~/
 | Design before code | `architect`, `grilling` (with a `grill-with-docs` entry point), `codebase-design`, `domain-modeling` (owns `GLOSSARY.md`), `improve-codebase-architecture`, `setup-ts-deep-modules` (enforces deep-module boundaries with `dependency-cruiser`) |
 | Debugging | `tdd`, `diagnosing-bugs` |
 | Review | `review` (one subagent per lane in `skills/review/references/lanes/`: behavior lanes prove bugs with a run, shape lanes name what a simpler shape removes; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `correct` (make a repeated mistake impossible) |
-| Parallel work | `swarm`, `arena` |
+| Parallel work | `swarm`, `arena`, `council` (ask three providers the same question with `/council`, or say "ask the council" for independent advice or a scored code review) |
 | Verification | `create-verification-skill` (drive the app and prove a feature), `create-formal-verification-skill` (check one property over every order or input, where tests rarely reach) |
 | Continuity | `handoff`, `show-me-your-work` |
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, build from a design) |
@@ -50,7 +50,7 @@ Project-specific skills (Clerk, a repo's verification skill) belong in that proj
 
 ## Models
 
-The lead is the model the session started on and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run Opus 5.5 under Claude, GPT-6.1 Sol under Codex, and Gemini 4 Neon under Antigravity, while the lead plans, reviews each diff, and verifies. Fable 5.2 and GPT-6 Astra are reserved for a final-verdict seat such as the arena cross-judge. `skills/poteto-mode/references/harness.md` has the routing and the isolation rule; the repo's `pstack-models.md` (installed to `~/.agents/`) holds the per-role choices, managed by `setup-pstack`. Review lanes run on Opus 5.5; `review panel` adds GPT-6.1 Sol for risky changes.
+The session model leads the task and handles tightly coupled work itself. For independent tasks, `pstack-models.md` lists the models for each role. The installer copies it to `~/.agents/`. Use `setup-pstack` to change those choices. The arena picks the first judge on a different provider from the lead. See `skills/poteto-mode/references/harness.md` for fallback models and isolation.
 
 `AGENTS.md` (Proof) sets the browser policy: `browse` runs a local headless Chrome, and nothing here uses Browserbase's cloud.
 

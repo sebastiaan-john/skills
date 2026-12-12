@@ -18,4 +18,4 @@ Maintain `pstack-models.md` at the skills repo root, installed to `~/.agents/pst
 
 `pstack-models.md` names the engine per role; its header comment and `harness.md` give the engine syntax (`claude:<model>`, `codex:<model>`, `antigravity:<model>`, `inherit`, `other`, optional effort suffix).
 
-Worker roles are `swarm workers` and `review lanes`. Panel roles are `arena runners`, `arena cross-judge pool`, `architect runners`, and `review panel`. A comma-separated list selects the engines for the comparison. `arena cross-judge pool` supplies options for one judge, not one judge per entry; arena's Phase C picks it. `review panel` names the engines that rerun each lane when `review` adds a panel.
+Worker roles are `swarm workers` and `review lanes`. Panel roles are `arena runners`, `arena cross-judge pool`, `architect runners`, `review panel` and `council members`. A comma-separated list selects the engines for the comparison. Arena's Phase C picks one judge from `arena cross-judge pool`. The engines in `review panel` rerun each selected lane. The three `council members` each review the whole request on a different provider.

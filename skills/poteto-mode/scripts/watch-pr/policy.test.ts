@@ -3,7 +3,6 @@ import { WatcherQueryError } from "./github.ts";
 import {
   applyQueueSnapshot,
   assessGitHubMerge,
-  classifyPr,
   createQueueState,
   evaluateQueue,
   planQueue,
@@ -85,7 +84,7 @@ describe("readiness truth table", () => {
     expect(snapshot.kind).toBe("open");
     if (snapshot.kind !== "open") throw new Error("expected open snapshot");
     expect(snapshot.ci.kind).toBe("ci-github-rejected");
-    expect(classifyPr(snapshot)).toMatchObject({
+    expect(selectTierMajorStackDecision([snapshot])).toMatchObject({
       kind: "blocker",
       blocker: { kind: "failing-checks" },
     });
@@ -195,7 +194,7 @@ it("attributes a stack wait to the PR whose checks are pending, not the bottom",
   expect(decision).toMatchObject({
     kind: "waiting",
     frontier: { number: 21 },
-    pending: [{ name: "upstack-build" }],
+    reason: { kind: "pending-checks", pending: [{ name: "upstack-build" }] },
   });
 });
 
@@ -209,7 +208,7 @@ it("waits on a draft while checks are pending, then reports the draft gate", asy
     pendingHistory: "omit",
     allowDraft: false,
   });
-  expect(classifyPr(pending).kind).toBe("waiting");
+  expect(selectTierMajorStackDecision([pending]).kind).toBe("waiting");
 
   const settled = await readSnapshot({
     reader: fakeReader({ facts: { isDraft: true } }),
@@ -217,7 +216,7 @@ it("waits on a draft while checks are pending, then reports the draft gate", asy
     pendingHistory: "omit",
     allowDraft: false,
   });
-  expect(classifyPr(settled)).toMatchObject({
+  expect(selectTierMajorStackDecision([settled])).toMatchObject({
     kind: "blocker",
     blocker: { kind: "merge-gate", reason: "draft-pr" },
   });
