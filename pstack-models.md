@@ -5,7 +5,7 @@
 swarm workers: claude:opus
 review lanes: claude:opus
 review panel: codex:gpt-6.1-sol
-council members: claude:opus(high), codex:gpt-6.1-sol(high), antigravity:gemini-4-neon(high)
+council members: claude:opus(high), codex:gpt-6.3-astra(high), antigravity:gemini-4-neon(high)
 arena runners: claude:opus, codex:gpt-6.1-sol, antigravity:gemini-4-neon
 architect runners: claude:opus, codex:gpt-6.1-sol, antigravity:gemini-4-neon
 arena cross-judge pool: claude:fable-5-2, codex:gpt-6.3-astra(medium)

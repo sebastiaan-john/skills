@@ -6,7 +6,9 @@ This stack runs in T3 Code, under its Claude, Codex, or Antigravity provider. T3
 
 The lead is whatever model the session was started on. It does coupled work itself and delegates only fan-out: independent slices, broad exploration, or work larger than one context window. For one chain of work, the lead at lower effort beats an orchestrator.
 
-When work does fan out, workers run Opus 5.5 under a Claude lead, GPT-6.1 Sol under a Codex lead, and Gemini 4 Neon under an Antigravity lead, while the lead plans, reviews each diff, and verifies. Reserve Fable and Astra for the arena cross-judge. Read `arena cross-judge pool` for the judge choices. If the role is missing, use `claude:fable-5-2` and `codex:gpt-6.3-astra(medium)` as the pool.
+When work does fan out, workers run Opus 5.5 under a Claude lead, GPT-6.1 Sol under a Codex lead, and Gemini 4 Neon under an Antigravity lead, while the lead plans, reviews each diff, and verifies.
+
+Reserve Fable for arena judging. Astra can judge arena runs and serve on council. Read `arena cross-judge pool` for the judge choices. If the role is missing, use `claude:fable-5-2` and `codex:gpt-6.3-astra(medium)` as the pool.
 
 Role choices live in `~/.agents/pstack-models.md` (installed from the skills repo), one line per role. Read it only when selecting a delegate. Engine notation:
 
