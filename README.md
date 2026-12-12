@@ -50,7 +50,7 @@ Project-specific skills (Clerk, a repo's verification skill) belong in that proj
 
 ## Models
 
-The lead is the model the session started on and does coupled work itself; Anthropic's measurements show an orchestrator loses to the same model at lower effort on single-chain work. Delegation is for fan-out, where workers run Opus 5.5 under Claude, GPT-6.1 Sol under Codex, and Gemini 4 Neon under Antigravity, while the lead plans, reviews each diff, and verifies. Fable 5.2 and GPT-6 Astra are reserved for a final-verdict seat such as the arena cross-judge. `skills/poteto-mode/references/harness.md` has the routing and the isolation rule; the repo's `pstack-models.md` (installed to `~/.agents/`) holds the per-role choices, managed by `setup-pstack`. Review lanes run on Opus 5.5; `review panel` adds GPT-6.1 Sol for risky changes.
+The session model leads the task and handles tightly coupled work itself. For independent tasks, `pstack-models.md` lists the models for each role. The installer copies it to `~/.agents/`. Use `setup-pstack` to change those choices. The arena picks the first judge on a different provider from the lead. See `skills/poteto-mode/references/harness.md` for fallback models and isolation.
 
 `AGENTS.md` (Proof) sets the browser policy: `browse` runs a local headless Chrome, and nothing here uses Browserbase's cloud.
 
