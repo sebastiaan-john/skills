@@ -29,7 +29,7 @@ Before starting `drive`, confirm nothing else is babysitting the same PRs. Two b
 
 | Blocker | Single PR you own | Stacked PR |
 |---|---|---|
-| Branch behind its base | Check the PR's `isInMergeQueue` field first. Leave queued branches alone. Update from the current base and recheck only when GitHub confirms the PR is outside the queue. Get permission before rewriting shared history. | Name the branch that needs an update and leave the stack to its owner. |
+| Branch behind its base | Query GitHub GraphQL for `PullRequest.isInMergeQueue` first. Leave queued branches alone. Update from the current base and recheck only when GitHub confirms the PR is outside the queue. Get permission before rewriting shared history. | Name the branch that needs an update and leave the stack to its owner. |
 | Merge conflict | Rebase onto the base, resolve, push | Report which branch needs the rebase and stop on that PR. Do not restack, force-push, or resubmit the stack; the owner does that. Name trunk drift the rebase must reconcile. |
 | Review thread from a person | Fix or answer, cite the commit | Same, in the lowest PR that owns the code |
 | Bot comment | Triage per `../references/bugbot-triage.md`: fix only reproducible failures reachable by real callers with a red-first proof, dismiss with the disproof on the thread, or ask the user. Never churn code to quiet a bot. Stop after three bot-fix passes, or earlier when bot-driven fixes or added tests substantially expand the diff beyond the PR's goal, and hand remaining threads to the user. | Same. If the owning PR already merged, the fix is a new PR on top of the stack, appended to the frozen queue list. |

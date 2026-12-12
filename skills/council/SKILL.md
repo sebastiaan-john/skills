@@ -11,9 +11,9 @@ Use only when the user asks to convene the council. A question about council or 
 
 1. State the decision and the exact material under review. When implementing a change, address known issues and outstanding PR feedback first, then run the relevant checks. Skip fixes to an approach the user wants to replace.
 2. Read `council members` in `~/.agents/pstack-models.md`. A user selection overrides it. Use one model per provider at high effort unless explicitly configured otherwise. If the role is missing, use the three worker models in `../poteto-mode/references/harness.md`. Verify availability through T3. Report missing members and ask before substituting.
-3. Give everyone the same request, constraints, revision or proposal, and evidence. Ask for an independent recommendation, the strongest objection and what would change their mind. For code reviews only, include the project's test policy and verification results. Ask each member to score the change out of 10, show how to reproduce each defect, flag redundant tests and accept run evidence where the project requires no permanent test.
+3. Give everyone the same request, constraints, revision or proposal, and evidence. Ask for an independent recommendation, the strongest objection and what would change their mind. For code reviews only, share the project's test policy and verification results and ask each member for a score out of 10. Ask code reviewers to show how to reproduce each defect, flag redundant tests and accept run evidence where the project requires no permanent test.
 4. Launch the three read-only delegates in parallel using the delegation guide. Keep the other answers private until the round ends.
-5. Check findings as they arrive. Keep the shared checkout unchanged until its readers finish. Give non-blocking reviewers a separate snapshot so you can proceed without them. Treat late results as feedback and omit their scores.
+5. Check findings as they arrive. Keep the shared checkout unchanged until its readers finish. Wait for every member unless the user marks one as non-blocking. Give that member a separate snapshot and proceed without waiting. Treat late results as feedback and omit their scores.
 
 ## Decide
 
