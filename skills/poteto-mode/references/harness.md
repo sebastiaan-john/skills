@@ -6,16 +6,16 @@ This stack runs in T3 Code, under its Claude, Codex, or Antigravity provider. T3
 
 The lead is whatever model the session was started on. It does coupled work itself and delegates only fan-out: independent slices, broad exploration, or work larger than one context window. For one chain of work, the lead at lower effort beats an orchestrator.
 
-When work does fan out, workers run Opus 5.5 under a Claude lead, GPT-6.1 Sol under a Codex lead, and Gemini 4 Neon under an Antigravity lead, while the lead plans, reviews each diff, and verifies. Reserve Fable and Astra for the arena cross-judge. Use the versions in `arena cross-judge pool` when configured.
+When work does fan out, workers run Opus 5.5 under a Claude lead, GPT-6.1 Sol under a Codex lead, and Gemini 4 Neon under an Antigravity lead, while the lead plans, reviews each diff, and verifies. Reserve Fable and Astra for the arena cross-judge. Read `arena cross-judge pool` for the judge choices. If the role is missing, use `claude:fable-5-2` and `codex:gpt-6.3-astra(medium)` as the pool.
 
 Role choices live in `~/.agents/pstack-models.md` (installed from the skills repo), one line per role. Read it only when selecting a delegate. Engine notation:
 
 - `claude:<model>`, `codex:<model>`, or `antigravity:<model>`: the provider and a model it lists.
 - `inherit`: the parent's model, with no override.
 - `other`: the provider the lead is not on, GPT-6.1 Sol under a Claude lead and Opus 5.5 under a Codex or Antigravity lead.
-- An optional effort suffix, `claude:opus(high)`, `codex:gpt-6.1-sol(xhigh)`, or `antigravity:gemini-4-neon(high)`, sets the reasoning level (`effort` under Claude, `reasoningEffort` under Codex, `thought_level` under Antigravity) when the harness exposes one for that model. Without a suffix the harness default applies.
+- An optional effort suffix, `claude:opus(high)`, `codex:gpt-6.1-sol(xhigh)`, or `antigravity:gemini-4-neon(high)`, sets the reasoning level (`effort` under Claude, `reasoningEffort` under Codex, `thought_level` under Antigravity) when the harness exposes one for that model.
 
-Start each spawn from the role's line, then size the effort to the job: one step up for the hardest or subtlest work, one or two down for routine slices such as a mechanical edit or a file search. Change only the effort, never the family the role names, so a panel stays diverse.
+Keep an explicit effort setting unless the user overrides it. For roles without one, start at the provider default. Raise it one step for difficult work or lower it one or two steps for routine work such as a file search. Keep the model family the role names.
 
 Resolve an engine through the harness's capability listing before choosing a path: `claude:` to its Claude provider, `codex:` to its Codex provider, `antigravity:` to its Antigravity provider, the model matched against what the listing shows. T3 ships built-in provider instances that do not appear in its settings file, so never assume an engine is missing. When no listed provider serves the engine, say so and substitute another model only when the user agrees, as T3 requires. Report the resolved model when the harness returns it, and avoid duplicate resolved models in a cross-model panel unless repeated attempts were requested.
 

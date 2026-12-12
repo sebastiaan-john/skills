@@ -38,7 +38,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills`, `~/
 | Design before code | `architect`, `grilling` (with a `grill-with-docs` entry point), `codebase-design`, `domain-modeling` (owns `GLOSSARY.md`), `improve-codebase-architecture`, `setup-ts-deep-modules` (enforces deep-module boundaries with `dependency-cruiser`) |
 | Debugging | `tdd`, `diagnosing-bugs` |
 | Review | `review` (one subagent per lane in `skills/review/references/lanes/`: behavior lanes prove bugs with a run, shape lanes name what a simpler shape removes; fix and panel modes), `simplify`, `zero-tech-debt` (rework a change from its intended end state), `correct` (make a repeated mistake impossible) |
-| Parallel work | `swarm`, `arena` |
+| Parallel work | `swarm`, `arena`, `council` (ask three providers the same question with `/council`, or say "ask the council" for independent advice or a scored code review) |
 | Verification | `create-verification-skill` (drive the app and prove a feature), `create-formal-verification-skill` (check one property over every order or input, where tests rarely reach) |
 | Continuity | `handoff`, `show-me-your-work` |
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, build from a design) |
