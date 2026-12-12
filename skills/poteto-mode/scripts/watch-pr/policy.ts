@@ -245,7 +245,7 @@ export function selectTierMajorStackDecision(
 ): T.StackDecision {
   const blocker = firstBlocker(rows, allowDraft);
   if (blocker) return { kind: "blocker", blocker };
-  // Only branches outside the merge queue require a manual base update.
+  // Queued mode uses firstBlocker directly. Ordinary mode cannot infer queue membership.
   for (const row of rows)
     if (row.kind === "open" && row.facts.mergeStateStatus === "BEHIND")
       return {

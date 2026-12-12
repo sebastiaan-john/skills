@@ -110,7 +110,7 @@ function renderBlocker(blocker: T.MergeBlocker | StatusQueryBlocker): string {
     case "merge-gate": {
       const actions = {
         "closed-without-merge": "restore or remove the closed PR from the queued stack",
-        behind: "update the branch from its base and recheck",
+        behind: "check queue membership before updating from the base. Leave queued branches alone",
         "draft-pr": "mark the PR ready for review before waiting for the merge queue",
         "changes-requested": "resolve the changes-requested review before waiting for the merge queue",
       };
