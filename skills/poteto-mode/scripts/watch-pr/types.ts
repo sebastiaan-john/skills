@@ -178,6 +178,7 @@ export interface MergedPr {
 }
 export type MergeGateReason =
   | "closed-without-merge"
+  | "behind"
   | "draft-pr"
   | "changes-requested";
 export type MergeBlocker =
@@ -230,27 +231,19 @@ export type QueryFailure =
       readonly detail: string;
       readonly rawValue: string;
     };
-/**
- * `frontier` names the lowest unmerged PR that is actually waiting, and
- * `pending` is that PR's checks only. Pooling every row's pending under the
- * bottom PR's number misattributed upstack waits to the frontier.
- *
- * This decision serves single and `--stack` mode. Queued mode deliberately
- * reports its own merge frontier instead: when that PR is blocker-free it
- * emits a merge-queue wait that ignores upstack pending, because upstack
- * checks do not block the frontier's merge. That is the Python watcher's
- * contract, not an attribution bug.
- */
+export type PendingReason =
+  | { readonly kind: "pending-checks"; readonly pending: NonEmpty<PendingCheck> }
+  | { readonly kind: "mergeability-pending" };
+export type WaitReason =
+  | PendingReason
+  | { readonly kind: "merge-queue"; readonly unmergedCount: number };
+
+// Queued mode waits on the bottom unmerged PR. Other modes name the PR that is waiting.
 export interface WaitingDecision {
   readonly kind: "waiting";
   readonly frontier: PrContext;
-  readonly pending: NonEmpty<PendingCheck>;
+  readonly reason: PendingReason;
 }
-export type PrDecision =
-  | { readonly kind: "blocker"; readonly blocker: MergeBlocker }
-  | WaitingDecision
-  | { readonly kind: "ready"; readonly pr: ReadyPr }
-  | { readonly kind: "merged"; readonly pr: MergedPr };
 export type StackDecision =
   | { readonly kind: "blocker"; readonly blocker: MergeBlocker }
   | WaitingDecision
@@ -285,12 +278,7 @@ export type ProgressVerdict =
     })
   | (Progress<"WAITING"> & {
       readonly frontier: PrContext;
-      readonly reason:
-        | {
-            readonly kind: "pending-checks";
-            readonly pending: NonEmpty<PendingCheck>;
-          }
-        | { readonly kind: "merge-queue"; readonly unmergedCount: number };
+      readonly reason: WaitReason;
     })
   | (Progress<"ADVANCE", "queued-stack"> & {
       readonly merged: PrContext;
@@ -333,10 +321,7 @@ export type BlockerVerdict =
     });
 export type TimeoutVerdict = Terminal<"TIMEOUT", 5> & {
   readonly reason:
-    | {
-        readonly kind: "pending-checks";
-        readonly pending: NonEmpty<PendingCheck>;
-      }
+    | PendingReason
     | { readonly kind: "status-unavailable"; readonly failure: QueryFailure }
     | {
         readonly kind: "queued-stack";

@@ -1,3 +1,4 @@
+import { conflictBlocker, gateReason, mergeabilityPending } from "./policy.ts";
 import type * as T from "./types.ts";
 export const renderJson = (verdict: T.WatcherVerdict): string =>
   `${JSON.stringify(verdict)}\n`;
@@ -30,17 +31,19 @@ function reviewCell(row: T.PrSnapshot): string {
       ? `📝 ${open} open`
       : "✅";
 }
+const gateLabels = {
+  "closed-without-merge": "❌ closed",
+  behind: "⚠️ behind",
+  "draft-pr": "⏸ draft",
+  "changes-requested": "⚠️ changes requested",
+};
 function mergeCell(row: T.PrSnapshot): string {
   if (row.kind === "merged") return "✅ merged";
-  if (row.kind === "closed") return "❌ closed";
-  if (row.facts.isDraft) return "⏸ draft";
-  if (row.facts.reviewDecision === "CHANGES_REQUESTED")
-    return "⚠️ changes requested";
-  return row.facts.mergeable === "CONFLICTING" ||
-    row.facts.mergeStateStatus === "DIRTY" ||
-    row.facts.mergeStateStatus === "CONFLICTING"
-    ? "⚠️ conflict"
-    : "✅";
+  if (conflictBlocker(row)) return "⚠️ conflict";
+  const gate = gateReason(row, false);
+  if (gate) return gateLabels[gate];
+  if (row.facts.mergeStateStatus === "BEHIND") return gateLabels.behind;
+  return mergeabilityPending(row.facts) ? "⏳ checking mergeability" : "✅";
 }
 export function renderStatusTable(rows: T.NonEmpty<T.PrSnapshot>): string {
   const lines = ["| PR | CI | Review | Merge |", "| --- | --- | --- | --- |"];
@@ -105,16 +108,16 @@ function renderBlocker(blocker: T.MergeBlocker | StatusQueryBlocker): string {
       ].join("\n");
     }
     case "merge-gate": {
-      const action =
-        blocker.reason === "closed-without-merge"
-          ? "restore or remove the closed PR from the queued stack"
-          : blocker.reason === "draft-pr"
-            ? "mark the PR ready for review before waiting for the merge queue"
-            : "resolve the changes-requested review before waiting for the merge queue";
+      const actions = {
+        "closed-without-merge": "restore or remove the closed PR from the queued stack",
+        behind: "update the branch from its base and recheck",
+        "draft-pr": "mark the PR ready for review before waiting for the merge queue",
+        "changes-requested": "resolve the changes-requested review before waiting for the merge queue",
+      };
       return [
         `BLOCKER: ${blocker.reason}`,
         `pr=${blocker.pr.number}`,
-        `action=${action}`,
+        `action=${actions[blocker.reason]}`,
       ].join("\n");
     }
     case "status-query":
@@ -137,6 +140,8 @@ export function renderPretty(verdict: T.WatcherVerdict): string {
     case "STATUS":
       return renderStatusTable(verdict.rows);
     case "WAITING":
+      if (verdict.reason.kind === "mergeability-pending")
+        return `WAITING: GitHub is checking whether #${verdict.frontier.number} can merge\n`;
       return verdict.reason.kind === "pending-checks"
         ? `WAITING: frontier=#${verdict.frontier.number}; ${verdict.reason.pending.length} check${verdict.reason.pending.length === 1 ? "" : "s"} pending\n`
         : `WAITING: frontier=#${verdict.frontier.number} is blocker-free; waiting for merge queue (${verdict.reason.unmergedCount} PR${verdict.reason.unmergedCount === 1 ? "" : "s"} unmerged)\n`;
@@ -156,6 +161,8 @@ export function renderPretty(verdict: T.WatcherVerdict): string {
     case "COMPLETE":
       return `COMPLETE: queued stack merged (${verdict.queue.length} PR${verdict.queue.length === 1 ? "" : "s"})\n`;
     case "TIMEOUT":
+      if (verdict.reason.kind === "mergeability-pending")
+        return "TIMEOUT: GitHub is still checking mergeability\n";
       if (verdict.reason.kind === "pending-checks")
         return "TIMEOUT: checks still pending\n";
       if (verdict.reason.kind === "status-unavailable")

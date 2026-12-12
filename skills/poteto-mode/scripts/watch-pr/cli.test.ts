@@ -178,6 +178,37 @@ describe("main", () => {
     expect(verdict).toMatchObject({ kind: "READY", mode: "stack", scope: { kind: "stack" } });
   });
 
+  it("blocks an outdated PR even when checks pass", async () => {
+    const harness = testRuntime(fakeReader({ facts: { mergeStateStatus: "BEHIND" } }));
+    expect(await main(["--pr", "1", "--once"], harness.runtime)).toBe(6);
+    expect(JSON.parse(harness.stdout.at(-1) ?? "null")).toMatchObject({
+      kind: "BLOCKER",
+      blocker: { kind: "merge-gate", reason: "behind" },
+    });
+  });
+
+  for (const field of ["mergeable", "mergeStateStatus"] as const) {
+    it(`waits for GitHub to resolve ${field} before declaring a stack ready`, async () => {
+      const harness = testRuntime(fakeReader({ facts: { [field]: "UNKNOWN" } }));
+      const code = await main(["--stack", "--stack-prs", "1,2", "--once"], harness.runtime);
+      expect(code).toBe(5);
+      expect(JSON.parse(harness.stdout.at(-1) ?? "null")).toMatchObject({
+        kind: "TIMEOUT",
+        reason: { kind: "mergeability-pending" },
+      });
+    });
+  }
+
+  it("leaves an outdated branch in the merge queue", async () => {
+    const harness = testRuntime(fakeReader({ facts: { mergeStateStatus: "BEHIND" } }));
+    const code = await main(["--queued-stack", "--stack-prs", "1,2", "--once"], harness.runtime);
+    expect(code).toBe(5);
+    expect(JSON.parse(harness.stdout.at(-1) ?? "null")).toMatchObject({
+      kind: "TIMEOUT",
+      reason: { kind: "queued-stack" },
+    });
+  });
+
   it("bypasses the queue machine for queued-stack status-only", async () => {
     const reader = fakeReader();
     const harness = testRuntime(reader);
