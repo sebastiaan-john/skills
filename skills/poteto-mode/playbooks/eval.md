@@ -18,6 +18,4 @@ Compare a proposed skill or prompt with the current version. Keep the comparison
 3. For each task and model, run both versions in separate fresh environments. Keep the prompt, starting files, tools and reasoning effort identical. Use the delegation guide for isolation. When comparing models, hold the skill fixed.
 4. Check the outputs and the active workspace's transcripts (see **Session pickup**, step 1). Confirm which files each agent read and whether it saw the other version. Report missing runs and contamination.
 5. Run the checks first. If judgment still matters, use **Arena**, Phase C, to ask one blind judge to grade both sets together against the same rubric. If no independent judge is available, disclose that you graded alone.
-6. Read the outputs yourself. Investigate disagreements and repeat close comparisons when another run could change the decision.
-
-**Reply:** Show the paired results and any limits. Recommend keeping, revising or dropping the change.
+6. Read the outputs yourself. Investigate disagreements and repeat close comparisons when another run could change the decision. Show paired results and limits with a recommendation.

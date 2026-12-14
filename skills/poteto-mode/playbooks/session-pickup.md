@@ -7,5 +7,3 @@
 3. Name what remains. If the goal is already met, cite the evidence and stop. If the approach no longer fits, explain the smallest change that would still meet the goal. After a rebase, use `git range-diff` to check that the intended changes survived.
 4. Route the remaining work to the matching playbook and pick the verdict: continue the execution, ship a finished recommendation, ratify or override a prior conclusion, or postmortem a failed run. The routed playbook owns the remaining work.
 5. Before reporting done, verify the final outcome against the original goal on the real artifact. A passing prior self-report is not the proof.
-
-**Reply:** where the prior agent stopped, what you inherited vs redid (ideally nothing redone), the resume point, and the outcome.

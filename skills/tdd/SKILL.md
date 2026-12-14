@@ -5,7 +5,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 # Test-Driven Development
 
-TDD is the red → green loop. This reference makes the loop produce tests worth keeping, and every section applies on every cycle.
+Use this loop for tests the user requested or that qualify under `AGENTS.md`.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect the decisions in `docs/decisions.md` (if it exists) for the area you're touching.
 
@@ -19,7 +19,7 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 Tests live at **seams**: the places where a module's interface lets you observe behavior without reaching inside.
 
-**Name the seams first.** Before writing any test, write down the seams under test with a one-line note on what each catches and misses. If the seam choice is ambiguous or shapes a new public interface, confirm it with the user before writing tests; otherwise proceed so reversible work does not stall.
+Choose the public interface that exposes the behavior. Ask only if the choice requires a product decision.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" as a reference for the vocabulary.
 

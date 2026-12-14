@@ -5,18 +5,7 @@ description: Compare independent candidate designs or implementations and verify
 
 # Arena
 
-Fan out N parallel attempts at the same task. Read every candidate end to end. Pick the strongest as the base. Graft the best ideas from the others into it. Verify the synthesized result.
-
-## Start
-
-Open a todolist with one entry per phase before launching anything, so no phase silently disappears during the autonomous run.
-
-1. Frame
-2. Fan out
-3. Cross-judge
-4. Pick
-5. Graft
-6. Verify
+Fan out N parallel attempts at the same task. Pick the strongest as the base. Graft the best ideas from the others into it. Verify the synthesized result.
 
 ## Phase A: Frame
 
@@ -24,20 +13,18 @@ The N candidates receive the same prompt, so the prompt is the contract. Get it 
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric: 3-6 concrete gradeable criteria for *this* task. Concrete: `Adds a --dry-run flag that skips writes`. Vague: `code is correct`. The rubric is the picker's tool in Phase D; candidates only see the task.
-3. Pick the runners. Use `arena runners` from `~/.agents/pstack-models.md` when present, otherwise the Model routing section of the delegation guide (`~/.agents/skills/poteto-mode/references/harness.md`), and spawn per that guide. Honor a requested candidate count and use distinct models when available. Spawn more when the arena covers multiple design directions. Use the same engine N times when the work is generation-bound rather than judgment-sensitive.
-4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`).
+3. Select `arena runners` through the [delegation guide](../poteto-mode/references/harness.md). Honor a requested candidate count and use distinct models when available. Spawn more when the arena covers multiple design directions. Use the same engine N times when the work is generation-bound rather than judgment-sensitive.
+4. Give each candidate an isolated checkout or a separate directory under the configured scratch location.
 
 ## Phase B: Fan out
 
-Spawn all N delegates in one message, in the background, each with the task, the path to the shared grounding, its own output path, and instructions to produce both the artifact and a short rationale.
-
-The rationale is mandatory: it names the alternatives the candidate considered and what it rejected, which tells you whether its structure is principled or accidental and makes Phase E grafting reliable.
+Launch independent delegates concurrently, each with the task, the path to the shared grounding, its own output path, and instructions to produce both the artifact and a short rationale explaining the alternatives considered and why they were rejected.
 
 If a candidate fails to produce output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After every Phase B candidate completes, spawn one read-only judge delegate on an engine from `arena cross-judge pool` in `~/.agents/pstack-models.md` when present, otherwise an independent judge chosen through the delegation guide. The judge never runs on the lead's provider: take the first pool entry on another provider, and when none can run, skip the judge and say so. The judge sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs while you read in Phase D. A judge spawned while candidates are still writing sees partial or empty outputs and reports them as dropouts.
+After every Phase B candidate completes, spawn one read-only judge delegate using `arena cross-judge pool` through the delegation guide. The judge never runs on the lead's provider: take the first pool entry on another provider, and when none can run, skip the judge and say so. The judge sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs while you read in Phase D. A judge spawned while candidates are still writing sees partial or empty outputs and reports them as dropouts.
 
 ## Phase D: Pick a base
 

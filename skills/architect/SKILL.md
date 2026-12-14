@@ -23,7 +23,7 @@ During implementation, revise the sketch when evidence shows a missing requireme
 
 ## Delegation
 
-Independent candidate work uses the `architect runners` role through `../poteto-mode/references/harness.md`, or the guide's Model routing when the role is unset. Give each runner the same problem, distinct evaluation criteria, and `references/runner-prompt.md`.
+Independent candidate work uses the `architect runners` role through `../poteto-mode/references/harness.md`. Give each runner the same problem, distinct evaluation criteria, and `references/runner-prompt.md`.
 
 ## Result
 
