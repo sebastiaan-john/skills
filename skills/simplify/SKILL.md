@@ -1,48 +1,10 @@
 ---
 name: simplify
-description: Simplify a working change before review by removing unnecessary complexity, repetition, and excessive comments within scope.
+description: Simplify a working change within its existing scope, preserving behavior.
 ---
-Review changes in the current branch, or in the scope the user specifies. Apply these criteria without changing behavior. Only touch code in that scope, and run the relevant existing checks after changes.
 
-## Word choice in code and comments
+Work on the requested paths or the current branch diff. Find the state, parameters, branches or layers the change can do without. Derive values from their owner and remove competing representations. Check callers before deleting compatibility code.
 
-Variable names, function names, and comments are all prose. Apply Orwell's rules ("Politics and the English Language") to each:
+Use one name for each concept. Drop words the enclosing module already supplies. Preserve established technical terms. Keep a comment when it explains a constraint a better name cannot express.
 
-> Never use a long word where a short one will do.
-> 
-> If it is possible to cut a word out, always cut it out.
-> 
-> Never use the passive where you can use the active.
-> 
-> Never use a foreign phrase, a scientific word, or a jargon word if you can think of an everyday English equivalent.
-
-Prefer familiar words, but retain established domain and technical terms when they describe the operation precisely.
-
-### Names
-
-1. **One word per concept, one concept per word.** Keep a vocabulary. If `sync` names "pulling remote changes," it cannot also name "flushing edits to disk;" rename one of them.
-2. **Cut words the context already carries.** A module named `workspaceWatcher` does not need `startNativeWorkspaceWatcher`; `watchWorkspace` says the same thing.
-3. **Choose names that expose the relevant meaning.** `baseline` works when the scope makes the comparison clear; a more specific name is better when several baselines coexist. Do not trade precision for word count.
-
-### Comments
-
-Beyond the comment rule in `AGENTS.md`:
-
-- Prefer clearer names or a simpler local expression over adding an explanation. Complexity or side effects alone do not justify a doc comment.
-- Document a function only when the docstring adds caller information, and shorten overlong explanations without losing their useful content.
-- 🗑️ If a comment restates code whose behavior is self-evident, delete it.
-
-## Code structure
-
-1. **Inverted pyramid.** Within a file, lead with the exported or significant functions and push helpers below them.
-2. **Related concepts over monoliths.** Break a large file into modules that each own one concept.
-3. **Combine overlapping concepts.** If two types, functions, or constants overlap significantly, merge them. The fewer distinct concepts a reader must hold in their head, the better.
-4. **Use shared code.** Common utilities (ex. file path parsing) may exist in the codebase already. Check for library or utility functions before inlining.
-5. **Derivability.** Compute a value from values already in scope instead of passing or storing it separately. Removing derivable state often simplifies signatures, types, and control flow in one move. Example: an `isDirty` parameter that is always `editorContent !== baseline` can be dropped.
-
-## Overfitting
-
-Code must stand on its own. If a change only makes sense to someone who watched it happen (this conversation, this PR), it is overfitted. Write for the reader who arrives with no history.
-
-- If a name or comment needs the conversation to be understood, rewrite it against the codebase's own vocabulary.
-- **No backwards compatibility with unshipped code.** Supporting an old signature, alias, or data shape that only existed earlier in the same branch is compatibility with something that was never deployed. Delete the old path and update its callers.
+Apply only changes that remove complexity. Run the relevant checks and verify the affected flow.

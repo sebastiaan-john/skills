@@ -1,12 +1,8 @@
 ---
 name: research
-description: Research a topic, docs, or API facts in primary sources on a background agent and save the findings as a Markdown file in the repo.
+description: Research a topic or API using primary sources. Save findings only when requested.
 ---
 
-Spin up a **background agent** with a fresh context window to do the research, so you keep working while it reads.
+Check the claims that matter against current official docs, source code, specifications or first-party data. Cite each source near the claim it supports and identify any gaps.
 
-Its job:
-
-1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
-2. Write the findings to a single Markdown file, citing each claim's source.
-3. Save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible and say where.
+Answer in chat. When the user requests a saved report, use the requested path or the project's notes convention. Otherwise save it as Markdown in the configured scratch directory or the OS temp directory. Link to the result. Delegate only independent questions where parallel research helps.

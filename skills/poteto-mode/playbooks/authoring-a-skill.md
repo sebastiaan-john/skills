@@ -7,5 +7,3 @@ Load `writing-for-agents` first. It owns the writing rules, and its `SKILL-MECHA
 3. Validate frontmatter and relative references. For a manual skill, Claude and Antigravity read `disable-model-invocation`, while Codex reads `agents/openai.yaml`; set both. Preserve intended scheduling behavior when changing invocation policy.
 4. Check representative trigger and non-trigger examples, and one realistic execution path when feasible. For executable helpers, run focused behavior tests. For prompt changes, compare real task outcomes when available (**Eval** runs that comparison blind); a static check establishes consistency but cannot prove model quality.
 5. Deliver according to the task's stopping point: **Opening a PR** for an authorized pstack delivery, or the local diff when requested. Install the edited skill globally only when installation is in scope.
-
-**Reply:** the changed behavior, why it helps, verification performed, and anything still requiring a real task trial.

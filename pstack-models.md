@@ -1,7 +1,8 @@
 # pstack per-role engine choices, installed to ~/.agents/pstack-models.md.
 # Engine syntax: claude:<model> | codex:<model> | antigravity:<model> | inherit | other, optional effort suffix (high).
-# other is the provider the lead is not on: codex:gpt-6.1-sol under Claude, claude:opus under Codex or Antigravity.
+# 'inherit' keeps the session model. 'other' selects the first default worker on another provider.
 # Runner panels are comma-separated lists, one delegate per entry. The cross-judge pool lists options for one judge.
+default workers: claude:opus, codex:gpt-6.1-sol, antigravity:gemini-4-neon
 swarm workers: claude:opus
 review lanes: claude:opus
 review panel: codex:gpt-6.1-sol

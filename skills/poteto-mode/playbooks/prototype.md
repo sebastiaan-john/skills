@@ -1,8 +1,6 @@
 ### Prototype
 
-**You own the design decision, not the code. The prototype is a throwaway instrument; the real build follows Feature.** For "prototype", "mock it up", "sketch this", "try this layout", or exploring a UI, interaction, or layout before committing. Also for settling an empirical fork (which behavior, which timing, which approach) by observing it run, when you would otherwise ask the human a question a quick sketch could answer for you.
-
-The one playbook where "smallest change" and the verification bar invert. Speed over polish, code quality does not matter, no planning. The rigor is in picking the right design cheaply. Be bold: propose variations the user didn't ask for, throw an approach away and try another.
+Use a throwaway prototype to settle a design or behavior question before committing to an implementation.
 
 1. Scope the decision the prototype exists to make: which layout, which interaction, which density, or for an empirical fork which behavior, timing, or approach. No decision means no prototype; route to Feature.
 2. When the design space is open, gather prior art and summarize it as a moodboard of themes, palettes, and layouts and let the user pick directions before building.
@@ -10,5 +8,3 @@ The one playbook where "smallest change" and the verification bar invert. Speed 
 4. When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled so the user can name it.
 5. Verify on the matching surface. For a visual decision, screenshot each variant via the project's verification skill and drive the interaction; the eye is the test. For a behavioral or timing decision, observe the thing you are deciding by logging the timing, printing the output, or watching the render.
 6. Present alternatives, evidence, and a recommendation through an available file preview or local server. For a visual decision, wait for the user's pick before editing real components. Continue the chosen direction through **Feature** only when implementation is authorized.
-
-**Reply:** the variants explored, the evidence (screenshots for a visual decision, the observed output or timing for a behavioral one), tradeoffs, your recommendation, and the scratch path. Say plainly that the prototype is throwaway.

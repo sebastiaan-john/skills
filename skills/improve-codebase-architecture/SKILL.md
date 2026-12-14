@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones, for testability and AI-navigability.
 
-Call the Skill tool with "codebase-design" first and use its glossary exactly for architecture. Use the project's `GLOSSARY.md` for domain names: if it defines "Order," write "the Order intake module," not "the FooBarHandler" or "the Order service." ADRs in `docs/adr/` record decisions this command does not re-litigate.
+Call the Skill tool with "codebase-design" first and use its glossary exactly for architecture. Use the project's `GLOSSARY.md` for domain names: if it defines "Order," write "the Order intake module," not "the FooBarHandler" or "the Order service."
 
 ## Process
 
@@ -31,7 +31,7 @@ Apply the **deletion test** to anything you suspect is shallow.
 
 ### 2. Present candidates as an HTML report
 
-Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
+Write `architecture-review-<timestamp>.html` as a self-contained file in the configured scratch location or, if none is set, the OS temp directory. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
 
 Build the report from [HTML-REPORT.md](HTML-REPORT.md): one card per candidate with a before/after diagram and a recommendation strength, ending with a top recommendation.
 
