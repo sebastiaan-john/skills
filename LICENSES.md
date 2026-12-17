@@ -4,7 +4,7 @@ Skills in this repository adapted from other authors, all under the MIT license.
 
 | Skills | Source | Copyright notice |
 |---|---|---|
-| `council` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Copyright (c) 2026 Theo Browne |
+| `catch-up`, `council` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Copyright (c) 2026 Theo Browne |
 | `poteto-mode`, `architect`, `arena`, `swarm`, `how`, `why`, `recall`, `reflect`, `setup-pstack`, `show-me-your-work`, `create-verification-skill`, `create-formal-verification-skill`, `unslop` (including technical writing), `typescript-best-practices`, `review` (review criteria and lanes), `correct`, `poteto-agent` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) | Copyright (c) 2026 Lauren Tan |
 | `tdd`, `research`, `grilling`, `grill-with-docs`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `setup-ts-deep-modules`, `diagnosing-bugs`, `wizard`, `writing-for-agents`, `review` (spec lane), `reflect` (retro categories), `poteto-mode/playbooks/handoff.md` and the rollback guidance in `opening-a-pr.md` | [mattpocock/skills](https://github.com/mattpocock/skills) | Copyright (c) 2026 Matt Pocock |
 | `interface` (motion, gestures, vocabulary, review references) | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Copyright (c) 2026 Emil Kowalski |
