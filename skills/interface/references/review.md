@@ -35,6 +35,7 @@ Default to flagging. Approval is earned. A transition that runs but feels sluggi
 
 Once confirmed, each of these is at least P1 whatever the surface, and never averaged down because the surface is minor:
 
+- A new duplicate of an existing component or a local override that bypasses it without an explicit redesign request. Confirm against a shipped caller and show how reuse covers the requirement.
 - An interactive control with no accessible name.
 - A keyboard-reachable control with no visible focus indicator.
 - A control or path reachable by pointer but not by keyboard.

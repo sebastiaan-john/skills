@@ -31,7 +31,7 @@ Add a specialist only for a specific risk the reviewer cannot cover well. Give t
 
 ## Verdict and fixes
 
-Keep the revision stable while reviewers work. Verify each claim yourself on that revision. Merge duplicates by cause. Drop unreachable failures and speculative refactors. Lead with the most consequential proven bugs, then useful simplifications and verification limits. Separate existing problems from defects introduced by the diff. Only proven new bugs and regressions block a PR. Explain how to reproduce them and give file and line references.
+Keep the revision stable while reviewers work. Verify each claim yourself on that revision. Merge duplicates by cause. Drop unreachable failures and speculative refactors. Lead with the most consequential proven bugs, then useful simplifications and verification limits. Separate existing problems from defects introduced by the diff. Only proven new bugs and regressions block a PR. These include verified violations of the UI reuse requirement in the [UI lane](references/lanes/ui.md). Explain how to reproduce them and give file and line references.
 
 In fix mode, work on the target branch. Establish checks for the affected behavior, apply verified changes within scope, and rerun the checks and real flow. Undo any simplification that changes behavior. Follow the project test policy. Defer proposals that substantially expand the change.
 

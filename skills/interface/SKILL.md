@@ -7,6 +7,12 @@ description: Build, review, polish, or name web interface behavior, motion, and 
 
 Craft over decoration: every detail serves the user. How often someone meets a detail decides how quiet it has to be, so a keyboard action repeated hundreds of times a day earns no animation while a first-run moment can carry delight. Apply a detail to every sibling surface or not at all.
 
+## Before a mock or UI edit
+
+Follow **UI implementation** in the global AGENTS.md. Find the closest production caller by feature or visible text and trace its imports through layout, composed controls and primitives. Check variants, slots and behavior supplied by providers. Name the files you will reuse and any gap before coding.
+
+Render the real components with fixture data in isolation. If a team provider prevents reuse on an admin page, separate the team data from the shared navigation and supply different links. Keep collapse, mobile navigation and keyboard behavior in one place. If a mock cannot render the real component, disclose the stand-in and use the real component for implementation.
+
 ## Routing
 
 | Task | Read |
@@ -36,7 +42,6 @@ When the repository installs Jakub Krehel's `better-*` skills (look for `.agents
 - Use strong custom easing curves rather than the built-in CSS easings, and `ease-out` for anything entering or exiting.
 - Give keyboard-driven and 100+/day actions no animation.
 - Keep hit areas at least 40x40px, 44x44px in touch-heavy UI, and never overlapping.
-- Reuse the project's existing tokens, primitives, and components before inventing new ones.
 - Verify visually. Run the UI, walk every state, and watch motion in slow motion before claiming it works.
 - Skip gradients, glow, and decorative blur unless the product's language already uses them.
 

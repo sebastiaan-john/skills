@@ -22,6 +22,13 @@ I'm Sebastiaan. I like building complex things as simply as possible.
 - Reproduce bugs when feasible, find the cause, and verify the change on the real feature path. State any verification limit.
 - Run the existing checks. Add a test only where a regression would cost money, expose another user's data or a secret, lose a user's work, or break a contract with an external service or client, and no type, lint or existing test would catch it. Size it like the neighboring tests. UI behavior, timing, pure helpers and copy are proven by using the feature, not by a test. No regression tests for deletions, no scratch checks promoted to tests. A test that needs a sleep to pass is wrong.
 
+## UI implementation
+
+- In an existing product, start every UI change, including mocks, prototypes, small fixes and delegated work, by reading the closest shipped screen and tracing its imports. Before writing UI, name the components you will reuse.
+- Use the highest-level component that fits, from the page layout and navigation down to individual controls. A new sidebar made of shared buttons still duplicates the sidebar. If the existing component almost fits, compose it or extend it minimally. Preserve its responsive layout, keyboard and pointer behavior, accessibility and saved preferences.
+- Keep the product’s typography, spacing, colors, radii, shadows, icons, motion and component variants. Never copy a component’s markup or override its appearance locally to match a mock. For a genuinely missing component, explain what you checked, which requirement is missing and why composition or extension would be worse.
+- Before delivery, inspect the diff for parallel implementations and local style overrides. Fix them and exercise the shared behavior on both the changed screen and an existing caller. Screenshots alone cannot prove reuse.
+
 ## Proof
 
 Done means observed, not inferred. Accepted forms:
@@ -47,7 +54,8 @@ Done means observed, not inferred. Accepted forms:
 
 ## Visual work
 
-- Before substantial UI, layout, or product-copy implementation, gather references (Mobbin, and the product's named competitors) and build distinct static mocks with realistic data in an isolated artifact directory. Wait for my pick. The approved mock is the spec: before reporting the implementation, compare it to the mock region by region and name every deviation.
+- Before substantial UI, layout or product-copy implementation, inspect the product first. Gather references from Mobbin and named competitors for layout and interaction ideas. Build distinct mocks with realistic fixtures in isolation using the product’s components, styles and layouts. Vary the flow and information hierarchy. Wait for my pick.
+- Mock approval covers UX and layout. Replacing shared components or changing the design language takes an explicit request. Before reporting, compare the result region by region with the approved mock and the existing product. Name deviations from both.
 - In a T3 reply, embed each mock, screenshot, or video as `![alt](/absolute/path.png)`. T3 serves the file to whatever device I read on, so it needs no upload. Write every space in the path as `%20` (`/path/to/my%20folder/screenshot.png`). A literal space ends the Markdown link, and I see raw text instead of the image.
 - In a T3 reply, link a dev server or a running mock by the `localhost` address it prints, such as `http://localhost:5391`. T3 Code tunnels that address to the machine the server runs on, so it opens from every device I read on.
 - Outside a T3 reply (PR descriptions, Linear, Slack), give a URL I can open from where I am. A local path or localhost link is not a deliverable there; upload to the project's bucket or another reachable host. Publish only where hosting is already authorized.
