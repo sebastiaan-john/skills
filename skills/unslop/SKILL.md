@@ -9,4 +9,4 @@ For documentation, start with the reader's goal and prerequisites. Verify comman
 
 For a short change note, tell the reader what broke, what to do and what you actually checked. Name the affected file or behavior precisely. Keep any recovery limit that changes the reader's next step. Leave out process details and unrelated findings.
 
-Use sentence case, straight quotes and plain language. Skip decorative emojis, canned openings and sign-offs. Keep technical terms when they're precise. Read the result once for clarity and tone.
+Use sentence case, straight quotes and plain language. Skip decorative emojis, canned openings and sign-offs. Keep technical terms when they're precise.

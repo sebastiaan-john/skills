@@ -1,5 +1,0 @@
-interface:
-  display_name: "Handoff"
-  short_description: "Stop cleanly and write a resume document"
-policy:
-  allow_implicit_invocation: false

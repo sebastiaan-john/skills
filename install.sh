@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install this repository's skills, agents, shared instructions, and model routing.
 # Usage: ./install.sh [--prune]
-# --prune removes only previously recorded owned skills no longer provided.
+# --prune removes only previously recorded owned skills and agents no longer provided.
 # SKILLS_INSTALL_ROOT selects an isolated destination; the default is $HOME.
 # Existing instruction files at symlink destinations are saved as <file>.bak.
 # A gitignored AGENTS.local.md or CLAUDE.local.md is appended to the installed copy.
@@ -14,7 +14,7 @@ for arg in "$@"; do
   case "$arg" in
     --prune) PRUNE=1 ;;
     -h|--help)
-      grep '^#' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,/^$/s/^# \{0,1\}//p' "$0"
       exit 0 ;;
     *) echo "unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
@@ -39,18 +39,35 @@ AGENT_DEFS_DIR="$AGENTS_HOME/agents"
 CLAUDE_AGENTS_DIR="$INSTALL_ROOT/.claude/agents"
 LOCKFILE="$AGENTS_HOME/.skill-lock.json"
 OWNED_FILE="$AGENTS_HOME/.skills-repo-owned"
+OWNED_AGENTS_FILE="$AGENTS_HOME/.skills-repo-owned-agents"
 
 mkdir -p "$AGENTS_DIR" "$CLAUDE_DIR" "$CODEX_DIR" "$GEMINI_DIR" "$AGENT_DEFS_DIR" "$CLAUDE_AGENTS_DIR"
 
-previous_names=" "
-if [ -f "$OWNED_FILE" ]; then
-  while IFS= read -r name || [ -n "$name" ]; do
-    case "$name" in
-      ''|.|..|*[!a-zA-Z0-9._-]*) echo "invalid owned skill name: $name" >&2; exit 1 ;;
-    esac
-    previous_names="$previous_names$name "
-  done < "$OWNED_FILE"
-fi
+# Prints the names recorded in an ownership file, space-separated. A name that could leave its directory is an error.
+read_owned() {
+  local file="$1" kind="$2" name names=" "
+  if [ -f "$file" ]; then
+    while IFS= read -r name || [ -n "$name" ]; do
+      case "$name" in
+        ''|.|..|*[!a-zA-Z0-9._-]*) echo "invalid owned $kind name: $name" >&2; return 1 ;;
+      esac
+      names="$names$name "
+    done < "$file"
+  fi
+  printf '%s' "$names"
+}
+
+write_owned() {
+  local file="$1" name sorted tmp
+  shift
+  sorted="$(for name in "$@"; do echo "$name"; done | LC_ALL=C sort -u)"
+  tmp="$(mktemp "$file.XXXXXX")"
+  if [ -n "$sorted" ]; then echo "$sorted" > "$tmp"; fi
+  mv "$tmp" "$file"
+}
+
+previous_names="$(read_owned "$OWNED_FILE" skill)"
+previous_agents="$(read_owned "$OWNED_AGENTS_FILE" agent)"
 
 repo_names=" "
 copied=0
@@ -78,9 +95,11 @@ for skill_md in "$REPO_DIR"/skills/*/SKILL.md; do
   copied=$((copied + 1))
 done
 
+repo_agents=" "
 for agent_md in "$REPO_DIR"/agents/*.md; do
   [ -e "$agent_md" ] || continue
   fname="$(basename "$agent_md")"
+  repo_agents="$repo_agents$fname "
   cp "$agent_md" "$AGENT_DEFS_DIR/$fname"
   rm -rf "$CLAUDE_AGENTS_DIR/$fname"
   ln -s "../../.agents/agents/$fname" "$CLAUDE_AGENTS_DIR/$fname"
@@ -110,11 +129,11 @@ link_instruction() {
   echo "  ✓ $name -> $link"
 }
 
-if stage_instructions "$REPO_DIR/AGENTS.md"; then
+if stage_instructions "$REPO_DIR/global/AGENTS.md"; then
   link_instruction "AGENTS.md" "$INSTALL_ROOT/.codex/AGENTS.md"  "../.agents/AGENTS.md"
   link_instruction "AGENTS.md" "$INSTALL_ROOT/.gemini/AGENTS.md" "../.agents/AGENTS.md"
 fi
-if stage_instructions "$REPO_DIR/CLAUDE.md"; then
+if stage_instructions "$REPO_DIR/global/CLAUDE.md"; then
   link_instruction "CLAUDE.md" "$INSTALL_ROOT/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
 fi
 
@@ -136,13 +155,18 @@ if [ "$PRUNE" -eq 1 ]; then
     rm -rf "$AGENTS_DIR/$name" "$CLAUDE_DIR/$name" "$CODEX_DIR/$name" "$GEMINI_DIR/$name"
     pruned=$((pruned + 1))
   done
+  for name in $previous_agents; do
+    case "$repo_agents" in *" $name "*) continue ;; esac
+    echo "  pruning owned agent: $name"
+    rm -f "$AGENT_DEFS_DIR/$name" "$CLAUDE_AGENTS_DIR/$name"
+    pruned=$((pruned + 1))
+  done
 else
   repo_names="$repo_names$previous_names"
+  repo_agents="$repo_agents$previous_agents"
 fi
 
-owned_tmp="$(mktemp "$OWNED_FILE.XXXXXX")"
-trap 'rm -f "$owned_tmp"' EXIT
-for name in $repo_names; do echo "$name"; done | LC_ALL=C sort -u > "$owned_tmp"
-mv "$owned_tmp" "$OWNED_FILE"
+write_owned "$OWNED_FILE" $repo_names
+write_owned "$OWNED_AGENTS_FILE" $repo_agents
 
-echo "Pruned $pruned orphaned skill(s)."
+echo "Pruned $pruned orphaned skill(s) and agent(s)."
