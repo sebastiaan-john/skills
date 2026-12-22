@@ -1,6 +1,6 @@
 # Licenses and attribution
 
-Skills in this repository adapted from other authors, all under the MIT license. Each row carries the upstream copyright notice; the MIT permission notice below applies to all of them. Everything else is covered by the repository's `LICENSE`.
+Skills in this repository adapted from other authors, under the MIT license unless the row says otherwise. Each row carries the upstream copyright notice; the MIT permission notice below applies to every MIT row. Everything else is covered by the repository's `LICENSE`.
 
 | Skills | Source | Copyright notice |
 |---|---|---|
@@ -9,6 +9,7 @@ Skills in this repository adapted from other authors, all under the MIT license.
 | `tdd`, `research`, `grilling`, `grill-with-docs`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `diagnosing-bugs`, `writing-for-agents`, `review` (spec lane), `poteto-mode/playbooks/handoff.md` and the rollback guidance in `opening-a-pr.md` | [mattpocock/skills](https://github.com/mattpocock/skills) | Copyright (c) 2026 Matt Pocock |
 | `interface` (motion, gestures, vocabulary, review references) | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Copyright (c) 2026 Emil Kowalski |
 | `interface/references/details/`, and the object, verb, recovery, and denial rules in `clarify/REFERENCE.md` | [detaildotdesign/skill](https://github.com/detaildotdesign/skill) | detaildotdesign (MIT per its README) |
+| `interface/references/new-direction.md` (modified from `frontend-design` at commit `41bbe19`: condensed, writing section removed, limited to work without an existing look) | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Anthropic, Apache License 2.0, full text in `skills/interface/LICENSE-frontend-design.txt` |
 | `simplify` | [bholmesdev/skills](https://github.com/bholmesdev/skills) | Copyright (c) 2026 Ben Holmes |
 | `review` (break lane, removed signals, finding status, cheaper-fix order), `interface/references/color.md` and `build-design.md`, the icon, layout, typography, and accessibility additions to `baseline.md`, the blockers-on-sight and incomplete-change lists in `interface/references/review.md`, `clarify` writing rules and copy patterns | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | Copyright (c) 2026 Jakub Krehel |
 | `browse` | [browserbase/skills](https://github.com/browserbase/skills) | Copyright (c) 2024 Browserbase Inc. |

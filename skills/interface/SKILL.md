@@ -1,6 +1,6 @@
 ---
 name: interface
-description: Build, review, polish, or name web interface behavior, motion, and visual details.
+description: Build, review, polish, or name web interface behavior, motion, and visual details, or set the visual direction for a new page or product.
 ---
 
 # Interface
@@ -24,6 +24,7 @@ Render the real components with fixture data in isolation. If a team provider pr
 | Propose new motion | `references/review.md` part 3, with values from `references/motion.md` |
 | Name an effect | `references/vocabulary.md` |
 | Labels, errors, empty states, and other product copy | the `clarify` skill |
+| New page or product with no existing look, or an explicit request for a new one | `references/new-direction.md`, then `references/baseline.md` |
 | Landing or marketing page | `references/landing-pages.md`, then `references/baseline.md` |
 | Build from a Figma file or a design image | `references/build-design.md`, then `references/baseline.md` |
 | Color system, tokens, palette, contrast | `references/color.md` |
