@@ -1,6 +1,6 @@
 # Landing pages
 
-For marketing pages, tool pages and model pages. In an existing product, the shipped home page sets the look: start from its components, type, colors and section shapes. A new visual direction needs an explicit request.
+For marketing pages, tool pages and model pages. In an existing product, the shipped home page sets the look: start from its components, type, colors and section shapes. A new visual direction needs an explicit request. With that request, or when no shipped look exists, set the direction with `new-direction.md` first.
 
 ## Start from the search
 

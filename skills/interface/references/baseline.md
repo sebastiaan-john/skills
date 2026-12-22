@@ -99,7 +99,7 @@ Type sizing, tracking, and leading:
 - **Leading tracks size inversely.** Tight on large headings, looser on body copy. Increase it for scripts with tall ascenders and descenders, and tighten it for dense, information-heavy UI.
 - **Build hierarchy from weight, size, and leading as a set**, not from size alone. Weight adds presence without taking more space.
 - **Respect the user's text-size setting.** Scale layout with the text, using `rem` or `em` spacing rather than fixed pixels, so a larger font does not break the layout.
-- **Default to the platform system font** before a custom face. It already ships optical sizing, tracking tables, and legibility tuning. Override only with a reason.
+- **In product UI, default to the platform system font** before a custom face. It already ships optical sizing, tracking tables, and legibility tuning. Override only with a reason. For a new visual direction, `new-direction.md` picks the typefaces.
 
 ```css
 :root { font: 100%/1.5 system-ui, sans-serif; }

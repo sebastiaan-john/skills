@@ -42,7 +42,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills`, `~/
 | Parallel work | `swarm`, `arena`, `council` (ask three providers the same question with `/council`, or say "ask the council" for independent advice or a scored code review) |
 | Verification | `create-verification-skill` (drive the app and prove a feature) |
 | Continuity | `catch-up` (say "catch me up" to check whether an old thread still needs work and update its branch), `show-me-your-work` |
-| Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, build from a design) |
+| Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, new visual direction, build from a design) |
 | Writing | `unslop` (including technical writing), `clarify`, `unlecture` (cut lectures, invented restrictions, CYA friction, and decorative eyebrows across copy, UI, prompts, and skills), `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
 | Language and framework | `typescript-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns` (rule sources; `review`'s `react` lane applies them to diffs) |
 | Tools and config | `browse` (local headless browser for proof screenshots), `sync-skills` (roll out merged skills to every linked machine) |
