@@ -47,7 +47,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills`, `~/
 | Language and framework | `typescript-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns` (rule sources; `review`'s `react` lane applies them to diffs) |
 | Tools and config | `browse` (local headless browser for proof screenshots), `sync-skills` (roll out merged skills to every linked machine) |
 
-Project-specific skills (Clerk, a repo's verification skill) belong in that project's `.claude/skills`, not here.
+Keep project-specific workflows such as verification in the project. Run `python3 -I -B skills/sync-skills/audit.py` to list independent global skills and lockfiles in checkouts under `~/Developer` and `~/.t3/worktrees`. The audit reads ownership records and paths without running skill code.
 
 ## Models
 

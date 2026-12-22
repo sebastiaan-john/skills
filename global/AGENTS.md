@@ -43,7 +43,8 @@ Done means observed, not inferred. Accepted forms:
 
 - `poteto-mode` carries nontrivial implementation through design, coding, review, verification, and PR delivery. Simple edits and narrow questions stay in one agent. PR delivery includes local commits, a real PR, and driving it to merge-ready; merging and deploying happen when I ask, which I usually do in the same message.
 - Delegate independent work, broad exploration, or independent review when it helps. State file ownership before concurrent edits and verify delegate claims before acting on them.
-- Load a skill when I name it or when its description matches the task. Read only the references the task needs. My request overrides a skill's procedure; if a skill is missing or broken, use another path and say so.
+- Install or update third-party skills only when I explicitly ask. Verify the publisher and review the files first. Skip marketplace copies listed in a checkout's `skills-lock.json`, including their symlinks. Use project-owned skills, the shared skills repo or official docs instead.
+- Load an eligible skill when I name it or when its description matches the task. Read only the references the task needs. My request overrides a skill's procedure. If a skill is missing or broken, use another path and say so.
 - `unslop` applies to every prose surface: replies, comments, docs, commit messages, PR descriptions, and agent instructions. Load it once and keep applying it.
 
 ## Executor and machines

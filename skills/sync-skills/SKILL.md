@@ -25,8 +25,8 @@ Per machine:
 2. **Check it is clean.** Uncommitted changes, a stash, or commits on the checked-out branch that `origin` lacks stop the machine: report what is there and leave it. Other local branches do not stop it.
 3. **Fast-forward `main` to the target.** A `main` that has diverged from `origin/main` stops the machine. Move it only after showing that every commit `origin/main` lacks exists elsewhere (another remote or a pushed branch), and keep the old tip on a backup branch first.
 4. **Run the tests** with the command in the README's Editing section. A failure stops the machine before the install.
-5. **Run `./install.sh`.** Add `--prune` only when the user asked to remove stale skills, because it deletes files.
-6. **List the leftovers:** names in `~/.agents/skills` and `~/.agents/agents` that the checkout's `skills/` and `agents/` no longer provide.
+5. **Check for additions** with `python3 -I -B skills/sync-skills/audit.py` before installing. Include the findings in the machine report. Leave independent skills and project checkouts alone. Stop on a conflicting path before the installer overwrites it.
+6. **Run `./install.sh`.** Add `--prune` only when the user asked to remove stale skills, because it deletes files. List unmanaged agents in `~/.agents/agents`.
 
 ## 4. Verify
 
