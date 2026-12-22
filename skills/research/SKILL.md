@@ -5,4 +5,4 @@ description: Research a topic or API using primary sources. Save findings only w
 
 Check the claims that matter against current official docs, source code, specifications or first-party data. Cite each source near the claim it supports and identify any gaps.
 
-Answer in chat. When the user requests a saved report, use the requested path or the project's notes convention. Otherwise save it as Markdown in the configured scratch directory or the OS temp directory. Link to the result. Delegate only independent questions where parallel research helps.
+Answer in chat. Save a report only when the user requests one: use the requested path, else the project's notes convention, else Markdown in the configured scratch directory or the OS temp directory. Link to the saved file. Delegate only independent questions where parallel research helps.

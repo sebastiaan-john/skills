@@ -26,7 +26,7 @@ Per machine:
 3. **Fast-forward `main` to the target.** A `main` that has diverged from `origin/main` stops the machine. Move it only after showing that every commit `origin/main` lacks exists elsewhere (another remote or a pushed branch), and keep the old tip on a backup branch first.
 4. **Run the tests** with the command in the README's Editing section. A failure stops the machine before the install.
 5. **Run `./install.sh`.** Add `--prune` only when the user asked to remove stale skills, because it deletes files.
-6. **List the leftovers:** names in `~/.agents/skills` that the checkout's `skills/` no longer provides.
+6. **List the leftovers:** names in `~/.agents/skills` and `~/.agents/agents` that the checkout's `skills/` and `agents/` no longer provide.
 
 ## 4. Verify
 
@@ -41,4 +41,4 @@ Run the checks on this machine yourself. For another machine the delegate return
 
 ## Report
 
-One row per machine: commit before, commit after, how it was verified, leftover skills, and what stopped it. List the skipped machines. Say that running sessions keep the old skills and a new session picks up the new ones.
+One row per machine: commit before, commit after, how it was verified, leftovers, and what stopped it. List the skipped machines. Say that running sessions keep the old skills and a new session picks up the new ones.

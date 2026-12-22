@@ -18,28 +18,6 @@ Before rewriting, identify or ask for:
 
 If the user has not provided this context, infer it from surrounding UI and call out the assumption briefly.
 
-## Assess Current Copy
-
-Look for:
-
-- Jargon users may not know.
-- Ambiguity or multiple possible meanings.
-- Passive voice that hides the actor or next step.
-- Copy that is too wordy, too terse, or redundant.
-- Assumptions about knowledge the user may not have.
-- Missing context about what happened, why it matters, or what to do next.
-- Tone mismatch for the user's emotional state.
-- Inconsistent terminology across the flow.
-
-## Plan Improvements
-
-For each copy area, decide:
-
-- Primary message: the one thing users need to know.
-- Action needed: the next step, if any.
-- Tone: helpful, serious, reassuring, celebratory, apologetic, or neutral.
-- Constraints: length, layout, translation expansion, and screen-reader context.
-
 ## Rewrite Rules
 
 - Be specific: `Enter email` becomes `Enter your email address`.
@@ -61,18 +39,6 @@ For each copy area, decide:
 - Navigation: use user-facing domain language, not internal jargon.
 
 For weak/better examples, templates, and rules per string type, plus capitalization, settings, voice, accessibility, and translation, read [REFERENCE.md](REFERENCE.md).
-
-## Verification
-
-Check every rewrite for:
-
-- Comprehension: can users understand without extra context?
-- Actionability: do users know what to do next?
-- Brevity: is it as short as possible while still clear?
-- Consistency: does terminology match the rest of the product?
-- Tone: does it fit the user's moment?
-- Accessibility: do links, alt text, labels, and icon labels work without visual context?
-- Translation: are strings complete, contextual, and flexible enough to expand?
 
 ## Handoff
 

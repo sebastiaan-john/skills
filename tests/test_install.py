@@ -15,8 +15,10 @@ class InstallTest(unittest.TestCase):
         self.target = self.root / "target"
         self.repo.mkdir()
         shutil.copyfile(Path(__file__).resolve().parents[1] / "install.sh", self.repo / "install.sh")
-        (self.repo / "AGENTS.md").write_text("Shared preferences\n")
-        (self.repo / "CLAUDE.md").write_text("@AGENTS.md\n")
+        (self.repo / "global").mkdir()
+        (self.repo / "global/AGENTS.md").write_text("Shared preferences\n")
+        (self.repo / "global/CLAUDE.md").write_text("@AGENTS.md\n")
+        (self.repo / "AGENTS.md").write_text("Instructions for this repo only\n")
         self.skill("example")
 
     def skill(self, name):
@@ -36,6 +38,7 @@ class InstallTest(unittest.TestCase):
         unowned = self.target / ".agents/skills/independent"
         unowned.mkdir(parents=True)
         (unowned / "SKILL.md").write_text("Not managed by this repository\n")
+        self.skill("current")
         self.install("--prune")
         canonical = self.target / ".agents/skills/example"
         skill_links = [
@@ -59,7 +62,26 @@ class InstallTest(unittest.TestCase):
         self.assertFalse(canonical.exists())
         for link in skill_links:
             self.assertFalse(link.is_symlink())
+        self.assertTrue((self.target / ".claude/skills/current/SKILL.md").exists())
         self.assertTrue((unowned / "SKILL.md").exists())
+
+    def test_prune_removes_a_retired_agent_and_leaves_unowned_agents_alone(self):
+        agents = self.repo / "agents"
+        agents.mkdir()
+        (agents / "retired.md").write_text("Retired\n")
+        (agents / "current.md").write_text("Current\n")
+        unowned = self.target / ".claude/agents/mine.md"
+        unowned.parent.mkdir(parents=True)
+        unowned.write_text("Not managed by this repository\n")
+        self.install()
+        installed = [self.target / ".agents/agents/retired.md", self.target / ".claude/agents/retired.md"]
+        (agents / "retired.md").unlink()
+        self.install()
+        self.assertTrue(all(path.exists() for path in installed))
+        self.install("--prune")
+        self.assertFalse(any(path.exists() or path.is_symlink() for path in installed))
+        self.assertTrue((self.target / ".claude/agents/current.md").exists())
+        self.assertTrue(unowned.exists())
 
     def test_model_routing_file_is_copied_when_present(self):
         self.install()
@@ -84,7 +106,7 @@ class InstallTest(unittest.TestCase):
                 check=True, capture_output=True,
             )
         git("init", "-q")
-        git("add", "install.sh", "AGENTS.md", "CLAUDE.md", "skills")
+        git("add", "install.sh", "global", "skills")
         git("-c", "user.name=test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false",
             "commit", "-q", "-m", "initial")
         (self.repo / "AGENTS.local.md").write_text("private line\n")
@@ -115,15 +137,20 @@ class InstallTest(unittest.TestCase):
         self.assertTrue((self.target / ".agents/skills/example/SKILL.md").exists())
         self.assertEqual((self.target / ".agents/.skills-repo-owned").read_text(), "")
 
-    def test_invalid_ownership_record_cannot_escape_skill_directory(self):
-        self.install()
-        sentinel = self.target / ".agents/preserve"
-        sentinel.write_text("Keep\n")
-        (self.target / ".agents/.skills-repo-owned").write_text("../preserve\n")
-        result = self.install("--prune", check=False)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("invalid owned skill name", result.stderr)
-        self.assertEqual(sentinel.read_text(), "Keep\n")
+    def test_invalid_ownership_record_cannot_escape_its_directory(self):
+        for record, kind in [(".skills-repo-owned", "skill"), (".skills-repo-owned-agents", "agent")]:
+            with self.subTest(record=record):
+                self.install()
+                sentinel = self.target / ".agents/preserve"
+                sentinel.write_text("Keep\n")
+                owned = self.target / ".agents" / record
+                valid = owned.read_text()
+                owned.write_text("../preserve\n")
+                result = self.install("--prune", check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"invalid owned {kind} name", result.stderr)
+                self.assertEqual(sentinel.read_text(), "Keep\n")
+                owned.write_text(valid)
 
 
 if __name__ == "__main__":
