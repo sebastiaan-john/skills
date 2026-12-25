@@ -14,7 +14,7 @@ Personal skills, agent definitions, and shared instructions for T3 Code and its 
 | `skills/<name>/SKILL.md` | One skill with a one-line trigger description. |
 | `skills/<name>/references/` | Supporting material read only when the task needs it. |
 | `agents/` | The pstack implementation delegate. |
-| `bin/heavy` | Machine-wide queue for type checks, tests and builds, two at a time by default. |
+| `bin/heavy` | Machine-wide queue for type checks, tests and builds, two at a time by default. Runs of one or two test files have two slots of their own. |
 | `hooks/heavy-gate.py` | Hook that blocks those commands when an agent runs them without `heavy`. |
 | `install.sh`, `tests/` | Installer and its isolated tests. |
 | `LICENSE` | MIT license for this repository. |

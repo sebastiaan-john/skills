@@ -4,20 +4,54 @@
 # HEAVY_SLOTS of them at once. Slots are directories under HEAVY_DIR; a slot
 # whose holder pid is dead is reclaimed, so a SIGKILLed holder does not leak
 # capacity.
+# A run of one or two test files usually ends within seconds, so those runs
+# queue for slots of their own instead of behind a check that takes minutes.
 # Usage: heavy <command> [args...]
-#   HEAVY_SLOTS (default 2)  HEAVY_WAIT_SEC (default 1800)  HEAVY_DIR
+#   HEAVY_SLOTS (default 2)  HEAVY_SMALL_SLOTS (default 2)
+#   HEAVY_WAIT_SEC (default 1800)  HEAVY_DIR
 set -u
-SLOTS=${HEAVY_SLOTS:-2}
 WAIT=${HEAVY_WAIT_SEC:-1800}
 DIR=${HEAVY_DIR:-$HOME/.local/state/heavy}
 LOG=$DIR/heavy.log
 [ $# -gt 0 ] || { echo "usage: heavy <command> [args...]" >&2; exit 64; }
 mkdir -p "$DIR"
 
+# True for a test runner whose only filters are one or two existing test files.
+# Any other argument, such as a folder, makes the run a large one.
+is_small() {
+	runner= files=0 skip=
+	for arg in "$@"; do
+		if [ -n "$skip" ]; then
+			skip=
+			continue
+		fi
+		if [ -z "$runner" ]; then
+			case $arg in vitest | */vitest | test) runner=1 ;; esac
+			continue
+		fi
+		case $arg in
+		-t | --testNamePattern) skip=1 ;;
+		run | -*) ;;
+		*.test.[jt]s | *.test.[jt]sx)
+			[ -f "$arg" ] || return 1
+			files=$((files + 1))
+			;;
+		*) return 1 ;;
+		esac
+	done
+	[ "$files" -eq 1 ] || [ "$files" -eq 2 ]
+}
+
+if is_small "$@"; then
+	KIND=small SLOTS=${HEAVY_SMALL_SLOTS:-2}
+else
+	KIND=slot SLOTS=${HEAVY_SLOTS:-2}
+fi
+
 acquire() {
 	i=1
 	while [ "$i" -le "$SLOTS" ]; do
-		d=$DIR/slot-$i
+		d=$DIR/$KIND-$i
 		if mkdir "$d" 2>/dev/null; then
 			echo $$ > "$d/pid"
 			slot=$d
