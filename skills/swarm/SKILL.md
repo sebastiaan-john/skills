@@ -16,7 +16,7 @@ Fan out N parallel workers, wait, aggregate, and return one report.
 
 ## Phase B: Fan out
 
-Give each worker its slice, starting revision and separate writable paths or isolated checkout. Run independent workers concurrently. Collect results with evidence and report any dropout.
+Give each worker its slice, starting revision and separate writable paths or isolated checkout. Run independent workers concurrently, up to the [capacity](../poteto-mode/references/harness.md) of the machine, and queue the rest. Collect results with evidence and report any dropout.
 
 ## Phase C: Aggregate
 

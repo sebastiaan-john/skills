@@ -18,7 +18,7 @@ The N candidates receive the same prompt, so the prompt is the contract. Get it 
 
 ## Phase B: Fan out
 
-Launch independent delegates concurrently, each with the task, the path to the shared grounding, its own output path, and instructions to produce both the artifact and a short rationale explaining the alternatives considered and why they were rejected.
+Launch independent delegates concurrently, up to the [capacity](../poteto-mode/references/harness.md) of the machine, each with the task, the path to the shared grounding, its own output path, and instructions to produce both the artifact and a short rationale explaining the alternatives considered and why they were rejected.
 
 If a candidate fails to produce output, proceed with N-1 and note the dropout.
 
