@@ -14,6 +14,8 @@ Personal skills, agent definitions, and shared instructions for T3 Code and its 
 | `skills/<name>/SKILL.md` | One skill with a one-line trigger description. |
 | `skills/<name>/references/` | Supporting material read only when the task needs it. |
 | `agents/` | The pstack implementation delegate. |
+| `bin/heavy` | Machine-wide queue for type checks, tests and builds, two at a time by default. |
+| `hooks/heavy-gate.py` | Hook that blocks those commands when an agent runs them without `heavy`. |
 | `install.sh`, `tests/` | Installer and its isolated tests. |
 | `LICENSE` | MIT license for this repository. |
 | `LICENSES.md` | Attribution for skills adapted from other authors. |
@@ -27,6 +29,12 @@ SKILLS_INSTALL_ROOT=/tmp/stage ./install.sh   # stage without touching ~
 ```
 
 Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`. T3 Code's Claude and Antigravity providers read `~/.claude/skills` and `~/.gemini/config/skills` rather than `~/.agents/skills`, so the links are what make the skills visible there. Instructions land in `~/.agents/AGENTS.md` and `~/.agents/CLAUDE.md`, linked from `~/.codex/AGENTS.md`, `~/.gemini/AGENTS.md`, and `~/.claude/CLAUDE.md`. The installer records the skills it owns in `~/.agents/.skills-repo-owned` and the agents in `~/.agents/.skills-repo-owned-agents`; `--prune` removes only names it recorded earlier and no longer provides, and leaves skills claimed in `.skill-lock.json` alone. Start a new harness session after installing.
+
+`heavy` lands in `~/.agents/bin` and the hook in `~/.agents/hooks`, linked from `~/.local/bin/heavy` and `~/.claude/hooks/heavy-gate.py`. The installer registers no hook. For Claude Code, add this to `~/.claude/settings.json`. For Codex, put it in `~/.codex/hooks.json`, then trust it once with `/hooks`:
+
+```json
+{ "hooks": { "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "python3 -I \"$HOME/.agents/hooks/heavy-gate.py\"", "timeout": 10 }] }] } }
+```
 
 `global/AGENTS.md` and `global/CLAUDE.md` are my own working agreement, written in the first person. Installing them makes them your global instructions and moves any existing `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, or `~/.gemini/AGENTS.md` to `.bak`. Fork the repo and rewrite both files first, or copy only the skills you want from `skills/`.
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Install this repository's skills, agents, shared instructions, and model routing.
+# Install this repository's skills, agents, shared instructions, model routing, and the heavy queue.
 # Usage: ./install.sh [--prune]
 # --prune removes only previously recorded owned skills and agents no longer provided.
 # SKILLS_INSTALL_ROOT selects an isolated destination; the default is $HOME.
-# Existing instruction files at symlink destinations are saved as <file>.bak.
+# Existing files at symlink destinations are saved as <file>.bak.
 # A gitignored AGENTS.local.md or CLAUDE.local.md is appended to the installed copy.
 # It is read from the main checkout, so an install from a worktree appends it too.
 
@@ -118,7 +118,7 @@ stage_instructions() {
   fi
 }
 
-link_instruction() {
+link_file() {
   local name="$1" link="$2" rel="$3"
   if [ -e "$link" ] && [ ! -L "$link" ]; then
     mv "$link" "$link.bak"
@@ -130,16 +130,26 @@ link_instruction() {
 }
 
 if stage_instructions "$REPO_DIR/global/AGENTS.md"; then
-  link_instruction "AGENTS.md" "$INSTALL_ROOT/.codex/AGENTS.md"  "../.agents/AGENTS.md"
-  link_instruction "AGENTS.md" "$INSTALL_ROOT/.gemini/AGENTS.md" "../.agents/AGENTS.md"
+  link_file "AGENTS.md" "$INSTALL_ROOT/.codex/AGENTS.md"  "../.agents/AGENTS.md"
+  link_file "AGENTS.md" "$INSTALL_ROOT/.gemini/AGENTS.md" "../.agents/AGENTS.md"
 fi
 if stage_instructions "$REPO_DIR/global/CLAUDE.md"; then
-  link_instruction "CLAUDE.md" "$INSTALL_ROOT/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
+  link_file "CLAUDE.md" "$INSTALL_ROOT/.claude/CLAUDE.md" "../.agents/CLAUDE.md"
 fi
 
 if [ -e "$REPO_DIR/pstack-models.md" ]; then
   cp "$REPO_DIR/pstack-models.md" "$AGENTS_HOME/pstack-models.md"
   echo "  ✓ pstack-models.md -> $AGENTS_HOME/pstack-models.md"
+fi
+
+if [ -e "$REPO_DIR/bin/heavy" ]; then
+  mkdir -p "$AGENTS_HOME/bin" "$AGENTS_HOME/hooks" "$INSTALL_ROOT/.local/bin" "$INSTALL_ROOT/.claude/hooks"
+  # Replaced by rename: agents may be running the installed copy.
+  cp -p "$REPO_DIR/bin/heavy" "$AGENTS_HOME/bin/.heavy.new"
+  mv "$AGENTS_HOME/bin/.heavy.new" "$AGENTS_HOME/bin/heavy"
+  cp "$REPO_DIR/hooks/heavy-gate.py" "$AGENTS_HOME/hooks/heavy-gate.py"
+  link_file "heavy" "$INSTALL_ROOT/.local/bin/heavy" "../../.agents/bin/heavy"
+  link_file "heavy-gate.py" "$INSTALL_ROOT/.claude/hooks/heavy-gate.py" "../../.agents/hooks/heavy-gate.py"
 fi
 
 echo ""

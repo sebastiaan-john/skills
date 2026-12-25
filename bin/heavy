@@ -1,0 +1,58 @@
+#!/bin/sh
+# Runs a CPU- and RAM-heavy command (type check, tests, build) under a
+# machine-wide semaphore, so agents working in parallel cannot start more than
+# HEAVY_SLOTS of them at once. Slots are directories under HEAVY_DIR; a slot
+# whose holder pid is dead is reclaimed, so a SIGKILLed holder does not leak
+# capacity.
+# Usage: heavy <command> [args...]
+#   HEAVY_SLOTS (default 2)  HEAVY_WAIT_SEC (default 1800)  HEAVY_DIR
+set -u
+SLOTS=${HEAVY_SLOTS:-2}
+WAIT=${HEAVY_WAIT_SEC:-1800}
+DIR=${HEAVY_DIR:-$HOME/.local/state/heavy}
+LOG=$DIR/heavy.log
+[ $# -gt 0 ] || { echo "usage: heavy <command> [args...]" >&2; exit 64; }
+mkdir -p "$DIR"
+
+acquire() {
+	i=1
+	while [ "$i" -le "$SLOTS" ]; do
+		d=$DIR/slot-$i
+		if mkdir "$d" 2>/dev/null; then
+			echo $$ > "$d/pid"
+			slot=$d
+			return 0
+		fi
+		p=$(cat "$d/pid" 2>/dev/null || true)
+		if [ -n "$p" ]; then
+			kill -0 "$p" 2>/dev/null || rm -rf "$d"
+		elif [ -n "$(find "$d" -maxdepth 0 -mmin +1 2>/dev/null)" ]; then
+			rm -rf "$d"
+		fi
+		[ -d "$d" ] && i=$((i + 1))
+	done
+	return 1
+}
+
+slot=
+waited=0
+until acquire; do
+	if [ "$waited" -ge "$WAIT" ]; then
+		echo "heavy: no free slot after ${WAIT}s" >&2
+		exit 75
+	fi
+	sleep 2
+	waited=$((waited + 2))
+done
+
+release() { rm -rf "$slot"; }
+trap 'kill -TERM "$child" 2>/dev/null; wait "$child"; release; exit 143' INT TERM HUP
+start=$(date +%s)
+exec 3<&0
+"$@" <&3 &
+child=$!
+wait "$child"
+rc=$?
+release
+echo "$(date '+%F %T') pid $$ rc=$rc waited=${waited}s took=$(( $(date +%s) - start ))s: $*" >> "$LOG"
+exit $rc
