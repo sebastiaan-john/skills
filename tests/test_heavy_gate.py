@@ -37,6 +37,7 @@ ALLOWED = [
     "cat /tmp/tsc3.log; grep error /tmp/tsc3.log",
     "grep -E 'lint|tsc|vitest' package.json",
     'rg "a|bun tsc" docs',
+    "dir=node_modules/@scope/vitest; ls $dir",
     "bun run lint",
     "bun run check:docs",
     "xcodebuild -version",

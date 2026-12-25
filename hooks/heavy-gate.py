@@ -14,7 +14,7 @@ SEG_START = r"(?:^|[;&|({]|\$\(|\b(?:do|then|else|if|while|until)\s)\s*(?:!\s+)?
 ENV_ASSIGN = r"(?:env\s+)?(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*"
 WRAPPERS = r"(?:timeout\s+(?:-k\s*\S+\s+|-\S+\s+)*\S+\s+|time\s+|nice\s+(?:-n\s*\d+\s+)?)*"
 RUNNER = r"(?:(?:bun|bunx|npx|pnpm|pnpx|yarn|npm)\s+(?:-\S+\s+)*(?:run\s+|exec\s+|x\s+)?)?"
-TOOL = r"(?:\S*/)?(?:tsc|tsgo|vitest|jest|playwright\s+test|vite\s+build|next\s+build)"
+TOOL = r"(?:[^\s=]*/)?(?:tsc|tsgo|vitest|jest|playwright\s+test|vite\s+build|next\s+build)"
 # A suffix names a part of the script, as in `test:unit`. Light parts of
 # `check`, such as `check:docs`, pass.
 SCRIPT = (
