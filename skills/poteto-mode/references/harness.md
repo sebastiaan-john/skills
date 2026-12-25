@@ -14,6 +14,12 @@ Resolve provider and model names through T3's capability listing. Pass an explic
 
 Follow T3's rules for native agents and `delegate_task`. Give each delegate a self-contained brief with the goal, permitted paths, constraints, relevant evidence and how to verify the result. A fresh reviewer needs the current revision and prior dismissals. Pass important context directly when the delegate cannot see the conversation.
 
+## Capacity
+
+Delegates share one machine, and each one that builds, tests or runs an app also starts compilers, servers and browsers. Check the load average and free memory before starting another of those. When the machine is busy, queue the rest and start one as another finishes. A limit from the user or their local instructions comes first. Read-only delegates cost little and can run together.
+
+Put this in the brief of a delegate that runs an app: stop your servers, browsers and simulators as soon as you have the proof. After you cancel a delegate, check that its processes are gone.
+
 ## Isolation
 
 Read-only reviewers can share the checkout. Give parallel writers separate paths or isolated checkouts. For a separate checkout, use T3's isolation option so it tracks and cleans up the worktree. Confirm the starting commit and account for uncommitted changes, which the delegate does not receive.
