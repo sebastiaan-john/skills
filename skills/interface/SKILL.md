@@ -1,6 +1,6 @@
 ---
 name: interface
-description: Build, review, polish, or name web interface behavior, motion, and visual details, or set the visual direction for a new page or product.
+description: Use before a web UI edit, including a small component change or approved mock. Also covers reviews, motion, polish, naming and new visual direction.
 ---
 
 # Interface

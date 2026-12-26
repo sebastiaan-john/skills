@@ -1,4 +1,5 @@
 @AGENTS.md
+@skills/unslop/SKILL.md
 
 ## Models
 

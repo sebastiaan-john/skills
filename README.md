@@ -68,7 +68,7 @@ The session model leads the task and handles tightly coupled work itself. For in
 Edit the source here, then install. `writing-for-agents` holds the writing rules. A new skill needs frontmatter with `name` and a short `description`, and any referenced files. For a manual-only skill, Claude and Antigravity use `disable-model-invocation: true`, and Codex uses `agents/openai.yaml` with `policy.allow_implicit_invocation: false`.
 
 ```bash
-python3 -B -m unittest discover -s tests -v
+heavy python3 -B -m unittest discover -s tests -v
 bash -n install.sh
 ```
 

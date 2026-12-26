@@ -10,6 +10,10 @@ import re
 import sys
 
 QUOTED = re.compile(r"'[^']*'|\"(?:\\.|[^\"\\])*\"", re.S)
+# Ignore data passed to cat, but keep shell scripts such as bash <<EOF visible.
+HEREDOC = re.compile(
+    r"""(\bcat[ \t][^\n;&|<]*<<-?[ \t]*(['"]?)(\w+)\2[^\n;&|]*\n).*?^\t*\3[ \t]*$""", re.M | re.S,
+)
 SEG_START = r"(?:^|[;&|({]|\$\(|\b(?:do|then|else|if|while|until)\s)\s*(?:!\s+)?"
 ENV_ASSIGN = r"(?:env\s+)?(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*"
 WRAPPERS = r"(?:timeout\s+(?:-k\s*\S+\s+|-\S+\s+)*\S+\s+|time\s+|nice\s+(?:-n\s*\d+\s+)?)*"
@@ -22,6 +26,11 @@ SCRIPT = (
     r"(?:(?:build|test|typecheck|type-check|tsc)(?::[\w-]+)*"
     r"|check(?::(?:fast|tests|types|static))?|lint:types)"
 )
+PYTHON_TEST = (
+    r"(?:(?:uv\s+run|uvx)\s+(?:(?:--(?:frozen|locked|offline|no-sync|isolated|no-project)|-q"
+    r"|--(?:extra|group|with|python)\s+\S+)\s+)*(?:-m\s+)?)?"
+    r"(?:[^\s=]*/)?(?:pytest|python(?:3(?:\.\d+)?)?\s+(?:-[BIOSsu]+\s+)*-[BIOSsu]*m\s+(?:pytest|unittest))"
+)
 NATIVE = (
     r"(?:cargo\s+(?:build|test|check|clippy)|go\s+(?:build|test|vet)"
     r"|swift\s+(?:build|test)|docker\s+(?:buildx\s+)?build"
@@ -29,7 +38,7 @@ NATIVE = (
 )
 HEAVY = re.compile(
     SEG_START + ENV_ASSIGN + WRAPPERS
-    + "(?P<core>" + SCRIPT + "|" + RUNNER + TOOL + "|" + NATIVE + ")"
+    + "(?P<core>" + SCRIPT + "|" + RUNNER + TOOL + "|" + PYTHON_TEST + "|" + NATIVE + ")"
     + r"(?=$|[\s;&|)])",
     re.M,
 )
@@ -45,6 +54,7 @@ def main() -> int:
     command = payload.get("tool_input", {}).get("command")
     if not isinstance(command, str):
         return 0
+    command = HEREDOC.sub(r"\1", command.replace("\\\n", ""))
     match = HEAVY.search(QUOTED.sub('""', command))
     if not match:
         return 0
