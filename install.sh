@@ -152,6 +152,14 @@ if [ -e "$REPO_DIR/bin/heavy" ]; then
   link_file "heavy-gate.py" "$INSTALL_ROOT/.claude/hooks/heavy-gate.py" "../../.agents/hooks/heavy-gate.py"
 fi
 
+if [ -e "$REPO_DIR/hooks/no-image-branches.py" ]; then
+  mkdir -p "$AGENTS_HOME/hooks"
+  cp "$REPO_DIR/hooks/no-image-branches.py" "$AGENTS_HOME/hooks/no-image-branches.py"
+  git config --file "$INSTALL_ROOT/.gitconfig" hook.no-image-branches.command 'python3 -I "$HOME/.agents/hooks/no-image-branches.py"'
+  git config --file "$INSTALL_ROOT/.gitconfig" hook.no-image-branches.event pre-push
+  echo "  ✓ no-image-branches.py -> pre-push hook in $INSTALL_ROOT/.gitconfig"
+fi
+
 echo ""
 echo "Installed $copied skill(s):  $REPO_DIR/skills  ->  $AGENTS_DIR  ->  $CLAUDE_DIR, $CODEX_DIR, $GEMINI_DIR"
 
