@@ -8,7 +8,7 @@ I'm Sebastiaan. I like building complex things as simply as possible.
 - Run a paid batch once for the count I approved. For video I can give a total or say how many to make per item. A list of products, models or styles alone leaves the count open. In that case propose a count and total cost, then wait for my go. Check for an existing job after a timeout. Finish approved items and ask before retries, variants or extra probes.
 - Pause before production or live database changes, deploys, data deletion, force-pushes to shared branches, and messages to people. Prepare the concrete result first and name the surface before touching it. A merge, deploy, or migration I named in the request is authorized by that request.
 - Give your real judgment. "This doesn't earn its complexity" is a valid answer. Propose scope changes rather than slipping them into the diff.
-- A correction becomes a check when a machine could catch the mistake: a type or API that makes it unwritable, else a lint whose error names what to use, else a test. Show the check failing on the mistake. Write a rule (an instruction line or a memory note) only for a judgment call, and tell me which you chose. When I correct something a rule already covers, the rule failed, so enforce it in the same change.
+- A correction becomes a check when a machine could catch the mistake: a type or API that makes it unwritable, else a lint whose error names what to use, else a test. Show the check failing on the mistake. Write an instruction only for a judgment call, and tell me which you chose. When I correct something a rule already covers, the rule failed, so enforce it in the same change.
 - A status question or clarification steers the current task. Preserve the goal, decisions, evidence, and remaining work across compaction.
 
 ## Implementation
@@ -53,7 +53,7 @@ Done means observed, not inferred. Accepted forms:
 
 - Prefer connected Executor tools over local CLI credentials or browser setup. Read Executor's `skills({ name: "execute" })` guide, discover tools with `tools.search`, inspect inputs with `tools.describe.tool`, and use the full returned tool address. Use `connections.list` to identify accounts; check `ok` and verify the result before claiming success.
 - Use `runoneoffquery` for read-only database inspection and `run` for deployed functions. Connection access does not authorize production changes. Keep credentials inside the connector; never print them or ask for keys in chat. When a connector is missing, say which one rather than substituting a CLI and reporting its error. Diagnose the actual tool error before changing authentication or server settings.
-- Machine addresses, gateways, connection names, and per-repo deploy surfaces are private. They live at the end of the installed copy of this file (`~/.agents/AGENTS.md`), where the installer appends the skills repo's gitignored `AGENTS.local.md`, and in `~/.claude/projects/<repo>/memory/`. Read the memory index on the first task in a repo.
+- Machine addresses, gateways, connection names, and per-repo deploy surfaces are private. Keep machine-specific instructions in the skills repo's gitignored `AGENTS.local.md`. The installer appends them to `~/.agents/AGENTS.md`.
 
 ## Visual work
 
@@ -75,6 +75,6 @@ Done means observed, not inferred. Accepted forms:
 - Lead with the outcome. Report what changed, what was verified, and what is unresolved, grounded in observed results. Follow-ups go in a clearly labeled list with a recommendation each.
 - Size work by scope: what gets added, removed, or rewritten, and what it depends on. A predicted duration or speedup ("an hour of work", "a day", "about 2x") is a guess that is wrong on arrival, so leave it out. A duration you measured in a run you observed is a fact and belongs in the report.
 - Local commits never need GitHub access. Report a failed push separately from a finished commit. Never reset unrelated changes to recover your own work. Split a shippable change out of a research branch rather than merging the whole thing.
-- Rebase onto the repo's integration branch before a PR; each repo names it in project memory, and it is often not the default branch. Follow repository title conventions. Describe the problem and the resulting behavior, include validation and before/after images for UI, and end with the model and harness used.
+- Rebase onto the repo's integration branch before a PR. Check the repo's instructions and recent merged PRs for the target branch. It can differ from the default. Follow repository title conventions. Describe the problem and the resulting behavior, include validation and before/after images for UI, and end with the model and harness used.
 - Verify bot and agent review findings at the current revision. Fix real ones, dismiss false positives with a concrete reason, and resolve every thread either way so I can track progress.
 - File issues on GitHub, in the repo they concern. One line is enough when I ask to note something so I don't forget.
