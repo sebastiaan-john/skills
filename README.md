@@ -48,7 +48,7 @@ Skills land in `~/.agents/skills/<name>` with links from `~/.claude/skills`, `~/
 | Debugging | `tdd`, `diagnosing-bugs` |
 | Review | `review` (one reviewer across relevant lanes, specialists for specific risks, optional `fix` and explicit `panel`), `simplify`, `zero-tech-debt` (manual shortcut to rework a change from its intended end state) |
 | Parallel work | `swarm`, `arena`, `council` (ask three providers the same question with `/council`, or say "ask the council" for independent advice or a scored code review) |
-| Verification | `create-verification-skill` (drive the app and prove a feature) |
+| Verification | `create-verification-skill` (write a project harness), `verify-app-foundation` (check shared account, workspace and shell behavior across apps and migrations) |
 | Continuity | `catch-up` (say "catch me up" to check whether an old thread still needs work and update its branch), `show-me-your-work` |
 | Interface | `interface` (build, polish, review, audit, motion, gestures, color, landing pages, new visual direction, build from a design) |
 | Writing | `unslop` (including technical writing), `clarify`, `unlecture` (cut lectures, invented restrictions, CYA friction, and decorative eyebrows across copy, UI, prompts, and skills), `writing-for-agents` (skills, instruction files, pointed-at docs), `bro` (plain explanations on request) |
